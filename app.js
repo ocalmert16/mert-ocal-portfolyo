@@ -58,7 +58,7 @@ const im = {}; let got = 0, need = 1;
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
 // The public site keeps every picture twice: AVIF for browsers that read it (sharper and about half the size) and WebP for the rest.
 const AVIF = typeof AV === 'undefined' ? Promise.resolve(false) : (async () => { try { const i = new Image(); i.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAIQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAKW1kYXQSAAoIGAA2iAhoNCAyExlHh4Yhh5555oAAAJBAyRxhQpY='; await i.decode(); return i.width > 0; } catch { return false; } })();
-let quiet = 'high'; const blob = (src, priority) => fetch(src, { priority }).then(r => r.ok ? r.blob() : null).catch(() => null);
+let quiet = 'high'; const VER = typeof AV === 'undefined' ? '' : '?v=' + AV, blob = (src, priority) => fetch(src + VER, { priority }).then(r => r.ok ? r.blob() : null).catch(() => null);
 const files = {}, fetched = src => files[src] ||= src.startsWith('data:') ? Promise.resolve(null) : (q => AVIF.then(a => a && src.endsWith('.webp') && !/move/.test(src) ? blob(src.replace('.webp', '.avif'), q).then(b => b || blob(src, q)) : blob(src, q)))(quiet).then(b => { if (!b) delete files[src]; return b; });
 async function picture(src) { const b = await fetched(src); if (b) try { return await createImageBitmap(b); } catch {} const i = new Image(); i.src = src; try { await i.decode(); } catch {} return i; }
 const pic = (key, src) => im[key] ? Promise.resolve() : picture(src).then(i => { if (i.width) im[key] = i; got++; });
@@ -90,7 +90,7 @@ const later = async () => {      // nothing here may hold up what is on screen
   await softly(['tapeb', ...['peelb', 'openab', 'openlb'].flatMap(s => [0, 1, 2, 3, 4].map(r => s + '_' + r))].map(k => `img/${k}.webp`));
 };
 const softly = names => { quiet = 'low'; const p = names.map(fetched); quiet = 'high'; return Promise.all(p); };      // for later: what is needed now goes first
-const leaves = {}; function leaf(k) { const p = PROJECTS[k].page; if (p && !leaves[p]) { leaves[p] = 1; const l = document.createElement('link'); l.rel = 'prefetch'; l.href = `projects/${p}/page.html`; document.head.append(l); } }
+const leaves = {}; function leaf(k) { const p = PROJECTS[k].page; if (p && !leaves[p]) { leaves[p] = 1; const l = document.createElement('link'); l.rel = 'prefetch'; l.href = `projects/${p}/page.html${VER}`; document.head.append(l); } }
 function part(q, k, i) { const v = k.slice(4), t = !i && k.startsWith('peel') && im['tape' + v]; if (t) return q.drawImage(t, TAPEBOX[0] * W, TAPEBOX[1] * H, TAPEBOX[2] * W, TAPEBOX[3] * H); const b = k.startsWith('peel') ? PEELBOX : OPENBOX; cel(q, k, i, b[0] * W, b[1] * H, b[2] * W, b[3] * H); }
 let ids;
 
@@ -246,11 +246,11 @@ let said = null; function bubble(text, x, y) { const s = $('#say'); s.textConten
 // ---------------------------------------------------------------- state and view
 let lay = 0, P = 0, lastP = 0, settled = false, hurry = false, slide = 0, mode = 'load', T = 0, S = 0, peel = 0, peelTo = 0, glare = 0, clock = 0, hover = null, drag = null, view = { s: 1, x: 0, y: 0, d: 1 }, raf = 0, last = 0, dir = 1, auto = false, nudge = 0, dropped = false;
 const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
-// How sharp the canvas is: the screen's own pixels, except while the camera flies. If a machine still falls behind, 'ease' lowers the resolution while things move and the shelf is drawn sharp again when it rests.
+// How sharp the canvas is: the screen's own pixels, except while the camera flies or the light pours out. If a machine still falls behind, 'ease' lowers the resolution while things move and the shelf is drawn sharp again when it rests.
 let ease = 1, pace = 14, run = 0, crisp = false, still_ = 0, good = 0, ups = 0;
 const busyNow = () => raf && (mode !== 'shelf' || run > 3) || performance.now() - scrolled.at < 350;
 function res() {
-  const w = cv.clientWidth, h = cv.clientHeight, most = mode === 'zoom' ? 1920 : 2880, full = Math.min(devicePixelRatio || 1, 2, Math.max(1, most / w)), d = crisp ? full : Math.max(Math.min(full, .8), full * ease), a = Math.round(w * d), b = Math.round(h * d);
+  const w = cv.clientWidth, h = cv.clientHeight, most = mode === 'zoom' || mode === 'open' && !settled || dir < 0 && mode !== 'shelf' ? 1600 : 2880, full = Math.min(devicePixelRatio || 1, 2, Math.max(1, most / w)), d = crisp ? full : Math.max(Math.min(full, .8), full * ease), a = Math.round(w * d), b = Math.round(h * d);
   if (cv.width !== a || cv.height !== b) { cv.width = a; cv.height = b; } view.d = a / w;
 }
 function size() { res(); stage = null; scrolled(); keys(); wake(); }
@@ -412,7 +412,8 @@ function slider() {
   const p = $('#page'), h = bar.clientHeight, max = p.scrollHeight - p.clientHeight; bar.classList.toggle('on', max > 8); if (max <= 8) return;
   const k = Math.max(48, h * p.clientHeight / p.scrollHeight), at = clamp(p.scrollTop / max); knob.style.height = k + 'px'; knob.style.transform = `translateY(${at * (h - k)}px)`; bar.setAttribute('aria-valuenow', Math.round(at * 100)); slider.k = k; slider.max = max;
 }
-$('#page').addEventListener('scroll', slider, { passive: true }); new ResizeObserver(slider).observe($('#page')); new ResizeObserver(slider).observe($('#files'));
+$('#page').addEventListener('scroll', slider, { passive: true }); let printed = ''; const inkOf = when => cur.n + when + Math.round(place().w) + 'x' + Math.round(place().h);
+$('#page').addEventListener('scroll', () => { const p = $('#page'); if (!settled || slide > 0 || !PAPER || !cur || PROJECTS[cur.n].doodle || p.scrollTop + p.clientHeight < p.scrollHeight - innerHeight * .6) return; clearTimeout(edge.pre); edge.pre = setTimeout(() => { if (settled && slide <= 0 && printed !== inkOf('last')) { PAPER.clear(); lastView(); } }, 60); }, { passive: true }); new ResizeObserver(slider).observe($('#page')); new ResizeObserver(slider).observe($('#files'));
 bar.addEventListener('pointerdown', e => { if (slide > 0) return; e.preventDefault(); const r = bar.getBoundingClientRect(), t = knob.getBoundingClientRect(), y = e.clientY; if (y < t.top || y > t.bottom) $('#page').scrollTop = clamp((y - r.top - slider.k / 2) / (r.height - slider.k)) * slider.max; held = { y, top: $('#page').scrollTop }; bar.setPointerCapture(e.pointerId); bar.classList.add('held'); });
 bar.addEventListener('pointermove', e => { if (held) $('#page').scrollTop = held.top + (e.clientY - held.y) / (bar.clientHeight - slider.k) * slider.max; });
 for (const n of ['pointerup', 'pointercancel']) bar.addEventListener(n, () => { held = null; bar.classList.remove('held'); edge.last = performance.now(); });
@@ -421,13 +422,13 @@ const imgs = {}, WIDTHS = [367, 600, 760, 980, 1238]; function shot(when) {     
   const k = cur && PROJECTS[cur.n], w = place().w, n = WIDTHS.reduce((a, b) => Math.abs(b - w) < Math.abs(a - w) ? b : a); if (!k?.page) return null; const u = `img/${when}/${k.page}-${n}.webp`; imgs[u] ||= picture(u).then(i => imgs[u] = i); return imgs[u];
 }
 function firstView() {      // the page's own first screen, printed on the paper
-  const r = place(), k = cur && PROJECTS[cur.n]; if (!PAPER || !k) return; if (k.doodle) return PAPER.print($('#doodle'), r.w, r.h);
+  const r = place(), k = cur && PROJECTS[cur.n]; printed = ''; if (!PAPER || !k) return; if (k.doodle) return PAPER.print($('#doodle'), r.w, r.h);
   const i = shot('first'), go = i => cur && PROJECTS[cur.n] === k && i.width && PAPER.print(i, r.w, r.h); i.width ? go(i) : i.then(go); shot('last');
 }
 const tail = canvas(1, 1); function lastView() {      // what is on screen at the end of the page: its last part and the small line under it
-  if (!PAPER || !cur) return; if (PROJECTS[cur.n].doodle) return firstView(); const r = place(), d = Math.min(devicePixelRatio || 1, 1.5), i = shot('last'), e = $('#end'), z = e.offsetHeight, k = tail.getContext('2d'), c = getComputedStyle(e);
+  if (!PAPER || !cur) return; if (PROJECTS[cur.n].doodle) return firstView(); if (printed === inkOf('last')) return; const r = place(), d = Math.min(devicePixelRatio || 1, 1.5), i = shot('last'), e = $('#end'), z = e.offsetHeight, k = tail.getContext('2d'), c = getComputedStyle(e);
   tail.width = r.w * d; tail.height = r.h * d; k.scale(d, d); k.fillStyle = c.backgroundColor; k.fillRect(0, 0, r.w, r.h); if (i?.width) { const h = i.height / i.width * r.w; k.drawImage(i, 0, r.h - z - h, r.w, h); }
-  k.fillStyle = c.backgroundColor; k.fillRect(0, r.h - z, r.w, z); k.fillStyle = c.color; k.font = `${c.fontWeight} ${c.fontSize} Inktrap, monospace`; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText(say.end, r.w / 2, r.h - z / 2); PAPER.print(tail, r.w, r.h);
+  k.fillStyle = c.backgroundColor; k.fillRect(0, r.h - z, r.w, z); k.fillStyle = c.color; k.font = `${c.fontWeight} ${c.fontSize} Inktrap, monospace`; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText(say.end, r.w / 2, r.h - z / 2); PAPER.print(tail, r.w, r.h); printed = i?.width ? inkOf('last') : '';
 }
 function tint() {      // the small line takes the colours of the page above it
   if (PROJECTS[cur.n].doodle) { $('#end').style.cssText = ''; return; }
@@ -464,7 +465,7 @@ const impatient = () => { if (mode === 'open' && dir > 0 && !settled && P > .05)
 
 // ---------------------------------------------------------------- project page inside the box
 let filled; function fill(p) { $('#end').classList.toggle('over', !!p.doodle); $('#draw').hidden = !p.doodle; if (p.doodle) drawDoodle(); }
-function page(p) { const f = $('#files'); if (filled === p && (f.firstChild || !p.page)) return; filled = p; f.textContent = ''; if (p.page) { const i = document.createElement('iframe'); i.src = `projects/${p.page}/page.html#vh=${Math.round(place().h)}`; i.title = p.name; i.scrolling = 'no'; i.allow = 'autoplay; fullscreen'; f.append(i); } }
+function page(p) { const f = $('#files'); if (filled === p && (f.firstChild || !p.page)) return; filled = p; f.textContent = ''; if (p.page) { const i = document.createElement('iframe'); i.src = `projects/${p.page}/page.html${VER}#vh=${Math.round(place().h)}`; i.title = p.name; i.scrolling = 'no'; i.allow = 'autoplay; fullscreen'; f.append(i); } }
 let ahead_ = 0; function ahead() {      // one after another, from the top
   clearTimeout(ahead_); ahead_ = setTimeout(async () => { if (!settled) return ahead(); const f = $('#files iframe'); try { for (const i of f.contentDocument.querySelectorAll('img[loading=lazy]')) { if (!f.isConnected) return; i.loading = 'eager'; if (!i.complete) await new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); setTimeout(r, 8000); }); } } catch {} }, 500);
 }
