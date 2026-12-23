@@ -388,13 +388,13 @@ function tick(now) {
     }
     if (mode === 'open') {
       nudge *= .8; if (!settled && slide <= 0) {
-        if (dir > 0) { clock += dt; T = flapsAt(clock); if (clock > OUT) { P = Math.min(1, P + dt / (hurry ? .55 : SLOW)); $('#sheet').classList.toggle('near', P > .3); } if (P >= 1) sheet(true); }
-        else if (P > 0) P = Math.max(0, P - dt / IN); else { clock = Math.min(clock, 1.05) - dt * 1.05; T = flapsAt(clock); if (clock <= 0) { mode = 'peel'; peel = lay = 1; clock = 0; click('cardboard', .7); } }
+        if (dir > 0) { clock += dt; T = flapsAt(clock); if (clock > OUT) { P = Math.min(1, P + dt / (hurry ? .55 : SLOW)); $('#sheet').classList.toggle('near', P > .3); if (P > .3) soft(true); } if (P >= 1) sheet(true); }
+        else if (P > 0) { P = Math.max(0, P - dt / IN); if (P < .75) soft(false); } else { clock = Math.min(clock, 1.05) - dt * 1.05; T = flapsAt(clock); if (clock <= 0) { mode = 'peel'; peel = lay = 1; clock = 0; click('cardboard', .7); } }
       }
       glare = .52 * ss((clock - .36) / .5) * mix(1, .45, ss(P * 1.15)); lastP = P; if (settled) glare = .52 * mix(1, .45, 1 - slide);
       if (slide > 0) { slip(dt); busy = true; }
     }
-    if (mode === 'zoom' || mode === 'open' && !settled || dir < 0 && mode !== 'shelf') busy = true; if (mode === 'shelf') { drawBlack(); drawShelf(now); } else drawClose(now);
+    if (mode === 'zoom' || mode === 'open' && !settled || dir < 0 && mode !== 'shelf') busy = true; if (mode === 'shelf') { drawBlack(); drawShelf(now); } else drawClose(now); if (soft.due) shootHaze();
   }
   run = busy ? run + 1 : 0; if (busy) wake(); else if (ease < 1 && !crisp) { clearTimeout(still_); still_ = setTimeout(() => { if (!raf) { crisp = true; tick(performance.now()); crisp = false; } }, 220); }
 }
@@ -411,7 +411,17 @@ const place = () => { const r = $('#sheet').getBoundingClientRect(); return { x:
 function paper(now) { if (!PAPER || !PAPER.ready()) return; const [x0, y0] = toPage(570, 757), [x1, y1] = toPage(1812, 765), p = slide > 0 ? 1 : P; PAPER.draw(p, place(), { x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: (x1 - x0) * .74, slope: (y1 - y0) / (x1 - x0) }, clamp(light(clock) * .6), slide); }
 function sheet(on) {
   const s = $('#sheet'); s.classList.toggle('on', on); if (!on) s.classList.remove('near'); s.inert = !on; settled = on;
-  if (on) { P = 1; $('#page').scrollTop = 0; edge.on = false; edge.last = performance.now(); tint(); slider(); $('#page').focus({ preventScroll: true }); setTimeout(() => { if (settled && slide <= 0) { PAPER?.clear(); wake(); } }, 420); }
+  if (on) { P = 1; s.classList.toggle('last', !!PROJECTS[cur.n].doodle); soft(true); $('#page').scrollTop = rest = 0; halt(); edge.on = false; edge.last = performance.now(); tint(); slider(); $('#page').focus({ preventScroll: true }); setTimeout(() => { if (settled && slide <= 0) { PAPER?.clear(); wake(); } }, 420); }
+}
+// While a project is open the shelf behind it is out of focus and darker. One small softened copy, made once: nothing to redraw while you read.
+const haze = $('#haze'); function soft(on) {
+  if (on) return void (soft.on || (soft.due = true)); soft.due = false; if (soft.on) { soft.on = false; haze.classList.remove('on'); }
+}
+function shootHaze() {      // called when the picture behind is complete
+  soft.due = false; soft.on = true; haze.classList.add('on');
+  const w = haze.width = Math.ceil(innerWidth / 7), v = haze.height = Math.ceil(innerHeight / 7), k = haze.getContext('2d'), c = canvas(w, v), q = c.getContext('2d'); k.imageSmoothingQuality = 'high'; k.drawImage(cv, 0, 0, w, v);
+  for (const d of [1, 1.6, 2.6, 1]) { q.globalAlpha = 1; q.drawImage(haze, 0, 0); let n = 1; for (let a = 0; a < 6.2; a += .785) { q.globalAlpha = 1 / ++n; q.drawImage(haze, Math.cos(a) * d, Math.sin(a) * d); } k.drawImage(c, 0, 0); }
+  k.fillStyle = 'rgba(0,0,0,.42)'; k.fillRect(0, 0, w, v);
 }
 // the scroll bar on the right edge of a project: always visible, so you see there is more below
 const bar = $('#bar'), knob = bar.firstElementChild; let held = null;
@@ -419,23 +429,23 @@ function slider() {
   const p = $('#page'), h = bar.clientHeight, max = p.scrollHeight - p.clientHeight; bar.classList.toggle('on', max > 8); if (max <= 8) return;
   const k = Math.max(48, h * p.clientHeight / p.scrollHeight), at = clamp(p.scrollTop / max); knob.style.height = k + 'px'; knob.style.transform = `translateY(${at * (h - k)}px)`; bar.setAttribute('aria-valuenow', Math.round(at * 100)); slider.k = k; slider.max = max;
 }
-$('#page').addEventListener('scroll', slider, { passive: true }); let printed = ''; const inkOf = when => cur.n + when + Math.round(place().w) + 'x' + Math.round(place().h);
+$('#page').addEventListener('scroll', () => { slider(); $('#sheet').classList.toggle('last', atEdge()); }, { passive: true }); let printed = ''; const inkOf = when => cur.n + when + Math.round(place().w) + 'x' + Math.round(place().h);
 $('#page').addEventListener('scroll', () => { const p = $('#page'); if (!settled || slide > 0 || !PAPER || !cur || PROJECTS[cur.n].doodle || p.scrollTop + p.clientHeight < p.scrollHeight - innerHeight * .6) return; clearTimeout(edge.pre); edge.pre = setTimeout(() => { if (settled && slide <= 0 && printed !== inkOf('last')) { PAPER.clear(); lastView(); } }, 60); }, { passive: true }); new ResizeObserver(slider).observe($('#page')); new ResizeObserver(slider).observe($('#files'));
 bar.addEventListener('pointerdown', e => { if (slide > 0) return; e.preventDefault(); const r = bar.getBoundingClientRect(), t = knob.getBoundingClientRect(), y = e.clientY; if (y < t.top || y > t.bottom) $('#page').scrollTop = clamp((y - r.top - slider.k / 2) / (r.height - slider.k)) * slider.max; held = { y, top: $('#page').scrollTop }; bar.setPointerCapture(e.pointerId); bar.classList.add('held'); });
 bar.addEventListener('pointermove', e => { if (held) $('#page').scrollTop = held.top + (e.clientY - held.y) / (bar.clientHeight - slider.k) * slider.max; });
-for (const n of ['pointerup', 'pointercancel']) bar.addEventListener(n, () => { held = null; bar.classList.remove('held'); edge.last = performance.now(); });
+for (const n of ['pointerup', 'pointercancel']) bar.addEventListener(n, () => { held = null; settle(); bar.classList.remove('held'); edge.last = performance.now(); });
 bar.addEventListener('wheel', e => { e.preventDefault(); const d = e.deltaY * (e.deltaMode ? 24 : 1); if (!shove(d, performance.now())) $('#page').scrollTop += d; }, { passive: false });
-const imgs = {}, WIDTHS = [367, 600, 760, 980, 1238]; function shot(when) {      // a picture of the page's first or last screen, from the closest window width
-  const k = cur && PROJECTS[cur.n], w = place().w, n = WIDTHS.reduce((a, b) => Math.abs(b - w) < Math.abs(a - w) ? b : a); if (!k?.page) return null; const u = `img/${when}/${k.page}-${n}.webp`; imgs[u] ||= picture(u).then(i => imgs[u] = i); return imgs[u];
+const imgs = {}, WIDTHS = [367, 600, 760, 880], wide = () => place().w >= 900, near_ = (l, v) => l.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a); function shot(when) {      // a picture of the page's first or last screen, from the closest window
+  const k = cur && PROJECTS[cur.n], r = place(), n = wide() ? 'wide' : near_(WIDTHS, r.w); if (!k?.page) return null; const u = `img/${when}/${k.page}-${n}.webp`; imgs[u] ||= picture(u).then(i => imgs[u] = i); return imgs[u];
 }
 function firstView() {      // the page's own first screen, printed on the paper
   const r = place(), k = cur && PROJECTS[cur.n]; printed = ''; if (!PAPER || !k) return; if (k.doodle) return PAPER.print($('#doodle'), r.w, r.h);
-  const i = shot('first'), go = i => cur && PROJECTS[cur.n] === k && i.width && PAPER.print(i, r.w, r.h); i.width ? go(i) : i.then(go); shot('last');
+  const i = shot('first'), go = i => cur && PROJECTS[cur.n] === k && i.width && (wide() ? PAPER.print(i, i.width, i.height) : PAPER.print(i, r.w, r.h)); i.width ? go(i) : i.then(go); shot('last');
 }
 const tail = canvas(1, 1); function lastView() {      // what is on screen at the end of the page: its last part and the small line under it
-  if (!PAPER || !cur) return; if (PROJECTS[cur.n].doodle) return firstView(); if (printed === inkOf('last')) return; const r = place(), d = Math.min(devicePixelRatio || 1, 1.5), i = shot('last'), e = $('#end'), z = e.offsetHeight, k = tail.getContext('2d'), c = getComputedStyle(e);
-  tail.width = r.w * d; tail.height = r.h * d; k.scale(d, d); k.fillStyle = c.backgroundColor; k.fillRect(0, 0, r.w, r.h); if (i?.width) { const h = i.height / i.width * r.w; k.drawImage(i, 0, r.h - z - h, r.w, h); }
-  k.fillStyle = c.backgroundColor; k.fillRect(0, r.h - z, r.w, z); k.fillStyle = c.color; k.font = `${c.fontWeight} ${c.fontSize} Inktrap, monospace`; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText(say.end, r.w / 2, r.h - z / 2); PAPER.print(tail, r.w, r.h); printed = i?.width ? inkOf('last') : '';
+  if (!PAPER || !cur) return; if (PROJECTS[cur.n].doodle) return firstView(); if (printed === inkOf('last')) return; const r = place(), d = Math.min(devicePixelRatio || 1, 1.5), i = shot('last'), e = $('#end'), z = wide() ? 0 : e.offsetHeight, k = tail.getContext('2d'), c = getComputedStyle(e);
+  tail.width = r.w * d; tail.height = r.h * d; k.scale(d, d); k.fillStyle = c.backgroundColor; k.fillRect(0, 0, r.w, r.h); if (i?.width) { const h = wide() ? r.h - z : i.height / i.width * r.w; k.drawImage(i, 0, r.h - z - h, r.w, h); }
+  k.fillStyle = c.backgroundColor; k.fillRect(0, r.h - z, r.w, z); k.fillStyle = c.color; k.font = `${c.fontWeight} ${c.fontSize} Inktrap, monospace`; k.textAlign = 'center'; k.textBaseline = 'middle'; if (z) k.fillText(say.end, r.w / 2, r.h - z / 2); PAPER.print(tail, r.w, r.h); printed = i?.width ? inkOf('last') : '';
 }
 function tint() {      // the small line takes the colours of the page above it
   if (PROJECTS[cur.n].doodle) { $('#end').style.cssText = ''; return; }
@@ -457,10 +467,21 @@ function shove(dy, now, held) {
   if (edge.armed) { edge.sum += dy; if (edge.sum > (held ? 12 : 3)) rollUp(lastView); } return true;
 }
 function slip(dt) {
-  speed += (1 - speed) * (1 - Math.exp(-dt * 5)); slide += pull * speed * dt / ROLL;
+  speed += (1 - speed) * (1 - Math.exp(-dt * 5)); slide += pull * speed * dt / ROLL; soft(slide < .42);
   if (slide >= 1) { slide = pull = 0; P = lastP = 0; shut(true); } else if (slide <= 0) { slide = pull = 0; $('#sheet').classList.remove('lifted'); setTimeout(() => settled && slide <= 0 && PAPER && PAPER.clear(), 180); }
 }
-const touchEdge = (type, y) => { const now = performance.now(); if (type === 'touchstart') edge.touch = { y }; else if (type === 'touchmove' && edge.touch) { const dy = edge.touch.y - y; edge.touch.y = y; shove(dy, now, true); } else { edge.touch = null; edge.last = now; } };
+let stops = [], rest = 0, gliding = 0, finger = false, wait_ = 0;
+const halt = () => { cancelAnimationFrame(gliding); gliding = 0; };
+function glide(to) { const p = $('#page'), a = p.scrollTop, b = Math.min(to, p.scrollHeight - p.clientHeight), d = b - a; halt(); rest = b; if (Math.abs(d) < 2) return; if (CALM) return void (p.scrollTop = b); const t0 = performance.now(), T = clamp(260 + Math.abs(d) * .45, 260, 620);
+  const go = now => { const t = clamp((now - t0) / T); p.scrollTop = a + d * (1 - (1 - t) ** 3); gliding = t < 1 && settled && slide <= 0 ? requestAnimationFrame(go) : 0; }; gliding = requestAnimationFrame(go); }
+function land() {
+  if (stops.length < 2 || !settled || slide > 0 || held || finger || gliding) return; const p = $('#page'), y = p.scrollTop, d = y - rest, h = p.clientHeight; let i = 0; while (i < stops.length - 1 && stops[i + 1] <= y + 1) i++;
+  const f = (y - stops[i]) / h; glide(stops[Math.min(stops.length - 1, i + (Math.abs(d) < h * .04 ? Math.round(f) : d > 0 ? +(f > .06) : +(f > .94)))]);
+}
+const settle = () => { clearTimeout(wait_); if (!gliding) wait_ = setTimeout(land, 130); };
+$('#page').addEventListener('scroll', settle, { passive: true });
+addEventListener('keydown', e => { const k = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key]; if (!k || !settled || slide > 0 || stops.length < 2) return; const p = $('#page'), y = gliding ? rest : p.scrollTop, n = k > 0 ? stops.find(s => s > y + 4) : stops.findLast(s => s < y - 4); e.preventDefault(); if (n != null) glide(n); });
+const touchEdge = (type, y) => { if (type === 'touchstart') { finger = true; halt(); } else if (type !== 'touchmove') { finger = false; settle(); } const now = performance.now(); if (type === 'touchstart') edge.touch = { y }; else if (type === 'touchmove' && edge.touch) { const dy = edge.touch.y - y; edge.touch.y = y; shove(dy, now, true); } else { edge.touch = null; edge.last = now; } };
 $('#page').addEventListener('wheel', e => { if (e.ctrlKey) return; if (shove(e.deltaY * (e.deltaMode ? 24 : 1), performance.now())) e.preventDefault(); }, { passive: false });
 for (const n of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) $('#page').addEventListener(n, e => { touchEdge(n, (e.touches[0] || e.changedTouches[0]).screenY); if (slide > 0 && e.cancelable) e.preventDefault(); }, { passive: false });
 function closeBox() { if (settled && dir > 0 && PAPER) { audio(); if (pull < 0) pull = 1; else rollUp(atEdge() ? lastView : firstView); return; } shut(); }
@@ -476,11 +497,12 @@ function page(p) { const f = $('#files'); if (filled === p && (f.firstChild || !
 let ahead_ = 0; function ahead() {      // one after another, from the top
   clearTimeout(ahead_); ahead_ = setTimeout(async () => { if (!settled) return ahead(); const f = $('#files iframe'); try { for (const i of f.contentDocument.querySelectorAll('img[loading=lazy]')) { if (!f.isConnected) return; i.loading = 'eager'; if (!i.complete) await new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); setTimeout(r, 8000); }); } } catch {} }, 500);
 }
-function empty() { $('#files').textContent = ''; filled = null; }      // the box is shut: stop films and sounds
+function empty() { soft(false); stops = []; $('#files').textContent = ''; filled = null; }      // the box is shut: stop films and sounds
 addEventListener('message', e => {
   const i = $('#files iframe'), m = e.data; if (!i || e.source !== i.contentWindow || !m) return;
   if (m.boxPage === 'close') closeBox(); else if (m.boxPage > 0) i.style.height = Math.min(60000, Math.ceil(m.boxPage)) + 'px';
-  if (m.boxPage > 0) ahead(); if (m.boxWheel) shove(m.boxWheel, performance.now()); if (m.boxTouch) touchEdge(m.boxTouch, m.y); if (m.boxScroll != null) $('#page').scrollTo({ top: i.offsetTop + m.boxScroll, behavior: CALM ? 'auto' : 'smooth' });
+  if (m.boxPage > 0) { ahead(); const old = stops, at = old.findIndex(s => Math.abs(s - rest) < 3); stops = m.stops || []; if (at > 0 && stops.length === old.length && settled && slide <= 0) { halt(); $('#page').scrollTop = rest = Math.min(stops[at], $('#page').scrollHeight); } } if (Math.abs(m.boxWheel) > 2) halt(); if (m.boxWheel) shove(m.boxWheel, performance.now()); if (m.boxTouch) touchEdge(m.boxTouch, m.y); if (m.boxScroll != null) $('#page').scrollTo({ top: i.offsetTop + m.boxScroll, behavior: CALM ? 'auto' : 'smooth' });
+  if (m.boxKey) dispatchEvent(new KeyboardEvent('keydown', { key: m.boxKey, cancelable: true }));
 });
 
 // ---- the empty box: a blank sheet and four pens. What you draw stays in the box

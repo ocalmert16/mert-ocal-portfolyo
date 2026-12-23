@@ -13,107 +13,72 @@
 @font-face{font-family:'Schibsted Grotesk';font-weight:500;font-style:normal;font-display:swap;src:url(../f/b514bfa451.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
 @font-face{font-family:'Schibsted Grotesk';font-weight:700;font-style:normal;font-display:swap;src:url(../f/70a47f9528.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Schibsted Grotesk';font-weight:700;font-style:normal;font-display:swap;src:url(../f/b535a17dfd.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px.woff2) format("woff2");font-display:block}@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF;font-display:block}
 </style>
 <style>
-:root{color-scheme:light;--ink:#1c1c1b;--paper:#f4f3ef}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 19px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-img{display:block;width:100%;height:auto}
-h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
-.pad{padding:clamp(48px,7vw,104px) clamp(20px,5vw,80px)}
-.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(32px,6vw,96px);align-items:end}
-h2{font-weight:700;font-size:clamp(44px,8vw,124px);line-height:.95;letter-spacing:-.03em;text-wrap:balance}
-h3{font-size:19px;font-weight:700;margin-bottom:6px}
-.head p{max-width:44ch}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.fill{height:100%;object-fit:cover}
-.panel{display:grid;place-items:center;padding:clamp(48px,9vw,140px) 20px}
-@media(max-width:760px){.head,.duo{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-<style id="tur">@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px.woff2) format("woff2");font-display:block}@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF;font-display:block}.tur{margin:0;padding:clamp(26px,3.6vw,54px) clamp(20px,5vw,80px) clamp(16px,2.2vw,32px);background:var(--paper);color:inherit}.tur b{display:block;font:600 1em/1.08 Px,monospace;font-size:clamp(24px,5.4vw,70px);text-wrap:balance}.top{min-height:calc(var(--vh,100vh) - min(11.6vw,162px))!important;padding-top:clamp(20px,3vw,44px)!important}h2{font:600 clamp(30px,5vw,72px)/1.05 Px,monospace;letter-spacing:0}.top b{font:600 clamp(22px,3.7vw,56px)/1.15 Px,monospace;letter-spacing:0}</style><style id="fit">
-/* --vh is the visible height of the sheet. .full: one picture, whole, its own backdrop carried on to both sides. .row: pictures side by side at one height. .tri: one big, two small. */
-.pad{padding-block:clamp(44px,min(8vw,calc(var(--vh,100vh)*.11)),112px)}
-.full{display:grid;justify-items:center;background:var(--e) 0 0/100% 100% no-repeat}
-.full img{width:min(100%,calc((var(--vh,100vh) - var(--top,0px))*var(--r)));height:auto}
-@media(min-width:701px){.full img{-webkit-mask:linear-gradient(90deg,#0000,#000 var(--f,2%),#000 calc(100% - var(--f,2%)),#0000);mask:linear-gradient(90deg,#0000,#000 var(--f,2%),#000 calc(100% - var(--f,2%)),#0000)}}
-.row,.tri{--p:clamp(20px,4vw,56px);--g:clamp(10px,1.4vw,20px);padding:var(--p);display:grid;justify-items:center}
-.row>div,.tri>div{width:min(100%,calc((var(--vh,100vh) - 2*var(--p))*var(--r)));display:flex;align-items:flex-start;gap:var(--g)}
-.row img{flex:var(--a) 1 0;width:0;min-width:0;height:auto;aspect-ratio:var(--a);object-fit:cover}
-.row.edge{--p:0px;--g:0px}
-.tri>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));align-items:stretch}
-.tri img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}.tri .big{grid-row:1/3;aspect-ratio:auto}
-.pad+.row{padding-top:0}
-.wall{width:100%;height:min(56.25vw,var(--vh,100vh));object-fit:cover}
-@media(max-width:700px){.row>div{flex-direction:column;width:100%}.row img{flex:none;width:100%}.tri>div{grid-template-rows:none;width:100%}.tri .big{grid-row:auto;grid-column:1/3;aspect-ratio:3/2}.tri>div{grid-template-columns:1fr 1fr}}
-</style><style>picture{display:contents}picture>source{display:none}</style></head>
-<body>
-<p class="tur"><b>Afiş, logo, kitap kapağı</b></p>
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+:root{--m:22px;--h2:30px;--ds:46px;--ld:22px;--tx:17px;--h3:19px;--sm:15px;--tt:26px}
+body{overflow-x:clip;font-size:var(--tx);line-height:1.55;-webkit-font-smoothing:antialiased}
+img,svg,video{display:block;width:100%;height:auto}svg{fill:currentColor}ol,ul{list-style:none}
+h2{font-size:var(--h2);line-height:1.08;text-wrap:balance}h3{font-size:var(--h3);line-height:1.25}p{text-wrap:pretty}
+.p{position:relative;overflow:hidden}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tt{font:600 var(--tt)/1.1 Px,monospace;padding:26px var(--m) 18px;text-wrap:balance}
+.b{padding:44px var(--m)}.ld{font-size:var(--ld);line-height:1.3;text-wrap:balance}.mt{font-size:var(--sm);margin-top:22px}
+.ab .in{padding:44px var(--m);display:grid;gap:34px}.ab dl{display:grid;gap:26px}.ab dt{font-size:var(--h3);line-height:1.25;margin-bottom:6px}
+@media(min-width:900px){
+:root{--m:6vw;--h2:3.9vw;--ds:7.4vw;--ld:2.3vw;--tx:1.5vw;--h3:1.9vw;--sm:1.25vw;--tt:4.2vw}
+.p{height:var(--vh,56.25vw)}
+:where(.pic,.pic>picture)>img,.pic>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tt{position:absolute;z-index:1;left:var(--m);top:4.6vw;padding:0}
+.b{padding:5.4vw var(--m)}.mt{margin:0}
+.ab{display:grid;grid-template-rows:minmax(0,1fr) auto}.ab .in{padding:6vw var(--m) 0;grid-template-columns:32vw 50vw;gap:6vw;align-content:start}
+.ab dl{gap:2.5vw}.ab dl>div{display:grid;grid-template-columns:12vw 1fr;gap:2vw;align-items:baseline}.ab dt{margin:0}.ab .ld{margin-top:1.8vw}.ab .mt{margin-top:2.6vw;max-width:26vw}
+/* words in a column on the left, pictures to the edge of the page */
+.sp{display:grid;grid-template-columns:var(--c);grid-template-rows:minmax(0,1fr)}:where(.sp,.sp>picture)>img{height:100%;object-fit:cover}.sp .b{padding:5.4vw 3vw 5.4vw var(--m)}.sp .b h2+*{margin-top:1.8vw}
+.col{display:grid;grid-template-columns:var(--c);grid-template-rows:minmax(0,1fr)}:where(.col,.col>picture)>img{height:100%;object-fit:cover}
+.lo{display:grid;place-items:center}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-<style>
-.top{min-height:var(--vh,100vh);display:flex;flex-direction:column;justify-content:space-between;gap:64px;padding-bottom:0}
-.top h1{font-size:clamp(32px,4.2vw,62px);font-weight:500;line-height:1.1;letter-spacing:-.02em;max-width:17ch;text-wrap:balance}
-.top h1 strong{font-weight:800;text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.14em}
-.top ul{margin:0 calc(-1*clamp(20px,5vw,80px))}
-.top a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:clamp(10px,1.1vw,18px) clamp(20px,5vw,80px);color:inherit;text-decoration:none;border-top:1px solid var(--ink)}
-.top b{font-weight:700;font-size:clamp(32px,6vw,92px);line-height:1;letter-spacing:-.03em}
-.top span{white-space:nowrap}
-.top a:hover,.top a:focus-visible{background:var(--c);color:var(--t);outline:none}
+:root{color-scheme:light;--ink:#1c1c1b;--paper:#f4f3ef;--h2:32px}body{background:var(--paper);color:var(--ink);font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:400}
+h2,.ix b{font-family:Px,monospace;font-weight:600}h3{font-size:var(--tx);font-weight:700}.b h3{margin:12px 0 6px}
+.ix h1{font-size:28px;font-weight:500;line-height:1.12;letter-spacing:-.02em;padding:8px var(--m) 40px;text-wrap:balance}.ix h1 strong{font-weight:700;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.14em}
+.ix a{display:flex;flex-direction:column;padding:12px var(--m);color:inherit;text-decoration:none;border-top:1px solid var(--ink)}.ix b{font-size:22px;line-height:1.15}.ix span{white-space:nowrap}.ix a:hover,.ix a:focus-visible{background:var(--c);color:var(--t);outline:none}
 .to-afad{--c:#213d8f;--t:#fff}.to-wall{--c:#ebf0ac;--t:#0a111c}.to-origin{--c:#222221;--t:#f7f4df}.to-say{--c:#fff;--t:#000}.to-ekofit{--c:#e41e42;--t:#fff}
-@media(max-width:560px){.top a{flex-direction:column;gap:2px}}
-</style>
-<header class="pad top">
-  <h1>Bunları göstermesem <strong>içimde kalırdı.</strong></h1>
-  <nav aria-label="Projeler"><ul><li><a href="#afad" class="to-afad"><b>AFAD</b><span>Afiş kampanyası</span></a></li><li><a href="#wall" class="to-wall"><b>The Wall</b><span>Kitap kapağı</span></a></li><li><a href="#origin" class="to-origin"><b>Origin Fabric Studio</b><span>Marka ve kampanya</span></a></li><li><a href="#say" class="to-say"><b>Say-ınn</b><span>Logo</span></a></li><li><a href="#ekofit" class="to-ekofit"><b>EkoFit</b><span>Logo</span></a></li></ul></nav>
-</header>
-
-<section id="afad" style="background:#213d8f;color:#fff">
-  <div class="pad head"><h2>Hazır mısın?</h2><div><h3>AFAD için konsept afişler</h3><p>Uçaktan atlarken yanlış çantayı aldığını fark etmek için biraz geç. Afet için değil. Her afişte hazırlıksız yakalanmış biri var, soru hep aynı: Hazır mısın? Toplanma alanını e-Devlet’ten öğrenebilirsin.</p></div></div>
-  <div class="row" style="--r:1.6000"><div><picture><source type="image/avif" srcset="01.avif 1122w" sizes="100vw"><img style="--a:0.8000" decoding="async" src="01.jpg" width="1122" height="1402" loading=lazy alt="Metroda, sırtında çocuk çantasıyla uçaktan atlamak üzere olan bir adamın afişi, başlık: Hazır mısın?"></picture><picture><source type="image/avif" srcset="02.avif 1114w" sizes="100vw"><img style="--a:0.8000" decoding="async" src="02.jpg" width="1114" height="1392" loading=lazy alt="Sokakta, karate öğrencilerinin arasında pembe bornozla duran bir adamın afişi"></picture></div></div>
-</section>
-
-<section id="wall" style="background:#ebf0ac;color:#0a111c">
-  <div class="pad head"><h2>The Wall</h2><div><h3>Konsept kapak, Jean-Paul Sartre</h3></div></div>
-  <div class="full" style="--r:1.6000;--e:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAgCAIAAAC6rk4JAAABAElEQVQYGQXB3WrUUBgAwPne2d9s6oUgiIj6GupFZdmkrU2KCApFikVEvDWrm5xs0p5sX8CZqC9WSLtbRH2xQtrdIuq2QOozom4LpD4jqqZA6jNi0xQY+4zYnBcYhwVRna8wpgVRNyXGlBF1U2JMC+KkPUIaMuKkPUIaMqJuSoxpQdRNiTRkxObjCmPKiPXpY6SUEcfVQwxDRrxb38eYFsTbD/cwTXeI9+sHmOc7xHH1CNN8QKxPC0zTAVE1JabxgDj79AQpLYj2y1P0uxvE58tn+PvvBvH16jm67Yy4vH6Bbjsjvv14ia6bEFc/X6Hr9ojvv16j6/aI699vsP2zx39n/pbUA3MZTQAAAABJRU5ErkJggg==)"><picture><source type="image/avif" srcset="03-s.avif 1200w, 03.avif 2000w" sizes="100vw"><img decoding="async" src="03.jpg" width="2000" height="1250" loading=lazy alt="Dik duran The Wall kitabı, yanında üç kitaplık yığın"></picture></div>
-  <div class="row" style="--r:1.6000"><div><picture><source type="image/avif" srcset="04-s.avif 1200w, 04.avif 2000w" sizes="100vw"><img style="--a:1.6000" decoding="async" src="04.jpg" width="2000" height="1250" loading=lazy alt="Tuğla gibi dizilmiş kitaplardan bir duvar, biri öne çekilmiş"></picture></div></div>
-</section>
-
-<style>.pal{display:flex;height:clamp(90px,14vw,220px)}.pal i{display:block}</style>
-<section id="origin" style="background:#f7f4df;color:#222221">
-  <div class="pad head"><h2>Origin Fabric Studio</h2><div><h3>Marka ve pop-up kampanyası</h3><p>Tişört dediğin pamuktan olur, değil mi? Origin pek öyle düşünmüyor, daha az su isteyen liflerin peşinde. Logoyu, renkleri ve pop-up’ı tasarladım. Kartları çevirdikçe tişörtünün gerçek bedelini öğreniyorsun. Keyfin biraz kaçabilir.</p></div></div>
-  <div class="panel" style="background:#1d1f1d"><picture><source type="image/avif" srcset="05-s.avif 1200w, 05.avif 1600w" sizes="100vw"><img decoding="async" src="05.jpg" width="1600" height="398" loading="lazy" alt="Origin Fabric Studio logosu" style="width:min(72%,900px)"></picture></div>
-  <div class="pal" role="img" aria-label="Marka renkleri: krem, siyah, mavi, sarı, turuncu ve açık mavi"><i style="background:#f7f4df;flex:4"></i><i style="background:#222221;flex:4"></i><i style="background:#2b4289;flex:4"></i><i style="background:#e2df2f;flex:1.6"></i><i style="background:#f39f0d;flex:1.6"></i><i style="background:#7e93ca;flex:1.6"></i></div>
-  <div class="full" style="--r:1.4064;--e:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAgCAIAAAC6rk4JAAAAlUlEQVQYGTXBwRHCUAxDwSdg6ESpQHTin/4riRkfvKvrdwPdD6DrdwPdDyDnZjyAnMNoQM5hNCDnMBqQcxgNyDmMBuQcRgNyDqMBOYfRgJzDaEBOseQUS06x5BRLTrHkFEtOseQUS04xBMgphgA5xRAgp4CXBMg5wPfzAuQU8P28ATkFSALkFEOAnGIIkFMsOcWSU6w/HEkl57amUB8AAAAASUVORK5CYII=)"><picture><source type="image/avif" srcset="06-s.avif 1200w, 06.avif 1900w" sizes="100vw"><img decoding="async" src="06.jpg" width="1900" height="1351" loading=lazy alt="Beyond Cotton kampanyasından üç roll-up"></picture></div>
-  <div class="row" style="--r:1.5499"><div><picture><source type="image/avif" srcset="07-s.avif 1200w, 07.avif 1400w" sizes="100vw"><img style="--a:0.7499" decoding="async" src="07.jpg" width="1400" height="1867" loading=lazy alt="Dokuz kartla NEW ORIGIN yazan pop-up panosu"></picture><picture><source type="image/avif" srcset="08.avif 1080w" sizes="100vw"><img style="--a:0.8000" decoding="async" src="08.jpg" width="1080" height="1350" loading=lazy alt="Yapraktan lif çeken bir el"></picture></div></div>
-</section>
-
-<section id="say" style="background:#fff;color:#000">
-  <div class="pad head"><h2>Say-ınn</h2><div><h3>İnşaat şirketi için logo</h3><p>Eğik çatılı dört kule. Aynı eğim ismin son harflerine de bulaştı.</p></div></div>
-  <div class="row" style="--r:1.4997"><div><picture><source type="image/avif" srcset="09-s.avif 1200w, 09.avif 2200w" sizes="100vw"><img style="--a:1.4997" decoding="async" src="09.jpg" width="2200" height="1467" loading=lazy alt="Siyah dış mekân tabelasında kabartma beyaz logo"></picture></div></div>
-  <div class="panel"><picture><source type="image/avif" srcset="10-s.avif 1200w, 10.avif 1500w" sizes="100vw"><img decoding="async" src="10.jpg" width="1500" height="1237" loading="lazy" alt="Beyaz üzerine siyah Say-ınn logosu" style="width:min(70%,560px)"></picture></div>
-</section>
-
-<section id="ekofit" style="background:#272727;color:#fff">
-  <div class="pad head"><h2>EkoFit</h2><div><h3>Spor salonu için logo</h3><p>O kırmızı şekil bir nefes. Son tekrardan sonra verdiğin türden.</p></div></div>
-  <div class="panel" style="padding-top:clamp(24px,4vw,64px)"><picture><source type="image/avif" srcset="11.avif 1168w" sizes="100vw"><img decoding="async" src="11.jpg" width="1168" height="581" loading="lazy" alt="EkoFit logosu" style="width:min(76%,760px)"></picture></div>
-  <div class="tri" style="--r:2.25;background:transparent"><div><picture><source type="image/avif" srcset="12-s.avif 1200w, 12.avif 2000w" sizes="100vw"><img class="big" decoding="async" src="12.jpg" width="2000" height="1333" loading=lazy alt="Spor salonunun camında logo"></picture><picture><source type="image/avif" srcset="13-s.avif 1200w, 13.avif 1500w" sizes="100vw"><img decoding="async" src="13.jpg" width="1500" height="1000" loading=lazy alt="Tuğlaların üstünde EkoFit kartviziti"></picture><picture><source type="image/avif" srcset="14-s.avif 1200w, 14.avif 1500w" sizes="100vw"><img decoding="async" src="14.jpg" width="1500" height="1000" loading=lazy alt="Laptop üstünde EkoFit çıkartmaları"></picture></div></div>
-  <picture><source type="image/avif" srcset="15-s.avif 1200w, 15.avif 1800w" sizes="100vw"><img class="wall" decoding="async" src="15.jpg" width="1800" height="1125" loading=lazy alt="E ve F harflerinden kırmızı beyaz desen"></picture>
-</section>
+.lo{display:grid;place-items:center;padding:64px var(--m)}.pal{display:flex;height:72px}.pal i{display:block}
+.wall{background:#c5cb7c;color:#0a111c}
+@media(min-width:900px){:root{--h2:4.4vw}.sp .b h2+h3{margin-top:2vw}.b h3{margin:0 0 .5vw}.sp .b p{font-size:1.4vw}
+.ix{display:grid;align-content:space-between}.ix h1{font-size:4.1vw;padding:12.4vw var(--m) 0}.ix a{flex-direction:row;justify-content:space-between;align-items:baseline;padding:.98vw var(--m)}.ix b{font-size:2.9vw}
+.lo{padding:0}.wall .b{position:absolute;z-index:1;right:0;top:0;width:45vw;padding:5.4vw 0 0}.wall h3{margin-top:1.4vw}
+.or{grid-template-rows:1fr 8vw}.or .pal{grid-column:1/-1;height:auto}.tri{display:grid;grid-template:repeat(2,minmax(0,1fr))/2fr 1fr}.tri img{height:100%;object-fit:cover}.tri .big{grid-row:1/3;object-position:78% 50%}}
+</style><style>picture{display:contents}picture>source{display:none}</style></head>
+<body class="odds">
+<header class="p ix"><p class="tt">Afiş, logo, kitap kapağı</p><h1>Bunları göstermesem <strong>içimde kalırdı.</strong></h1><nav aria-label="Projeler"><ul><li><a href="#afad" class="to-afad"><b>AFAD</b><span>Afiş kampanyası</span></a></li><li><a href="#wall" class="to-wall"><b>The Wall</b><span>Kitap kapağı</span></a></li><li><a href="#origin" class="to-origin"><b>Origin Fabric Studio</b><span>Marka ve kampanya</span></a></li><li><a href="#say" class="to-say"><b>Say-ınn</b><span>Logo</span></a></li><li><a href="#ekofit" class="to-ekofit"><b>EkoFit</b><span>Logo</span></a></li></ul></nav></header>
+<section class="p sp" id="afad" style="--c:30vw 1fr 1fr;background:#213d8f;color:#fff"><div class="b"><h2>Hazır mısın?</h2><h3>AFAD için konsept afişler</h3><p>Uçaktan atlarken yanlış çantayı aldığını fark etmek için biraz geç. Afet için değil. Her afişte hazırlıksız yakalanmış biri var, soru hep aynı: Hazır mısın? Toplanma alanını <span style="white-space:nowrap">e-Devlet’ten</span> öğrenebilirsin.</p></div><picture><source type="image/avif" srcset="01.avif 1122w" sizes="100vw"><img decoding="async" src="01.jpg" width="1122" height="1402" alt="Metroda, sırtında çocuk çantasıyla uçaktan atlamak üzere olan bir adamın afişi, başlık: Hazır mısın?"></picture><picture><source type="image/avif" srcset="02.avif 1114w" sizes="100vw"><img decoding="async" src="02.jpg" width="1114" height="1392" loading="lazy" alt="Sokakta, karate öğrencilerinin arasında pembe bornozla duran bir adamın afişi"></picture></section>
+<section class="p pic wall" id="wall"><div class="b"><h2>The Wall</h2><h3>Konsept kapak, Jean-Paul Sartre</h3></div><img decoding="async" src="03w.jpg" width="2222" height="1250" loading="lazy" alt="Dik duran The Wall kitabı, yanında üç kitaplık yığın"></section>
+<section class="p pic" style="background:#ebf0ac"><picture><source type="image/avif" srcset="04-s.avif 1200w, 04.avif 2000w" sizes="100vw"><img decoding="async" src="04.jpg" width="2000" height="1250" loading="lazy" alt="Tuğla gibi dizilmiş kitaplardan bir duvar, biri öne çekilmiş"></picture></section>
+<section class="p sp or" id="origin" style="--c:44vw 1fr;background:#f7f4df;color:#222221"><div class="b"><h2>Origin Fabric Studio</h2><h3>Marka ve pop-up kampanyası</h3><p>Tişört dediğin pamuktan olur, değil mi? Origin pek öyle düşünmüyor, daha az su isteyen liflerin peşinde. Logoyu, renkleri ve pop-up’ı tasarladım. Kartları çevirdikçe tişörtünün gerçek bedelini öğreniyorsun. Keyfin biraz kaçabilir.</p></div><div class="lo" style="background:#1d1f1d"><picture><source type="image/avif" srcset="05-s.avif 1200w, 05.avif 1600w" sizes="100vw"><img decoding="async" src="05.jpg" width="1600" height="398" loading="lazy" style="width:min(78%,40vw);min-width:220px" alt="Origin Fabric Studio logosu"></picture></div><div class="pal" role="img" aria-label="Marka renkleri: krem, siyah, mavi, sarı, turuncu ve açık mavi"><i style="background:#f7f4df;flex:4"></i><i style="background:#222221;flex:4"></i><i style="background:#2b4289;flex:4"></i><i style="background:#e2df2f;flex:1.6"></i><i style="background:#f39f0d;flex:1.6"></i><i style="background:#7e93ca;flex:1.6"></i></div></section>
+<section class="p pic" style="background:#24335a"><img decoding="async" src="06w.jpg" width="2400" height="1350" loading="lazy" alt="Beyond Cotton kampanyasından üç roll-up"></section>
+<section class="p col" style="--c:42.2vw 1fr;background:#f7f4df"><picture><source type="image/avif" srcset="07-s.avif 1200w, 07.avif 1400w" sizes="100vw"><img decoding="async" src="07.jpg" width="1400" height="1867" loading="lazy" alt="Dokuz kartla NEW ORIGIN yazan pop-up panosu"></picture><picture><source type="image/avif" srcset="08.avif 1080w" sizes="100vw"><img decoding="async" src="08.jpg" width="1080" height="1350" loading="lazy" style="object-position:50% 38%" alt="Yapraktan lif çeken bir el"></picture></section>
+<section class="p sp" id="say" style="--c:36vw 1fr;background:#000;color:#fff"><div class="b"><h2>Say-ınn</h2><h3>İnşaat şirketi için logo</h3><p>Eğik çatılı dört kule. Aynı eğim ismin son harflerine de bulaştı.</p></div><div class="lo" style="background:#fff"><picture><source type="image/avif" srcset="10-s.avif 1200w, 10.avif 1500w" sizes="100vw"><img decoding="async" src="10.jpg" width="1500" height="1237" loading="lazy" style="width:min(74%,42vw);min-width:220px" alt="Beyaz üzerine siyah Say-ınn logosu"></picture></div></section>
+<section class="p pic"><img decoding="async" src="09w.jpg" width="2400" height="1350" loading="lazy" alt="Siyah dış mekân tabelasında kabartma beyaz logo"></section>
+<section class="p sp" id="ekofit" style="--c:36vw 1fr;background:#e41e42;color:#fff"><div class="b"><h2>EkoFit</h2><h3>Spor salonu için logo</h3><p>O kırmızı şekil bir nefes. Son tekrardan sonra verdiğin türden.</p></div><div class="lo" style="background:#272727"><picture><source type="image/avif" srcset="11.avif 1168w" sizes="100vw"><img decoding="async" src="11.jpg" width="1168" height="581" loading="lazy" style="width:min(80%,46vw);min-width:220px" alt="EkoFit logosu"></picture></div></section>
+<section class="p tri"><picture><source type="image/avif" srcset="12-s.avif 1200w, 12.avif 2000w" sizes="100vw"><img decoding="async" src="12.jpg" width="2000" height="1333" loading="lazy" class="big" alt="Spor salonunun camında logo"></picture><picture><source type="image/avif" srcset="13-s.avif 1200w, 13.avif 1500w" sizes="100vw"><img decoding="async" src="13.jpg" width="1500" height="1000" loading="lazy" alt="Tuğlaların üstünde EkoFit kartviziti"></picture><picture><source type="image/avif" srcset="14-s.avif 1200w, 14.avif 1500w" sizes="100vw"><img decoding="async" src="14.jpg" width="1500" height="1000" loading="lazy" alt="Laptop üstünde EkoFit çıkartmaları"></picture></section>
+<section class="p pic" style="background:#e41e42"><picture><source type="image/avif" srcset="15-s.avif 1200w, 15.avif 1800w" sizes="100vw"><img decoding="async" src="15.jpg" width="1800" height="1125" loading="lazy" alt="E ve F harflerinden kırmızı beyaz desen"></picture></section>
 
 <script>
-// shown inside the portfolio box: report the height, pass scrolling at the edges and Escape on, scroll the box for in-page links
+// shown inside the portfolio box: report the height and where each page starts, pass scrolling and the keys on
 if (parent !== self) {
   const send = m => parent.postMessage(m, '*'), root = document.documentElement; root.style.overflow = 'hidden'; root.style.scrollBehavior = 'auto';
-  const view = h => root.style.setProperty('--vh', h + 'px'); view(+(location.hash.match(/vh=(\d+)/) || [0, 760])[1]);
+  const view = h => root.style.setProperty('--vh', h + 'px');
+  view(+(location.hash.match(/vh=(\d+)/) || [0, 620])[1]);
   addEventListener('message', e => { if (e.source === parent && e.data && e.data.boxView) view(e.data.boxView); });
-  const say = () => send({ boxPage: document.body.offsetHeight }); new ResizeObserver(say).observe(document.body); addEventListener('load', say);
-  addEventListener('keydown', e => { if (e.key === 'Escape') send({ boxPage: 'close' }); });
+  const say = () => send({ boxPage: document.body.offsetHeight, stops: innerWidth >= 900 ? [...document.querySelectorAll('.p')].map(e => Math.round(e.getBoundingClientRect().top + scrollY)) : [] }); new ResizeObserver(say).observe(document.body); addEventListener('load', say);
+  addEventListener('keydown', e => { if (e.key === 'Escape') send({ boxPage: 'close' }); else if (/^(Arrow|Page)(Up|Down)$/.test(e.key) && !e.defaultPrevented && !e.target.closest('input')) send({ boxKey: e.key }); });
   addEventListener('wheel', e => send({ boxWheel: e.deltaY }), { passive: true });
   for (const n of ['touchstart', 'touchmove', 'touchend']) addEventListener(n, e => send({ boxTouch: n, y: (e.touches[0] || e.changedTouches[0]).screenY }), { passive: true });
   addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), t = a && document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); send({ boxScroll: t.getBoundingClientRect().top }); } });
 }
 </script>
-<style>.top{gap:clamp(20px,calc(var(--vh,100vh)*.05),64px)}.top h1{font-size:clamp(28px,min(4.2vw,calc(var(--vh,100vh)*.062)),62px)}@media(min-width:561px){.top b{font-size:clamp(20px,min(3.7vw,calc(var(--vh,100vh)*.052)),56px)!important}.top a{padding-block:clamp(6px,calc(var(--vh,100vh)*.0135),18px)}}.panel{padding-block:clamp(40px,calc(var(--vh,100vh)*.13),140px)}</style>
 </body>
 </html>

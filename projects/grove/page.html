@@ -15,137 +15,67 @@
 @font-face{font-family:'Kanit';font-weight:500;font-style:normal;font-display:swap;src:url(../f/6a254ee125.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
 @font-face{font-family:'Kanit';font-weight:600;font-style:normal;font-display:swap;src:url(../f/201d1d24b4.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Kanit';font-weight:600;font-style:normal;font-display:swap;src:url(../f/41863b69f4.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px.woff2) format("woff2");font-display:block}@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF;font-display:block}
 </style>
 <style>
-:root{color-scheme:dark;--green:#13833d;--blue:#0046d0;--pink:#f698c1;--black:#0b0b0b}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--black);color:#fff;font:300 18px/1.55 Kanit,system-ui,sans-serif;overflow-x:clip}
-img{display:block;width:100%;height:auto}
-h1,h2,h3,p,ol{margin:0}
-h2{font-weight:500;font-size:clamp(32px,5vw,60px);line-height:1.05;text-wrap:balance}
-.pad{padding:clamp(56px,9vw,120px) clamp(20px,6vw,96px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-<style id="tur">@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px.woff2) format("woff2");font-display:block}@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF;font-display:block}.tur{margin:0;padding:clamp(26px,3.6vw,54px) clamp(20px,6vw,96px) clamp(16px,2.2vw,32px);background:linear-gradient(90deg,rgb(48,122,69) 33%,rgb(48,122,69) 67%);color:#fff}.tur b{display:block;font:600 1em/1.08 Px,monospace;font-size:clamp(24px,5.4vw,70px);text-wrap:balance}</style><style id="fit">
-/* --vh is the visible height of the sheet. .full: one picture, whole, its own backdrop carried on to both sides. .row: pictures side by side at one height. .tri: one big, two small. */
-.pad{padding-block:clamp(44px,min(8vw,calc(var(--vh,100vh)*.11)),112px)}
-.full{display:grid;justify-items:center;background:var(--e) 0 0/100% 100% no-repeat}
-.full img{width:min(100%,calc((var(--vh,100vh) - var(--top,0px))*var(--r)));height:auto}
-@media(min-width:701px){.full img{-webkit-mask:linear-gradient(90deg,#0000,#000 var(--f,2%),#000 calc(100% - var(--f,2%)),#0000);mask:linear-gradient(90deg,#0000,#000 var(--f,2%),#000 calc(100% - var(--f,2%)),#0000)}}
-.row,.tri{--p:clamp(20px,4vw,56px);--g:clamp(10px,1.4vw,20px);padding:var(--p);display:grid;justify-items:center}
-.row>div,.tri>div{width:min(100%,calc((var(--vh,100vh) - 2*var(--p))*var(--r)));display:flex;align-items:flex-start;gap:var(--g)}
-.row img{flex:var(--a) 1 0;width:0;min-width:0;height:auto;aspect-ratio:var(--a);object-fit:cover}
-.row.edge{--p:0px;--g:0px}
-.tri>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));align-items:stretch}
-.tri img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}.tri .big{grid-row:1/3;aspect-ratio:auto}
-.pad+.row{padding-top:0}
-.wall{width:100%;height:min(56.25vw,var(--vh,100vh));object-fit:cover}
-@media(max-width:700px){.row>div{flex-direction:column;width:100%}.row img{flex:none;width:100%}.tri>div{grid-template-rows:none;width:100%}.tri .big{grid-row:auto;grid-column:1/3;aspect-ratio:3/2}.tri>div{grid-template-columns:1fr 1fr}}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+:root{--m:22px;--h2:30px;--ds:46px;--ld:22px;--tx:17px;--h3:19px;--sm:15px;--tt:26px}
+body{overflow-x:clip;font-size:var(--tx);line-height:1.55;-webkit-font-smoothing:antialiased}
+img,svg,video{display:block;width:100%;height:auto}svg{fill:currentColor}ol,ul{list-style:none}
+h2{font-size:var(--h2);line-height:1.08;text-wrap:balance}h3{font-size:var(--h3);line-height:1.25}p{text-wrap:pretty}
+.p{position:relative;overflow:hidden}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tt{font:600 var(--tt)/1.1 Px,monospace;padding:26px var(--m) 18px;text-wrap:balance}
+.b{padding:44px var(--m)}.ld{font-size:var(--ld);line-height:1.3;text-wrap:balance}.mt{font-size:var(--sm);margin-top:22px}
+.ab .in{padding:44px var(--m);display:grid;gap:34px}.ab dl{display:grid;gap:26px}.ab dt{font-size:var(--h3);line-height:1.25;margin-bottom:6px}
+@media(min-width:900px){
+:root{--m:6vw;--h2:3.9vw;--ds:7.4vw;--ld:2.3vw;--tx:1.5vw;--h3:1.9vw;--sm:1.25vw;--tt:4.2vw}
+.p{height:var(--vh,56.25vw)}
+:where(.pic,.pic>picture)>img,.pic>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tt{position:absolute;z-index:1;left:var(--m);top:4.6vw;padding:0}
+.b{padding:5.4vw var(--m)}.mt{margin:0}
+.ab{display:grid;grid-template-rows:minmax(0,1fr) auto}.ab .in{padding:6vw var(--m) 0;grid-template-columns:32vw 50vw;gap:6vw;align-content:start}
+.ab dl{gap:2.5vw}.ab dl>div{display:grid;grid-template-columns:12vw 1fr;gap:2vw;align-items:baseline}.ab dt{margin:0}.ab .ld{margin-top:1.8vw}.ab .mt{margin-top:2.6vw;max-width:26vw}
+/* words in a column on the left, pictures to the edge of the page */
+.sp{display:grid;grid-template-columns:var(--c);grid-template-rows:minmax(0,1fr)}:where(.sp,.sp>picture)>img{height:100%;object-fit:cover}.sp .b{padding:5.4vw 3vw 5.4vw var(--m)}.sp .b h2+*{margin-top:1.8vw}
+.col{display:grid;grid-template-columns:var(--c);grid-template-rows:minmax(0,1fr)}:where(.col,.col>picture)>img{height:100%;object-fit:cover}
+.lo{display:grid;place-items:center}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{color-scheme:dark;--green:#13833d;--blue:#0046d0;--pink:#f698c1;--bk:#0b0b0b;--h2:32px}body{background:var(--bk);color:#fff;font-family:Kanit,system-ui,sans-serif;font-weight:300}
+h2,dt{font-weight:500}.tt{background:rgb(48,122,69)}.lg{width:190px}.ab .ld{margin-top:22px;font-weight:500}.ab dt{color:var(--pink)}.mt{color:#c4c4c4}
+.st{height:110px;background:#fff url(02.jpg) center/auto 210% repeat-x;background-image:image-set(url(02.avif) type("image/avif"),url(02.jpg) type("image/jpeg"))}
+.fl{background:var(--blue)}.fl ol{display:grid;grid-template-columns:repeat(2,1fr);gap:32px 16px;margin-top:28px}.fl img{border:4px solid #000;border-radius:16px}.fl b{display:block;font-weight:500;font-size:20px;line-height:1.2;margin:14px 0 4px}.fl li p{font-size:15px;line-height:1.45}
+.sx{background:var(--green)}.sx .b p{margin-top:14px}.sx .six{display:grid;grid-template-columns:repeat(3,1fr)}
+@media(min-width:900px){:root{--h2:3.9vw;--tx:1.6vw}.cv{background:rgb(48,122,69)}:where(.cv,.cv>picture)>img{top:5.4vw!important;height:100%!important;mask:linear-gradient(#0000 1%,#000 9%)}.tt{background:none}
+.lg{width:24vw}.st{height:12vw}.ab .in{padding-top:5.4vw}.ab .ld{margin-top:2.4vw;font-size:2.7vw;line-height:1.2}.ab .mt{margin-top:2vw}.ab dl{gap:2.2vw}.ab dl>div{grid-template-columns:14vw 1fr}
+.fl .b{padding-block:3.6vw 0}.fl h2{font-size:3vw}.fl ol{grid-template-columns:repeat(5,15.2vw);justify-content:space-between;gap:0;margin-top:2vw}.fl img{border-width:.36vw;border-radius:1.6vw}.fl b{font-size:1.8vw;margin:1vw 0 .2vw}.fl li p{font-size:1.25vw;line-height:1.4}
+.sx .b{height:20.2vw;padding-block:0;display:grid;grid-template-columns:36vw 1fr;gap:6vw;align-items:center}.sx .b p{margin:0}.sx .six{grid-template-columns:repeat(6,1fr)}}
 </style><style>picture{display:contents}picture>source{display:none}</style></head>
-<body>
-<p class="tur"><b>Uygulama tasarımı</b></p>
-
-<style>
-.hero{background:var(--green)}
-.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-</style>
-<header class="hero">
-  <h1>GROVE</h1>
-  <div class="full" style="--r:1.7771;--e:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAgCAIAAAC6rk4JAAAApElEQVQYGTXBTQ+BAAAG4Pf9I4qJNabGGoVCdTH+gUMHhxatfM7H0YGf7fQ+D91XCqH7SiF0ngmEziOB0LnHEDq3GMLBdQVh/7KE0D4vIGyfIgjNKoSwcZxBaBQBhM3ch7BTBBDa5QzCXh1B2K8jCHt1CKFdzSHsllMIrYMPYSsfQ2juPQiNbARhczeE0Mo8CAflHELvnUI4+awh9L8bCP3fFvIHuS8bSP27l80AAAAASUVORK5CYII=);--top:calc(clamp(26px,3.6vw,54px) + clamp(16px,2.2vw,32px) + clamp(24px,5.4vw,70px)*1.08);--f:3%"><picture><source type="image/avif" srcset="01-s.avif 1200w, 01.avif 2200w" sizes="100vw"><img decoding="async" src="01.jpg" width="2200" height="1238" alt="Yeşil zeminde GROVE ekranlarını gösteren beş telefon: boyama, ana sayfa, çekim, park haritası ve renk seçimi"></picture></div>
-</header>
-
-<style>
-.about{min-height:var(--vh,100vh);display:flex;flex-direction:column}
-.about .in{flex:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px clamp(40px,8vw,128px);align-content:center}
-.about .logo{width:clamp(180px,22vw,300px)}
-.about .lead{margin-top:24px;font-size:clamp(26px,2.9vw,40px);font-weight:500;line-height:1.2;max-width:18ch;text-wrap:balance}
-.about .meta{margin-top:28px;font-size:16px;color:#bdbdbd;max-width:32ch}
-.about .txt{display:grid;gap:clamp(28px,3.2vw,42px)}
-.about h3{margin-bottom:10px;font-size:clamp(26px,2.5vw,34px);line-height:1.2;font-weight:500;color:var(--pink)}
-.about .txt p{max-width:60ch}
-.strip{height:clamp(110px,15vw,220px);background:#fff url(02.jpg) center/auto 210% repeat-x;background-image:image-set(url(02.avif) type("image/avif"),url(02.jpg) type("image/jpeg"))}
-@media(max-width:800px){.about .in{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="about">
-  <div class="pad in">
-    <div>
-      <img decoding="async" class="logo" src="03.png" alt="grove">
-      <p class="lead">Az önce çok iyi bir desenin üstünden geçtin.</p>
-      <p class="meta">Konsept, uygulama arayüzü, görsel kimlik ve whiteboard tasarımı, 2026</p>
-    </div>
-    <div class="txt">
-      <div><h3>Nedir?</h3><p>Kültürpark’ta geçirdiğin vakit daha anlamlı olsun, biraz da uzasın diye yapılmış bir uygulama. Gördüğün desenin fotoğrafını çekiyorsun, uygulama onu çizime çeviriyor, sen de parktaki whiteboard’da boyuyorsun.</p></div>
-      <div><h3>Neden var?</h3><p>Halk bu parkı daha çok sahiplensin diye. Bir de her gün yanından geçip görmediğimiz şeyleri fark edelim diye. Yaprak damarı, ağaç kabuğu, parke taşı. Hepsi zaten oradaydı.</p></div>
-      <div><h3>Ortaya ne çıkıyor?</h3><p>Herkes kendi desenini boyuyor, yanındakine karışmıyor. Whiteboard’lar doldukça parkın ortak defterine dönüşüyor. Sonra hepsi Kültürpark × People adlı kitapta toplanıyor.</p></div>
-    </div>
-  </div>
-  <div class="strip" aria-hidden="true"></div>
-</section>
-
-<style>
-.flow{background:var(--blue)}
-.flow h2{max-width:20ch}
-.flow ol{list-style:none;padding:0;margin-top:clamp(32px,5vw,64px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(36px,4.5vw,68px) clamp(16px,2.4vw,36px)}
-.flow img{border-radius:clamp(14px,1.8vw,26px);border:clamp(4px,.5vw,7px) solid #000}
-.flow b{display:block;font-weight:500;font-size:22px;line-height:1.2;margin:18px 0 4px}
-.flow li p{font-size:16px;line-height:1.45}
-@media(max-width:900px){.flow ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="pad flow">
-  <h2>Desen avı: Kültürpark’ta nasıl daha fazla vakit geçirilir?</h2>
-  <ol>
-    <li><picture><source type="image/avif" srcset="04.avif 720w" sizes="100vw"><img decoding="async" src="04.jpg" width="720" height="1559" loading="lazy" alt="Grove logolu karşılama ekranı"></picture><b>Fark et</b><p>Biraz yavaşla. Park bir yere kaçmıyor.</p></li>
-    <li><picture><source type="image/avif" srcset="05.avif 720w" sizes="100vw"><img decoding="async" src="05.jpg" width="720" height="1559" loading="lazy" alt="Üç renkli kartın olduğu ana sayfa"></picture><b>Seç</b><p>Parkı gez, desen yakala ya da önce nasıl çalıştığına bak.</p></li>
-    <li><picture><source type="image/avif" srcset="06.avif 720w" sizes="100vw"><img decoding="async" src="06.jpg" width="720" height="1559" loading="lazy" alt="Kamera karesinde yaprak olan çekim ekranı"></picture><b>Yakala</b><p>Gözüne takıldıysa çek.</p></li>
-    <li><picture><source type="image/avif" srcset="07.avif 720w" sizes="100vw"><img decoding="async" src="07.jpg" width="720" height="1559" loading="lazy" alt="Yaprağın çizgi hali"></picture><b>Dönüştür</b><p>Çizgiler uygulamadan, renkler senden.</p></li>
-    <li><picture><source type="image/avif" srcset="08.avif 720w" sizes="100vw"><img decoding="async" src="08.jpg" width="720" height="1559" loading="lazy" alt="Yakalanan desenlerin kişisel galerisi"></picture><b>Sakla</b><p>Galerinde sadece senin buldukların var.</p></li>
-    <li><picture><source type="image/avif" srcset="09.avif 720w" sizes="100vw"><img decoding="async" src="09.jpg" width="720" height="1559" loading="lazy" alt="Parke taşlarının çizgi hali"></picture><b>Karar ver</b><p>Hangisini boyayacaksın? Zor kısım burası.</p></li>
-    <li><picture><source type="image/avif" srcset="10.avif 720w" sizes="100vw"><img decoding="async" src="10.jpg" width="720" height="1559" loading="lazy" alt="Desenin gönderildiğini söyleyen onay ekranı"></picture><b>Gönder</b><p>Desenin whiteboard’a doğru yola çıktı.</p></li>
-    <li><picture><source type="image/avif" srcset="11.avif 720w" sizes="100vw"><img decoding="async" src="11.jpg" width="720" height="1559" loading="lazy" alt="Beş whiteboard’un yerini gösteren park haritası"></picture><b>Keşfet</b><p>Whiteboard’lar parkın dört bir yanında.</p></li>
-    <li><picture><source type="image/avif" srcset="12.avif 720w" sizes="100vw"><img decoding="async" src="12.jpg" width="720" height="1559" loading="lazy" alt="Yürüyerek altı dakika uzaktaki whiteboard’u gösteren harita"></picture><b>Yürü</b><p>En yakını kaç dakika, harita söylüyor.</p></li>
-    <li><picture><source type="image/avif" srcset="13.avif 720w" sizes="100vw"><img decoding="async" src="13.jpg" width="720" height="1559" loading="lazy" alt="Altı renkli seçim ekranı"></picture><b>Boya</b><p>Rengini seç, içini doldur.</p></li>
-  </ol>
-</section>
-
-<div class="row" style="--r:1.5000;background:#0b0b0b"><div><picture><source type="image/avif" srcset="14-s.avif 1200w, 14.avif 2400w" sizes="100vw"><img style="--a:1.5000" decoding="async" src="14.jpg" width="2352" height="1568" loading="lazy" alt="Parkta renkli yaprak, taş ve ağaç halkalarıyla dolu büyük GROVE whiteboard’u, önünden geçen insanlar"></picture></div></div>
-
-<style>
-.six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-@media(max-width:700px){.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style>
-<section class="six" aria-label="Altı boyama ekranı: kırmızı, sarı, pembe, yeşil, siyah ve mavi">
-  <picture><source type="image/avif" srcset="15.avif 600w" sizes="100vw"><img decoding="async" src="15.jpg" width="600" height="1299" loading="lazy" alt=""></picture><picture><source type="image/avif" srcset="16.avif 600w" sizes="100vw"><img decoding="async" src="16.jpg" width="600" height="1299" loading="lazy" alt=""></picture><picture><source type="image/avif" srcset="17.avif 600w" sizes="100vw"><img decoding="async" src="17.jpg" width="600" height="1299" loading="lazy" alt=""></picture><picture><source type="image/avif" srcset="18.avif 600w" sizes="100vw"><img decoding="async" src="18.jpg" width="600" height="1299" loading="lazy" alt=""></picture><picture><source type="image/avif" srcset="19.avif 600w" sizes="100vw"><img decoding="async" src="19.jpg" width="600" height="1299" loading="lazy" alt=""></picture><picture><source type="image/avif" srcset="20.avif 600w" sizes="100vw"><img decoding="async" src="20.jpg" width="600" height="1299" loading="lazy" alt=""></picture>
-</section>
-
-<style>
-.cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(32px,7vw,112px);align-items:end}
-.cap p{max-width:50ch}
-@media(max-width:800px){.cap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="pad cap" style="background:var(--green)">
-  <h2>Telefon sprey boyaya dönüşüyor.</h2>
-  <p>Ekran seçtiğin renge bürünüyor. Basılı tut, kendi çizgilerinin içini boya. Başkasının deseni nasıl bıraktıysa öyle kalıyor.</p>
-</section>
-
-<div class="full" style="--r:1.5000;--e:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAgCAIAAAC6rk4JAAAASElEQVQYGTXBsQEAAAABIP4/OpMqckWuyBW5IlfkilyRK3JFrsgVuSJX5IpckStyRa7IFbkiV+SKXJErckWuyBW5IlfkilyRG4FhX8HAfejYAAAAAElFTkSuQmCC)"><picture><source type="image/avif" srcset="21-s.avif 1200w, 21.avif 1800w" sizes="100vw"><img decoding="async" src="21.jpg" width="1800" height="1200" loading="lazy" alt="Beyaz zeminde iki telefon: yaprak çizimi ve gönderim onayı"></picture></div>
-
-<div class="full" style="--r:1.7778;--e:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAgCAIAAAC6rk4JAAABCUlEQVQYGQXB+29LARgA0PP9/797xiOIIESEiLBHZ5vMrKuiq+pt79z2lrAt9V677ptzIl9OUb5eReTaFPtvGohsHKFqriNy9QCj3U1ELn/DuL2FyKWvGL/bRuTzCepOE5HPxqi7LUQ+rVD32oh8UqLuf0Dk4wHqYg+Rj/qYlD1EPuxh8rmPyAdd1NUAkfc7qEdDRN57j2o0ROTdNspqgMg7LXzaLxB5exedsofIWzt4O+gi8uY2doo9xOLGFppFFzG//gqt4UfE8bVNdKoC8ffqBkbfvyD+XFnH9PdPxK/La/g3O0b8uNTAbD5DTC+uYH5ygji6sIzFYoE4PL+E0zxFHJx7gbOzxH/FRKN/OD2UQAAAAABJRU5ErkJggg==)"><picture><source type="image/avif" srcset="22-s.avif 1200w, 22.avif 2000w" sizes="100vw"><img decoding="async" src="22.jpg" width="2000" height="1125" loading="lazy" alt="Pembe zeminde Kültürpark × People kitapçığı, kapalı ve iki desende açık"></picture></div>
-
-<div class="row" style="--r:1.3996;background:var(--blue)"><div><picture><source type="image/avif" srcset="23-s.avif 1200w, 23.avif 2000w" sizes="100vw"><img style="--a:1.3996" decoding="async" src="23.jpg" width="2000" height="1430" loading="lazy" alt="Aydınlatma direğinde “Look closer” yazan iki mavi GROVE afişi"></picture></div></div>
+<body class="grove">
+<header class="p pic cv"><h1 class="sr">GROVE</h1><p class="tt">Uygulama tasarımı</p><picture><source type="image/avif" srcset="01-s.avif 1200w, 01.avif 2200w" sizes="100vw"><img decoding="async" src="01.jpg" width="2200" height="1238" alt="Yeşil zeminde GROVE ekranlarını gösteren beş telefon: boyama, ana sayfa, çekim, park haritası ve renk seçimi"></picture></header>
+<section class="p ab "><div class="in"><div><img decoding="async" src="03.png" width="900" height="296" loading="lazy" class="lg" alt="grove"><p class="ld">Az önce çok iyi bir desenin üstünden geçtin.</p><p class="mt">Konsept, uygulama arayüzü, görsel kimlik ve whiteboard tasarımı, 2026</p></div><dl><div><dt>Nedir?</dt><dd>Kültürpark’ta geçirdiğin vakit daha anlamlı olsun, biraz da uzasın diye yapılmış bir uygulama. Gördüğün desenin fotoğrafını çekiyorsun, uygulama onu çizime çeviriyor, sen de parktaki whiteboard’da boyuyorsun.</dd></div><div><dt>Neden var?</dt><dd>Halk bu parkı daha çok sahiplensin diye. Bir de her gün yanından geçip görmediğimiz şeyleri fark edelim diye. Yaprak damarı, ağaç kabuğu, parke taşı. Hepsi zaten oradaydı.</dd></div><div><dt>Ortaya ne çıkıyor?</dt><dd>Herkes kendi desenini boyuyor, yanındakine karışmıyor. Whiteboard’lar doldukça parkın ortak defterine dönüşüyor. Sonra hepsi Kültürpark&nbsp;×&nbsp;People adlı kitapta toplanıyor.</dd></div></dl></div><div class="st" aria-hidden="true"></div></section>
+<section class="p fl"><div class="b"><h2>Desen avı: Kültürpark’ta nasıl daha fazla vakit geçirilir?</h2><ol><li><picture><source type="image/avif" srcset="04.avif 720w" sizes="100vw"><img decoding="async" src="04.jpg" width="720" height="1559" loading="lazy" alt="Grove logolu karşılama ekranı"></picture><b>Fark et</b><p>Biraz yavaşla. Park bir yere kaçmıyor.</p></li><li><picture><source type="image/avif" srcset="05.avif 720w" sizes="100vw"><img decoding="async" src="05.jpg" width="720" height="1559" loading="lazy" alt="Üç renkli kartın olduğu ana sayfa"></picture><b>Seç</b><p>Parkı gez, desen yakala ya da önce nasıl çalıştığına bak.</p></li><li><picture><source type="image/avif" srcset="06.avif 720w" sizes="100vw"><img decoding="async" src="06.jpg" width="720" height="1559" loading="lazy" alt="Kamera karesinde yaprak olan çekim ekranı"></picture><b>Yakala</b><p>Gözüne takıldıysa çek.</p></li><li><picture><source type="image/avif" srcset="07.avif 720w" sizes="100vw"><img decoding="async" src="07.jpg" width="720" height="1559" loading="lazy" alt="Yaprağın çizgi hali"></picture><b>Dönüştür</b><p>Çizgiler uygulamadan, renkler senden.</p></li><li><picture><source type="image/avif" srcset="08.avif 720w" sizes="100vw"><img decoding="async" src="08.jpg" width="720" height="1559" loading="lazy" alt="Yakalanan desenlerin kişisel galerisi"></picture><b>Sakla</b><p>Galerinde sadece senin buldukların var.</p></li></ol></div></section>
+<section class="p fl"><div class="b"><h2>Yakaladın. Şimdi sıra boyamakta.</h2><ol><li><picture><source type="image/avif" srcset="09.avif 720w" sizes="100vw"><img decoding="async" src="09.jpg" width="720" height="1559" loading="lazy" alt="Parke taşlarının çizgi hali"></picture><b>Karar ver</b><p>Hangisini boyayacaksın? Zor kısım burası.</p></li><li><picture><source type="image/avif" srcset="10.avif 720w" sizes="100vw"><img decoding="async" src="10.jpg" width="720" height="1559" loading="lazy" alt="Desenin gönderildiğini söyleyen onay ekranı"></picture><b>Gönder</b><p>Desenin whiteboard’a doğru yola çıktı.</p></li><li><picture><source type="image/avif" srcset="11.avif 720w" sizes="100vw"><img decoding="async" src="11.jpg" width="720" height="1559" loading="lazy" alt="Beş whiteboard’un yerini gösteren park haritası"></picture><b>Keşfet</b><p>Whiteboard’lar parkın dört bir yanında.</p></li><li><picture><source type="image/avif" srcset="12.avif 720w" sizes="100vw"><img decoding="async" src="12.jpg" width="720" height="1559" loading="lazy" alt="Yürüyerek altı dakika uzaktaki whiteboard’u gösteren harita"></picture><b>Yürü</b><p>En yakını kaç dakika, harita söylüyor.</p></li><li><picture><source type="image/avif" srcset="13.avif 720w" sizes="100vw"><img decoding="async" src="13.jpg" width="720" height="1559" loading="lazy" alt="Altı renkli seçim ekranı"></picture><b>Boya</b><p>Rengini seç, içini doldur.</p></li></ol></div></section>
+<section class="p pic"><img decoding="async" src="14w.jpg" width="2400" height="1350" loading="lazy" alt="Parkta renkli yaprak, taş ve ağaç halkalarıyla dolu büyük GROVE whiteboard’u, önünden geçen insanlar"></section>
+<section class="p sx"><div class="b"><h2>Telefon sprey boyaya dönüşüyor.</h2><p>Ekran seçtiğin renge bürünüyor. Basılı tut, kendi çizgilerinin içini boya. Başkasının deseni nasıl bıraktıysa öyle kalıyor.</p></div><div class="six" role="img" aria-label="Altı boyama ekranı: kırmızı, sarı, pembe, yeşil, siyah ve mavi"><picture><source type="image/avif" srcset="15.avif 600w" sizes="100vw"><img decoding="async" src="15.jpg" width="600" height="1299" loading="lazy" alt=""></picture><picture><source type="image/avif" srcset="16.avif 600w" sizes="100vw"><img decoding="async" src="16.jpg" width="600" height="1299" loading="lazy" alt=""></picture><picture><source type="image/avif" srcset="17.avif 600w" sizes="100vw"><img decoding="async" src="17.jpg" width="600" height="1299" loading="lazy" alt=""></picture><picture><source type="image/avif" srcset="18.avif 600w" sizes="100vw"><img decoding="async" src="18.jpg" width="600" height="1299" loading="lazy" alt=""></picture><picture><source type="image/avif" srcset="19.avif 600w" sizes="100vw"><img decoding="async" src="19.jpg" width="600" height="1299" loading="lazy" alt=""></picture><picture><source type="image/avif" srcset="20.avif 600w" sizes="100vw"><img decoding="async" src="20.jpg" width="600" height="1299" loading="lazy" alt=""></picture></div></section>
+<section class="p pic" style="background:#fff"><img decoding="async" src="21w.jpg" width="2133" height="1200" loading="lazy" alt="Beyaz zeminde iki telefon: yaprak çizimi ve gönderim onayı"></section>
+<section class="p pic"><picture><source type="image/avif" srcset="22-s.avif 1200w, 22.avif 2000w" sizes="100vw"><img decoding="async" src="22.jpg" width="2000" height="1125" loading="lazy" alt="Pembe zeminde Kültürpark&nbsp;×&nbsp;People kitapçığı, kapalı ve iki desende açık"></picture></section>
+<section class="p pic"><img decoding="async" src="23w.jpg" width="2400" height="1350" loading="lazy" alt="Aydınlatma direğinde “Look closer” yazan iki mavi GROVE afişi"></section>
 
 <script>
-// shown inside the portfolio box: report the height, pass scrolling at the edges and Escape on, scroll the box for in-page links
+// shown inside the portfolio box: report the height and where each page starts, pass scrolling and the keys on
 if (parent !== self) {
   const send = m => parent.postMessage(m, '*'), root = document.documentElement; root.style.overflow = 'hidden'; root.style.scrollBehavior = 'auto';
-  const view = h => root.style.setProperty('--vh', h + 'px'); view(+(location.hash.match(/vh=(\d+)/) || [0, 760])[1]);
+  const view = h => root.style.setProperty('--vh', h + 'px');
+  view(+(location.hash.match(/vh=(\d+)/) || [0, 620])[1]);
   addEventListener('message', e => { if (e.source === parent && e.data && e.data.boxView) view(e.data.boxView); });
-  const say = () => send({ boxPage: document.body.offsetHeight }); new ResizeObserver(say).observe(document.body); addEventListener('load', say);
-  addEventListener('keydown', e => { if (e.key === 'Escape') send({ boxPage: 'close' }); });
+  const say = () => send({ boxPage: document.body.offsetHeight, stops: innerWidth >= 900 ? [...document.querySelectorAll('.p')].map(e => Math.round(e.getBoundingClientRect().top + scrollY)) : [] }); new ResizeObserver(say).observe(document.body); addEventListener('load', say);
+  addEventListener('keydown', e => { if (e.key === 'Escape') send({ boxPage: 'close' }); else if (/^(Arrow|Page)(Up|Down)$/.test(e.key) && !e.defaultPrevented && !e.target.closest('input')) send({ boxKey: e.key }); });
   addEventListener('wheel', e => send({ boxWheel: e.deltaY }), { passive: true });
   for (const n of ['touchstart', 'touchmove', 'touchend']) addEventListener(n, e => send({ boxTouch: n, y: (e.touches[0] || e.changedTouches[0]).screenY }), { passive: true });
   addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), t = a && document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); send({ boxScroll: t.getBoundingClientRect().top }); } });
 }
 </script>
-<style>@media(min-width:701px){.hero .full img{width:min(100%,calc((var(--vh,100vh) - var(--top))*2.167));height:min(56.25vw,calc(var(--vh,100vh) - var(--top)));object-fit:cover;object-position:50% 52%}}.six{max-width:calc(var(--vh,100vh)*2.77);margin-inline:auto}.about .in{gap:32px clamp(40px,8vw,128px)}</style>
 </body>
 </html>

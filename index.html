@@ -52,9 +52,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #keys{position:absolute;inset:0;pointer-events:none;z-index:1}#keys button{position:absolute;pointer-events:none}
 #load{position:absolute;inset:0;z-index:1;display:flex;justify-content:center;align-items:flex-end;padding-bottom:9svh;transition:opacity .5s;pointer-events:none;animation:gec .4s 3.8s both}@keyframes gec{from{opacity:0}}#load.off{opacity:0;animation:none}
 #pp{visibility:hidden;position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
+#haze{position:fixed;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;opacity:0;transition:opacity .45s}#haze.on{opacity:1}
 #sheet{position:fixed;z-index:9;inset:5svh 7vw;opacity:0;visibility:hidden;pointer-events:none;color:var(--ink)}
 #sheet.on,#sheet.near{visibility:visible}#sheet.on{opacity:1;pointer-events:auto}#page,#sheet::before{transition:opacity .14s}#sheet.on.lifted #page,#sheet.on.lifted::before{opacity:0}#sheet.lifted #page{overflow:hidden}
-#sheet::before{content:"";position:absolute;inset:0 0 1px;background:#f6f4ef;box-shadow:0 0 90px 12px rgba(255,246,226,.42)}
+#sheet::before{content:"";position:absolute;inset:0 0 1px;background:#f6f4ef;box-shadow:0 26px 80px -10px rgba(0,0,0,.7)}
 #page{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}#page::-webkit-scrollbar{display:none}#page:focus{outline:0}
 #page iframe{display:block;width:100%;height:100%;border:0;background:#f6f4ef}
 #doodle{display:block;width:100%}#draw[hidden]{display:none}
@@ -64,6 +65,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #bar{position:absolute;z-index:1;top:0;right:0;bottom:0;width:16px;background:rgba(20,20,20,.38);opacity:0;pointer-events:none;touch-action:none;transition:opacity .2s;cursor:pointer}#bar.on{opacity:1;pointer-events:auto}#sheet.lifted #bar{opacity:0;pointer-events:none}
 #bar i{position:absolute;left:3px;right:3px;top:0;height:48px;border-radius:5px;background:#f6f4ef;box-shadow:0 0 0 1px rgba(0,0,0,.35);will-change:transform}#bar:hover i,#bar.held i{left:2px;right:2px;background:#fff}
 @media(pointer:coarse){#bar{width:10px}#bar i{left:2px;right:2px}}
+/* on a computer the sheet is one 16:9 page and the small line stands under it */
+@media(min-width:900px){#sheet{max-width:880px;margin-inline:auto}}
+@media(min-width:1024px) and (min-height:557px){#sheet{--sw:min(88vw,161.7svh);inset:0;margin:auto;max-width:none;width:var(--sw);height:calc(var(--sw)*.5625)}#page iframe{background:none}@supports(width:round(down,1px,1px)){#sheet{--sw:round(down,min(88vw,161.7svh),2px);height:round(var(--sw)*.5625,1px)}}
+#sheet::before{background:none}#bar{right:-26px;width:14px;border-radius:8px;background:rgba(255,255,255,.13)}#bar i{left:3px;right:3px;box-shadow:none}#bar:hover i,#bar.held i{left:2px;right:2px}
+#end,#end.over{position:fixed;inset:auto 0 auto 0;top:calc(50svh + var(--sw)*.28125 + 3px);height:26px;background:none!important;color:#cfcac2!important;opacity:0;transition:opacity .25s;pointer-events:none}#sheet.on.last #end{opacity:1}#sheet.lifted #end{opacity:0!important}}
 /* only for keyboards and screen readers: everyone else pushes the page back in */
 #shut{position:absolute;z-index:2;right:16px;top:16px;opacity:0;pointer-events:none}#shut:focus-visible{opacity:1;pointer-events:auto}
 @media(max-width:760px),(max-aspect-ratio:1/1){
@@ -90,7 +96,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <h2>Rafta yer var.</h2>
 <p>Bir işin, bir fikrin varsa yaz, yeni bir kutu açalım. Sadece rafı toplamak istiyorsan da yaz.</p>
 <ul><li><a href="mailto:ocalmert16@gmail.com">ocalmert16@gmail.com</a><button type="button" data-al="ocalmert16@gmail.com" aria-live="polite">Kopyala</button></li><li><a href="tel:+905364794212">0536 479 42 12</a><button type="button" data-al="+905364794212" aria-live="polite">Kopyala</button></li></ul></section>
-<canvas id="pp" aria-hidden="true"></canvas>
+<canvas id="haze" aria-hidden="true"></canvas><canvas id="pp" aria-hidden="true"></canvas>
 <section id="sheet" aria-label="Project" inert>
   <button id="shut" class="tag">Put it back</button>
   <div id="page" tabindex="-1"><div id="files"></div>
@@ -98,7 +104,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <p id="end">Keep scrolling to put it back</p></div>
   <div id="bar" role="scrollbar" aria-controls="page" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
 </section>
-<script src="data.js?v=12232013"></script><script src="paper.js?v=12232013"></script>
-<script src="flight.js?v=12232013"></script>
-<script src="app.js?v=12232013"></script><script src="intro.js?v=12232013"></script>
+<script src="data.js?v=12232115"></script><script src="paper.js?v=12232115"></script>
+<script src="flight.js?v=12232115"></script>
+<script src="app.js?v=12232115"></script><script src="intro.js?v=12232115"></script>
 </body></html>

@@ -15,135 +15,68 @@
 @font-face{font-family:'Montserrat';font-weight:600;font-style:normal;font-display:swap;src:url(../f/e2a7d38bae.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
 @font-face{font-family:'Montserrat';font-weight:800;font-style:normal;font-display:swap;src:url(../f/9e624ca74f.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Montserrat';font-weight:800;font-style:normal;font-display:swap;src:url(../f/764f94e191.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px.woff2) format("woff2");font-display:block}@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF;font-display:block}
 </style>
 <style>
-:root{color-scheme:light;--or:#f2501f;--ink:#232221;--paper:#f3f1ed}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
-img{display:block;width:100%;height:auto}
-h1,h2,p,ol,dl,dd{margin:0}
-h2{font-weight:800;font-size:clamp(30px,4.6vw,56px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
-.pad{padding:clamp(56px,9vw,128px) clamp(20px,6vw,96px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-<style id="tur">@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px.woff2) format("woff2");font-display:block}@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF;font-display:block}.tur{margin:0;padding:clamp(26px,3.6vw,54px) clamp(20px,6vw,96px) clamp(16px,2.2vw,32px);background:linear-gradient(90deg,rgb(227,83,52) 33%,rgb(210,75,46) 67%);color:#fff}.tur b{display:block;font:600 1em/1.08 Px,monospace;font-size:clamp(24px,5.4vw,70px);text-wrap:balance}</style><style id="fit">
-/* --vh is the visible height of the sheet. .full: one picture, whole, its own backdrop carried on to both sides. .row: pictures side by side at one height. .tri: one big, two small. */
-.pad{padding-block:clamp(44px,min(8vw,calc(var(--vh,100vh)*.11)),112px)}
-.full{display:grid;justify-items:center;background:var(--e) 0 0/100% 100% no-repeat}
-.full img{width:min(100%,calc((var(--vh,100vh) - var(--top,0px))*var(--r)));height:auto}
-@media(min-width:701px){.full img{-webkit-mask:linear-gradient(90deg,#0000,#000 var(--f,2%),#000 calc(100% - var(--f,2%)),#0000);mask:linear-gradient(90deg,#0000,#000 var(--f,2%),#000 calc(100% - var(--f,2%)),#0000)}}
-.row,.tri{--p:clamp(20px,4vw,56px);--g:clamp(10px,1.4vw,20px);padding:var(--p);display:grid;justify-items:center}
-.row>div,.tri>div{width:min(100%,calc((var(--vh,100vh) - 2*var(--p))*var(--r)));display:flex;align-items:flex-start;gap:var(--g)}
-.row img{flex:var(--a) 1 0;width:0;min-width:0;height:auto;aspect-ratio:var(--a);object-fit:cover}
-.row.edge{--p:0px;--g:0px}
-.tri>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));align-items:stretch}
-.tri img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}.tri .big{grid-row:1/3;aspect-ratio:auto}
-.pad+.row{padding-top:0}
-.wall{width:100%;height:min(56.25vw,var(--vh,100vh));object-fit:cover}
-@media(max-width:700px){.row>div{flex-direction:column;width:100%}.row img{flex:none;width:100%}.tri>div{grid-template-rows:none;width:100%}.tri .big{grid-row:auto;grid-column:1/3;aspect-ratio:3/2}.tri>div{grid-template-columns:1fr 1fr}}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+:root{--m:22px;--h2:30px;--ds:46px;--ld:22px;--tx:17px;--h3:19px;--sm:15px;--tt:26px}
+body{overflow-x:clip;font-size:var(--tx);line-height:1.55;-webkit-font-smoothing:antialiased}
+img,svg,video{display:block;width:100%;height:auto}svg{fill:currentColor}ol,ul{list-style:none}
+h2{font-size:var(--h2);line-height:1.08;text-wrap:balance}h3{font-size:var(--h3);line-height:1.25}p{text-wrap:pretty}
+.p{position:relative;overflow:hidden}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tt{font:600 var(--tt)/1.1 Px,monospace;padding:26px var(--m) 18px;text-wrap:balance}
+.b{padding:44px var(--m)}.ld{font-size:var(--ld);line-height:1.3;text-wrap:balance}.mt{font-size:var(--sm);margin-top:22px}
+.ab .in{padding:44px var(--m);display:grid;gap:34px}.ab dl{display:grid;gap:26px}.ab dt{font-size:var(--h3);line-height:1.25;margin-bottom:6px}
+@media(min-width:900px){
+:root{--m:6vw;--h2:3.9vw;--ds:7.4vw;--ld:2.3vw;--tx:1.5vw;--h3:1.9vw;--sm:1.25vw;--tt:4.2vw}
+.p{height:var(--vh,56.25vw)}
+:where(.pic,.pic>picture)>img,.pic>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tt{position:absolute;z-index:1;left:var(--m);top:4.6vw;padding:0}
+.b{padding:5.4vw var(--m)}.mt{margin:0}
+.ab{display:grid;grid-template-rows:minmax(0,1fr) auto}.ab .in{padding:6vw var(--m) 0;grid-template-columns:32vw 50vw;gap:6vw;align-content:start}
+.ab dl{gap:2.5vw}.ab dl>div{display:grid;grid-template-columns:12vw 1fr;gap:2vw;align-items:baseline}.ab dt{margin:0}.ab .ld{margin-top:1.8vw}.ab .mt{margin-top:2.6vw;max-width:26vw}
+/* words in a column on the left, pictures to the edge of the page */
+.sp{display:grid;grid-template-columns:var(--c);grid-template-rows:minmax(0,1fr)}:where(.sp,.sp>picture)>img{height:100%;object-fit:cover}.sp .b{padding:5.4vw 3vw 5.4vw var(--m)}.sp .b h2+*{margin-top:1.8vw}
+.col{display:grid;grid-template-columns:var(--c);grid-template-rows:minmax(0,1fr)}:where(.col,.col>picture)>img{height:100%;object-fit:cover}
+.lo{display:grid;place-items:center}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{color-scheme:light;--or:#f2501f;--dk:#242424}body{background:var(--dk);color:#232221;font-family:Montserrat,system-ui,sans-serif;font-weight:500}
+h1,h2,dt,h3{font-weight:800;letter-spacing:-.02em}.tt{background:linear-gradient(90deg,#e35334 33%,#d24b2e 67%);color:#fff}.ab,.ska{background:var(--dk);color:#f6f3ee}.ab h1{font-size:var(--ds);line-height:.95}.ab dt{color:#ff7a4d}.ab .ld{margin-top:16px;font-weight:600}.mt{color:#cfcac3}
+.st{height:64px;background:url(02.jpg) center/auto 100% repeat-x;background-image:image-set(url(02.avif) type("image/avif"),url(02.jpg) type("image/jpeg"))}
+.ska{background:#2a201a}.ska h2{margin-bottom:22px}.ska h3{font-size:var(--tx);letter-spacing:0;margin:20px 0 4px}.ska p{font-size:var(--sm);color:#d8d0c8}
+.use{background:var(--or)}.use ol{display:grid;gap:36px}.use img{width:180px;margin:0 0 18px}.use h2{margin-bottom:8px}
+.flat{background:#fff}.flat img{padding:0 var(--m) 40px}
+@media(min-width:900px){.tt{background:none}.cv{background:linear-gradient(90deg,#e35334 33%,#d24b2e 67%)}:where(.cv,.cv>picture)>img{top:3.4vw!important;mask:linear-gradient(#0000,#000 6%)}.st{height:7vw}.ab .ld{margin-top:1.8vw}
+.ska .b{position:absolute;inset:0 auto 0 0;width:36vw;display:grid;align-content:end}.ska h2{margin-bottom:2.4vw}.ska h3{margin:1.4vw 0 .4vw}
+.use{display:grid;align-content:center}.use .b{padding-block:0}.use ol{grid-template-columns:repeat(3,1fr);gap:4vw}.use img{width:auto;height:29vw;margin:0 0 2.4vw}.use h2{margin-bottom:.8vw;font-size:3vw}.use p{max-width:22vw}
+.flat{display:grid;grid-template-columns:34vw 1fr}.flat .b{align-self:start;padding-right:0}.flat img{padding:0;height:49vw;width:auto;margin:3.6vw 0 0 2vw}}
 </style><style>picture{display:contents}picture>source{display:none}</style></head>
-<body>
-<p class="tur"><b>Ambalaj tasarımı</b></p>
-
-<style>
-.hero{background:var(--or)}
-.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-</style>
-<header class="hero">
-  <h1>KOFFIRE</h1>
-  <div class="full" style="--r:1.7771;--e:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAgCAIAAAC6rk4JAAAA/klEQVQYGQXB3U4aURgAwPmeqFqhdOEh/APFJm155XrRCxuNCVIXbNjFyNndI2BnYn7ZQ9VmxGIyQNV2iL/XBaqmRTxPh6hSgyhvRqhSQpQ3I9QpIZbTEaqUEMvrAlXTIJZXA1RtiygnfdRth3gen6BuM2JxcYxN946Ynx9hk3eIx7NP2OQ94v70CHXeI+5Oj7HJe8Sfs894zXvE/fkJ6m6HeLzoYdlkxPyyh4fXFrEY9/C7Sohy3MPtOiFWkz5+rbeIf1d93K4Top5+wV3dIJpvAzxtO8Tu+1eUKSMOP4ZYphZx+DnEatshDrMCL28Z8TErsHrLiI9ZgZftO/4DSRWJ8AJrjCYAAAAASUVORK5CYII=);--top:calc(clamp(26px,3.6vw,54px) + clamp(16px,2.2vw,32px) + clamp(24px,5.4vw,70px)*1.08)"><picture><source type="image/avif" srcset="01-s.avif 1200w, 01.avif 2200w" sizes="100vw"><img decoding="async" src="01.jpg" width="2200" height="1238" alt="Turuncu zeminde KOFFIRE seti: açık kahve kutusu, dış kutu ve kraft BioShell kabı"></picture></div>
-</header>
-
-<style>
-.about{background:#242424;color:#f6f3ee;min-height:var(--vh,100vh);display:flex;flex-direction:column}
-.about .in{flex:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px clamp(40px,8vw,128px);align-content:center}
-.about .lead{margin-top:20px;font-size:clamp(23px,2.4vw,32px);font-weight:600;line-height:1.3;max-width:20ch;text-wrap:balance}
-.about .meta{margin-top:32px;font-size:15px;max-width:34ch;color:#cfcac3}
-.about .txt{display:grid;gap:clamp(28px,3.4vw,44px)}
-.about h2{font-size:clamp(44px,6.4vw,88px)}
-.about h3{margin:0 0 10px;font-size:clamp(24px,2.3vw,32px);line-height:1.2;letter-spacing:-.01em;font-weight:800;color:#ff7a4d}
-.about h4{margin:0 0 6px;font-size:17px;line-height:1.35;font-weight:600}
-.goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;padding-top:clamp(28px,3.4vw,44px);border-top:1px solid #55514c}
-.goals p{font-size:15px;color:#cfcac3}
-@media(max-width:560px){.goals{grid-template-columns:minmax(0,1fr)}}
-.about .txt p{max-width:60ch}
-.strip{height:clamp(56px,8vw,112px);background:url(02.jpg) center/auto 100% repeat-x;background-image:image-set(url(02.avif) type("image/avif"),url(02.jpg) type("image/jpeg"))}
-@media(max-width:800px){.about .in{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="about" id="about">
-  <div class="pad in">
-    <div>
-      <h2>KOFFIRE</h2>
-      <p class="lead">Kahvenin kahvaltıdan sonra da planları var.</p>
-      <p class="meta">Konsept, marka kimliği, ambalaj ve illüstrasyon, 2025</p>
-    </div>
-    <div class="txt">
-      <div><h3>Nedir?</h3><p>Bir kahve seti. Kutudan 100 g öğütülmüş kahve ve BioShell çıkıyor. Kahveyi içiyorsun, telveyi BioShell’e boşaltıyorsun. Telve kuruyunca BioShell kampta ocağın yakıtı olsun diye tasarlandı.</p></div>
-      <div><h3>Neden var?</h3><p>Kahve, dünyada en çok tükettiğimiz şeylerden biri. Çöpü de en az kendisi kadar işe yarasın istedim. Yani telveyi atmak yok, ona yeni bir iş bulmak var. Buna upcycling diyorlar.</p></div>
-      <div><h3>Kimin için?</h3><p>Kamp çantasına önce kahveyi koyanlar için. Bir şeyi atmadan önce iki kere düşünenler de buyursun.</p></div>
-      <div class="goals">
-      <div><h4>SKA 12: Sorumlu üretim ve tüketim</h4><p>Projenin asıl derdi bu. Telve tam çöpe gidecekken ikinci bir iş buluyor.</p></div>
-      <div><h4>SKA 7: Erişilebilir ve temiz enerji</h4><p>Bu biraz daha küçük bir katkı. Tek bir kamp ocağı kadar.</p></div>
-      </div>
-    </div>
-  </div>
-  <div class="strip" aria-hidden="true"></div>
-</section>
-
-<div class="full" style="--r:2.0000;--e:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAgCAIAAAC6rk4JAAAAmklEQVQYGTXBsQ2EQBAEwZ78w0M4EMBj4nBCwG2/tVWZc9JSVbRUFS0qLSotKi0qLSotKi0qLSotKi0qLSqgAqkqWqoKqCogVQWMMYDMOYHjOIC87wvs+w7kvm9gXVcgYwxgWRYgYwxgWRYgz/MA27YBmXMCv98PSFUB53kCqSrgui4gKnDfNxAV+L4PiAqoQFRABaICKhCV9geT5I6MsgMjYQAAAABJRU5ErkJggg==)"><picture><source type="image/avif" srcset="03-s.avif 1200w, 03.avif 2000w" sizes="100vw"><img decoding="async" src="03.jpg" width="2000" height="1000" loading="lazy" alt="Ön, kullanım ve arka yüzü görünen üç KOFFIRE kutusu"></picture></div>
-
-<style>
-.pair{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr);background:#1d1b1a}
-.pair img{height:100%;object-fit:cover}
-@media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}
-</style>
-<div class="row edge" style="--r:2.0500;background:#1d1b1a"><div><picture><source type="image/avif" srcset="04-s.avif 1200w, 04.avif 1500w" sizes="100vw"><img style="--a:1.2500" decoding="async" src="04.jpg" width="1500" height="1200" loading="lazy" alt="İçi telve dolu açık BioShell, siyah kapağı yanında"></picture><picture><source type="image/avif" srcset="05.avif 1200w" sizes="100vw"><img style="--a:0.8000" decoding="async" src="05.jpg" width="1200" height="1500" loading="lazy" alt="Turuncu blok üstünde siyah KOFFIRE kahve kutusu ve birkaç çekirdek"></picture></div></div>
-
-<style>
-.use{background:var(--or)}
-.use ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(20px,4vw,64px)}
-.use ol{margin:0}
-.use h2{font-size:clamp(28px,3.8vw,52px)}
-.use img{max-width:260px;margin:clamp(20px,2.6vw,36px) 0 20px}
-.use p{max-width:30ch}
-@media(max-width:700px){.use ol{grid-template-columns:minmax(0,1fr)}.use img{max-width:180px}}
-</style>
-<section class="pad use">
-  <ol>
-    <li><h2>Demle</h2><img decoding="async" src="06.png" alt="İkon: kahve kutusunu açan el"><p>Kutuyu aç, kahveni yap. Burada yeni bir şey yok.</p></li>
-    <li><h2>Biriktir</h2><img decoding="async" src="07.png" alt="İkon: filtreden BioShell’e dökülen telve"><p>Telveyi çöpe değil, BioShell’e boşalt. Kurusun.</p></li>
-    <li><h2>Kullan</h2><img decoding="async" src="08.png" alt="İkon: kamp ateşinde BioShell"><p>BioShell’i kampa götür, ocağın yakıtı olsun.</p></li>
-  </ol>
-</section>
-
-<div class="full" style="--r:2.0000;--e:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAgCAIAAAC6rk4JAAABBklEQVQYGQXBW1ITURQAwD6rChPAEoRNEAgoKCJrNJVCtHyUPy7AHyBMbshkJg8tIdyxO/LlPsbjKSJf7iOlCpE/7CFNZoh8sYf0MEPk96+QpjUin+8iVQ0in+8iVQ0iv9vBuGoQ7dsdlLMG0Z69RFnPEe3ZC5T1EtGebuOuXiHa0238ni4Q+c0WfqUGkV9v4fNdhcgnmxjcVIh8somPNxXi+biLwW2FeD7uYnBbIdb9AsNRjVj3CwxHNWLdLzAc1YinfoGr+wbx1C/w6b5BPB4VuC4bxONRF9dljfh3WOBLmiP+Hm7ga1og/vQ28G2yQKx6HXyfLBHLXgc/HlaI+UEHP6cr/AdyZIkRPgBZkAAAAABJRU5ErkJggg==)"><picture><source type="image/avif" srcset="09-s.avif 1200w, 09.avif 2000w" sizes="100vw"><img decoding="async" src="09.jpg" width="2000" height="1000" loading="lazy" alt="Turuncu zeminde üstten üç BioShell, ortadaki açık ve telve dolu"></picture></div>
-
-<style>
-.flat{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px clamp(32px,6vw,96px);align-items:center;background:#fff}
-@media(max-width:800px){.flat{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="pad flat">
-  <div>
-    <h2>Bütün bunların içinden çıktığı kutu.</h2>
-  </div>
-  <picture><source type="image/avif" srcset="10-s.avif 1200w, 10.avif 2000w" sizes="100vw"><img decoding="async" src="10.jpg" width="2000" height="1816" loading="lazy" alt="KOFFIRE kutusunun kesim ve katlama çizgili açılımı, her kenar 105 mm"></picture>
-</section>
-
-<picture><source type="image/avif" srcset="11-s.avif 1200w, 11.avif 2000w" sizes="100vw"><img class="wall" decoding="async" src="11.jpg" width="2000" height="1125" loading="lazy" alt="Farklı yüzleri görünen, üst üste dizilmiş KOFFIRE kutuları"></picture>
+<body class="koffire">
+<header class="p pic cv"><p class="tt">Ambalaj tasarımı</p><picture><source type="image/avif" srcset="01-s.avif 1200w, 01.avif 2200w" sizes="100vw"><img decoding="async" src="01.jpg" width="2200" height="1238" alt="Turuncu zeminde KOFFIRE seti: açık kahve kutusu, dış kutu ve kraft BioShell kabı"></picture></header>
+<section class="p ab "><div class="in"><div><h1>KOFFIRE</h1><p class="ld">Kahvenin kahvaltıdan sonra da planları var.</p><p class="mt">Konsept, marka kimliği, ambalaj ve illüstrasyon, 2025</p></div><dl><div><dt>Nedir?</dt><dd>Bir kahve seti. Kutudan 100&nbsp;g öğütülmüş kahve ve BioShell çıkıyor. Kahveyi içiyorsun, telveyi BioShell’e boşaltıyorsun. Telve kuruyunca BioShell kampta ocağın yakıtı olsun diye tasarlandı.</dd></div><div><dt>Neden var?</dt><dd>Kahve, dünyada en çok tükettiğimiz şeylerden biri. Çöpü de en az kendisi kadar işe yarasın istedim. Yani telveyi atmak yok, ona yeni bir iş bulmak var. Buna upcycling diyorlar.</dd></div><div><dt>Kimin için?</dt><dd>Kamp çantasına önce kahveyi koyanlar için. Bir şeyi atmadan önce iki kere düşünenler de buyursun.</dd></div></dl></div><div class="st" aria-hidden="true"></div></section>
+<section class="p pic" style="background:#fff"><img decoding="async" src="03w.jpg" width="2000" height="1125" loading="lazy" alt="Ön, kullanım ve arka yüzü görünen üç KOFFIRE kutusu"></section>
+<section class="p pic"><img decoding="async" src="05w.jpg" width="2400" height="1350" loading="lazy" alt="Turuncu blok üstünde siyah KOFFIRE kahve kutusu ve birkaç çekirdek"></section>
+<section class="p pic ska"><img decoding="async" src="04w.jpg" width="2133" height="1200" loading="lazy" alt="İçi telve dolu açık BioShell, siyah kapağı yanında"><div class="b"><h2>Telvenin ikinci işi.</h2><h3>SKA 12: Sorumlu üretim ve tüketim</h3><p>Projenin asıl derdi bu. Telve tam çöpe gidecekken ikinci bir iş buluyor.</p><h3>SKA 7: Erişilebilir ve temiz enerji</h3><p>Bu biraz daha küçük bir katkı. Tek bir kamp ocağı kadar.</p></div></section>
+<section class="p use"><ol class="b"><li><img decoding="async" src="06.png" width="479" height="618" loading="lazy" alt="İkon: kahve kutusunu açan el"><h2>Demle</h2><p>Kutuyu aç, kahveni yap. Burada yeni bir şey yok.</p></li><li><img decoding="async" src="07.png" width="479" height="618" loading="lazy" alt="İkon: filtreden BioShell’e dökülen telve"><h2>Biriktir</h2><p>Telveyi çöpe değil, BioShell’e boşalt. Kurusun.</p></li><li><img decoding="async" src="08.png" width="485" height="618" loading="lazy" alt="İkon: kamp ateşinde BioShell"><h2>Kullan</h2><p>BioShell’i kampa götür, ocağın yakıtı olsun.</p></li></ol></section>
+<section class="p pic"><img decoding="async" src="09w.jpg" width="2000" height="1125" loading="lazy" alt="Turuncu zeminde üstten üç BioShell, ortadaki açık ve telve dolu"></section>
+<section class="p flat"><div class="b"><h2>Bütün bunların içinden çıktığı kutu.</h2></div><picture><source type="image/avif" srcset="10-s.avif 1200w, 10.avif 2000w" sizes="100vw"><img decoding="async" src="10.jpg" width="2000" height="1816" loading="lazy" alt="KOFFIRE kutusunun kesim ve katlama çizgili açılımı, her kenar 105 mm"></picture></section>
+<section class="p pic"><picture><source type="image/avif" srcset="11-s.avif 1200w, 11.avif 2000w" sizes="100vw"><img decoding="async" src="11.jpg" width="2000" height="1125" loading="lazy" alt="Farklı yüzleri görünen, üst üste dizilmiş KOFFIRE kutuları"></picture></section>
 
 <script>
-// shown inside the portfolio box: report the height, pass scrolling at the edges and Escape on, scroll the box for in-page links
+// shown inside the portfolio box: report the height and where each page starts, pass scrolling and the keys on
 if (parent !== self) {
   const send = m => parent.postMessage(m, '*'), root = document.documentElement; root.style.overflow = 'hidden'; root.style.scrollBehavior = 'auto';
-  const view = h => root.style.setProperty('--vh', h + 'px'); view(+(location.hash.match(/vh=(\d+)/) || [0, 760])[1]);
+  const view = h => root.style.setProperty('--vh', h + 'px');
+  view(+(location.hash.match(/vh=(\d+)/) || [0, 620])[1]);
   addEventListener('message', e => { if (e.source === parent && e.data && e.data.boxView) view(e.data.boxView); });
-  const say = () => send({ boxPage: document.body.offsetHeight }); new ResizeObserver(say).observe(document.body); addEventListener('load', say);
-  addEventListener('keydown', e => { if (e.key === 'Escape') send({ boxPage: 'close' }); });
+  const say = () => send({ boxPage: document.body.offsetHeight, stops: innerWidth >= 900 ? [...document.querySelectorAll('.p')].map(e => Math.round(e.getBoundingClientRect().top + scrollY)) : [] }); new ResizeObserver(say).observe(document.body); addEventListener('load', say);
+  addEventListener('keydown', e => { if (e.key === 'Escape') send({ boxPage: 'close' }); else if (/^(Arrow|Page)(Up|Down)$/.test(e.key) && !e.defaultPrevented && !e.target.closest('input')) send({ boxKey: e.key }); });
   addEventListener('wheel', e => send({ boxWheel: e.deltaY }), { passive: true });
   for (const n of ['touchstart', 'touchmove', 'touchend']) addEventListener(n, e => send({ boxTouch: n, y: (e.touches[0] || e.changedTouches[0]).screenY }), { passive: true });
   addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), t = a && document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); send({ boxScroll: t.getBoundingClientRect().top }); } });
 }
 </script>
-<style>.flat img{width:min(100%,calc(var(--vh,100vh)*.78*1.1));justify-self:center}.about .in{gap:32px clamp(40px,8vw,128px)}.about .txt{gap:clamp(22px,2.6vw,34px)}</style>
 </body>
 </html>
