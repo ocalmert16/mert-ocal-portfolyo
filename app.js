@@ -2,10 +2,10 @@
 // q is the line shown when the pointer is on the box. page is an HTML file, files is a list of images; either can fill the box.
 // All the words of the site, in two languages. The project pages keep their own.
 const WORDS = {
-  en: { pull: ['Pull the tape up', 'Go on, have a look.'], back: 'Put it back', end: 'Keep scrolling to put it back', tidyUp: 'Tidy up', load: 'Looking for the good stuff...', wait: 'One second, finding the scissors.', open: 'Open box: ',
+  en: { pull: ['Pull the tape up', 'Go on, have a look.'], back: 'Put it back', end: 'Keep scrolling to put it back', tidyUp: 'Tidy up', leave: 'Swipe up here to leave', load: 'Looking for the good stuff...', wait: 'One second, finding the scissors.', open: 'Open box: ',
     koli0: 'Your coffee has plans after breakfast.', koli1: 'You just walked over a really good pattern.', koli2: 'Could you build an alphabet with four shapes?', koli3: 'Where would you wait for a friend in ancient İzmir?', koli4: 'What should we put in this one?', koli5: "It would've bugged me not to show you these.", koli6: 'Things nobody asked me to make.',
     empty: ["This one's empty.", "It's waiting for what I'll learn from you.", 'Meanwhile draw something, I left you the pens.'], wipe: 'Wipe it', vase: 'I never liked that vase anyway.', beer: 'There goes the evening.', duck: 'It floats, I promise.', clock: 'Time flies.', horse: 'Whoa.', pad: 'Game over.', spray: 'Mind your shoes.', tidy: 'I tidied up for you.' },
-  tr: { pull: ['Bandı yukarı çek', 'Hadi, bir bak.'], back: 'Geri koy', end: 'Kaydırmaya devam et, çıksın', tidyUp: 'Topla', load: 'Güzel şeyleri arıyorum...', wait: 'Bir saniye, makası arıyorum.', open: 'Kutuyu aç: ',
+  tr: { pull: ['Bandı yukarı çek', 'Hadi, bir bak.'], back: 'Geri koy', end: 'Kaydırmaya devam et, çıksın', tidyUp: 'Topla', leave: 'Çıkmak için buradan yukarı kaydır', load: 'Güzel şeyleri arıyorum...', wait: 'Bir saniye, makası arıyorum.', open: 'Kutuyu aç: ',
     koli0: 'Kahvenin kahvaltıdan sonra da planları var.', koli1: 'Az önce çok iyi bir desenin üstünden geçtin.', koli2: 'Dört şekille alfabe yapılır mı?', koli3: "Antik İzmir'de arkadaşını nerede beklerdin?", koli4: 'Bunun içine ne koyalım?', koli5: 'Bunları göstermesem içimde kalırdı.', koli6: 'Kimse istemeden yaptığım işler.',
     empty: ['Bu kutu boş.', 'Sizden kazanacağım deneyimleri bekliyor.', 'O sırada bir şey çiz, kalemleri bıraktım.'], wipe: 'Sil', vase: 'O vazoyu zaten hiç sevmemiştim.', beer: 'Akşam da gitti.', duck: 'Suda yüzüyor, söz.', clock: 'Zaman uçuyor.', horse: 'Dur oğlum.', pad: 'Oyun bitti.', spray: 'Ayakkabılarına dikkat.', tidy: 'Senin için topladım.' } };
 let say = WORDS.tr;      // the language the site opens in
@@ -441,8 +441,12 @@ bar.addEventListener('wheel', e => { e.preventDefault(); const d = e.deltaY * (e
 const imgs = {}, WIDTHS = [367, 600, 760, 880], wide = () => place().w >= 900, near_ = (l, v) => l.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a); function shot(when) {      // a picture of the page's first or last screen, from the closest window
   const k = cur && PROJECTS[cur.n], r = place(), n = wide() ? 'wide' : near_(WIDTHS, r.w); if (!k?.page) return null; const u = `img/${when}/${k.page}-${n}.webp`; imgs[u] ||= picture(u).then(i => imgs[u] = i); return imgs[u];
 }
+const withStrip = (c, r) => {      // the strip is on the paper too, so it does not blink away when the sheet starts to roll
+  const b = $('#leave'), z = b.offsetHeight; if (!z) return c; const o = withStrip.c ||= canvas(1, 1), k = o.getContext('2d'), d = c.width / r.w, a = b.querySelector('svg').getBoundingClientRect(), t = b.querySelector('span').getBoundingClientRect(), f = getComputedStyle(b); o.width = c.width; o.height = c.height; k.drawImage(c, 0, 0); k.setTransform(d, 0, 0, d, 0, 0);
+  k.fillStyle = f.backgroundColor; k.fillRect(0, r.h - z, r.w, z); k.fillStyle = k.strokeStyle = f.color; k.font = `${f.fontWeight} ${f.fontSize} Inktrap, monospace`; k.textBaseline = 'middle'; k.fillText(say.leave, t.left - r.x, r.h - z / 2); k.lineWidth = 2.4; k.lineCap = k.lineJoin = 'round'; k.translate(a.left - r.x, r.h - z / 2 - a.height / 2); k.stroke(new Path2D('M3 10l6-6 6 6M9 4v13')); return o;
+};
 function firstView() {      // the page's own first screen, printed on the paper
-  const r = place(), k = cur && PROJECTS[cur.n]; printed = ''; if (!PAPER || !k) return; if (k.doodle) return PAPER.print($('#doodle'), r.w, r.h);
+  const r = place(), k = cur && PROJECTS[cur.n]; printed = ''; if (!PAPER || !k) return; if (k.doodle) return PAPER.print(withStrip($('#doodle'), r), r.w, r.h);
   const i = shot('first'), go = i => cur && PROJECTS[cur.n] === k && i.width && (wide() ? PAPER.print(i, i.width, i.height) : PAPER.print(i, r.w, r.h)); i.width ? go(i) : i.then(go); shot('last');
 }
 const tail = canvas(1, 1); function lastView() {      // what is on screen at the end of the page: its last part and the small line under it
@@ -517,6 +521,7 @@ function stroke(k, s, w, h) { const p = s.p; k.strokeStyle = s.c; k.lineWidth = 
   c.addEventListener('pointerdown', e => { if (!settled || e.pointerType === 'touch' && at(e)[1] * c.clientWidth < c.clientHeight * .24) return; audio(); c.setPointerCapture(e.pointerId); ink.now = { c: ink.pen, w: .0055, p: [at(e)] }; ink.all.push(ink.now); drawDoodle(); });
   c.addEventListener('pointermove', e => { if (!ink.now) return; for (const q of e.getCoalescedEvents?.() || [e]) ink.now.p.push(at(q)); drawDoodle(); penSound(1); }); const stop = () => { if (ink.now) { ink.now = null; keep(); penSound(0); } }; c.addEventListener('pointerup', stop); c.addEventListener('pointercancel', stop);
   for (const b of document.querySelectorAll('#pens button[data-c]')) b.onclick = () => { ink.pen = b.dataset.c; document.querySelectorAll('#pens button').forEach(q => q.setAttribute('aria-pressed', q === b)); click('wood', .4, 1.5); };
+  { const b = $('#leave'); let y = null; b.onclick = () => { if (settled && pull <= 0) closeBox(); }; b.onpointerdown = e => { y = e.clientY; }; b.onpointerup = e => { if (y !== null && Math.abs(e.clientY - y) < 12) b.onclick(); y = null; }; b.onpointercancel = () => { y = null; }; }      // the lift of the finger counts by itself: some browsers swallow the click right after a swipe
   $('#wipe').onclick = () => { ink.all = []; keep(); drawDoodle(); click('paper', .8); };
 }
 
@@ -552,7 +557,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeBox(); if ((e.ke
 $('#shut').onclick = () => closeBox(); addEventListener('wheel', e => { impatient(); if (mode === 'open' && dir < 0) shove(e.deltaY, performance.now()); }, { passive: true });
 
 function speak() {      // put the chosen language on the page
-  $('#hint b').textContent = say.pull[0]; $('#hint small').textContent = say.pull[1]; $('#tidy').textContent = say.tidyUp; $('#shut').textContent = say.back; $('#end').textContent = say.end; $('#wipe').textContent = say.wipe; $('#loadt').textContent = say.load; document.documentElement.lang = say === WORDS.tr ? 'tr' : 'en'; keys();
+  $('#hint b').textContent = say.pull[0]; $('#hint small').textContent = say.pull[1]; $('#tidy').textContent = say.tidyUp; $('#shut').textContent = say.back; $('#end').textContent = say.end; $('#wipe').textContent = say.wipe; $('#leave span').textContent = say.leave; $('#loadt').textContent = say.load; document.documentElement.lang = say === WORDS.tr ? 'tr' : 'en'; keys();
 }
 speak();
 function keys() { if (mode !== 'shelf') return; frame(0); $('#keys').textContent = ''; for (const o of BOXES) { const b = document.createElement('button'), [x, y] = toPage(o.x, o.y), k = view.s / view.d; b.setAttribute('aria-label', say.open + PROJECTS[o.n].name); Object.assign(b.style, { left: x + 'px', top: y + 'px', width: o.w * k + 'px', height: o.h * k + 'px' }); b.onfocus = () => { hover = o; bring(o).catch(() => {}); wake(); }; b.onblur = () => { hover = null; wake(); }; b.onclick = () => { if (mode === 'shelf') { audio(); openBox(o, performance.now()); } }; $('#keys').append(b); } }

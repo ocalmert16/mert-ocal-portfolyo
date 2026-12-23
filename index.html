@@ -71,6 +71,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #sheet::before{background:none}#bar{right:-26px;width:14px;border-radius:8px;background:rgba(255,255,255,.13)}#bar i{left:3px;right:3px;box-shadow:none}#bar:hover i,#bar.held i{left:2px;right:2px}
 #end,#end.over{position:fixed;inset:auto 0 auto 0;top:calc(50svh + var(--sw)*.28125 + 3px);height:26px;background:none!important;color:#cfcac2!important;opacity:0;transition:opacity .25s;pointer-events:none}#sheet.on.last #end{opacity:1}#sheet.lifted #end{opacity:0!important}}
 /* only for keyboards and screen readers: everyone else pushes the page back in */
+#leave{display:none}@media(pointer:coarse){#leave{position:absolute;inset:auto 0 0;height:60px;display:flex;align-items:center;justify-content:center;gap:10px;margin:0;padding:0;border:0;border-radius:0;background:#141414;color:#f6f4ef;font:500 13px/1 Inktrap,ui-monospace,monospace;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}#leave svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#pens{bottom:78px;touch-action:none}#end.over{display:none}}
 #shut{position:absolute;z-index:2;right:16px;top:16px;opacity:0;pointer-events:none}#shut:focus-visible{opacity:1;pointer-events:auto}
 @media(max-width:760px),(max-aspect-ratio:1/1){
   #sheet{inset:6svh 3vw}
@@ -100,11 +101,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <section id="sheet" aria-label="Project" inert>
   <button id="shut" class="tag">Put it back</button>
   <div id="page" tabindex="-1"><div id="files"></div>
-    <div id="draw" hidden><canvas id="doodle" role="img" aria-label="An empty sheet to draw on"></canvas><div id="pens"><button data-c="#111" style="--c:#111" aria-label="Black pen" aria-pressed="true"></button><button data-c="#1c3df0" style="--c:#1c3df0" aria-label="Blue pen" aria-pressed="false"></button><button data-c="#e4572e" style="--c:#e4572e" aria-label="Orange pen" aria-pressed="false"></button><button data-c="#1f8a4c" style="--c:#1f8a4c" aria-label="Green pen" aria-pressed="false"></button><button id="wipe">Wipe it</button></div></div>
+    <div id="draw" hidden><canvas id="doodle" role="img" aria-label="An empty sheet to draw on"></canvas><button id="leave" type="button"><svg viewBox="0 0 18 20" width="18" height="20" aria-hidden="true"><path d="M3 10l6-6 6 6M9 4v13"/></svg><span></span></button><div id="pens"><button data-c="#111" style="--c:#111" aria-label="Black pen" aria-pressed="true"></button><button data-c="#1c3df0" style="--c:#1c3df0" aria-label="Blue pen" aria-pressed="false"></button><button data-c="#e4572e" style="--c:#e4572e" aria-label="Orange pen" aria-pressed="false"></button><button data-c="#1f8a4c" style="--c:#1f8a4c" aria-label="Green pen" aria-pressed="false"></button><button id="wipe">Wipe it</button></div></div>
     <p id="end">Keep scrolling to put it back</p></div>
   <div id="bar" role="scrollbar" aria-controls="page" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
 </section>
-<script src="data.js?v=12240004"></script><script src="paper.js?v=12240004"></script>
-<script src="flight.js?v=12240004"></script>
-<script src="app.js?v=12240004"></script><script src="intro.js?v=12240004"></script>
+<script src="data.js?v=12240052"></script><script src="paper.js?v=12240052"></script>
+<script src="flight.js?v=12240052"></script>
+<script src="app.js?v=12240052"></script><script src="intro.js?v=12240052"></script>
 </body></html>
