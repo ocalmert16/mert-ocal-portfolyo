@@ -71,7 +71,8 @@ const cel = (q, s, i, x, y, w, h) => { const [a, b, n] = SHEET[s]; let r = Math.
 const first = () => [...['base', 'plate', 'front', 'tennis', 'basket'].map(n => pic(n, `img/${n}.webp`)), pic('id', IDMAP), sheetOf('lamps', LAMPS.map(l => 'off_' + l)), pic('_obj', 'img/objects.webp').then(() => Promise.all(OBJ.map(o => cut(im._obj, 'sp_' + o.n, o.u, o.v, o.pw, o.ph))))];
 // ---- a box close up. The seven boxes are the same size, so the moving parts (tape, flaps, light) are shared and only the surroundings and the label change
 const parts = {}, whole = {}, tape = v => parts['t' + v] ||= Promise.all([pic('peel' + v + '_0', `img/peel${v}_0.webp`), pic('tape' + v, `img/tape${v}.webp`)]);
-const moving = v => parts[v] ||= tape(v).then(() => rows('peel' + v, 30)).then(() => Promise.all([rows('opena' + v, 30), rows('openl' + v, 30)])).then(() => { whole[v] = true; wake(); });
+const moving = v => parts[v] ||= tape(v).then(() => rows('peel' + v, 30)).then(() => Promise.all([rows('opena' + v, 30), rows('openl' + v, 30)])).then(async () => { whole[v] = true; wake(); const c = canvas(64, 64).getContext('2d'); shafts(); for (let i = 0; i < 7; i++) { await HUSH(0); beam(i / 6); }      // everything the opening needs goes to the graphics chip before it is asked for
+  for (const k of ['opena', 'openl'].flatMap(q => [0, 1, 2, 3, 4].map(r => q + v + '_' + r))) { await HUSH(0); if (im[k]) c.drawImage(im[k], 0, 0, 64, 64); } });
 const HUSH = ms => new Promise(r => { const go = () => busyNow() ? setTimeout(go, 150) : (window.requestIdleCallback || setTimeout)(() => r(), { timeout: 400 }); setTimeout(go, ms); });      // wait for a quiet moment
 let near = null, nearing = null; const breath = () => new Promise(r => requestAnimationFrame(() => setTimeout(r)));
 function bring(o) { const n = o.n.slice(4); if (near === n) return nearing; near = n; return nearing = unpack(o, n).catch(e => { if (near === n) near = null; throw e; }); }
@@ -247,7 +248,13 @@ let said = null; function bubble(text, x, y) { const s = $('#say'); s.textConten
 let lay = 0, P = 0, lastP = 0, settled = false, hurry = false, slide = 0, mode = 'load', T = 0, S = 0, peel = 0, peelTo = 0, glare = 0, clock = 0, hover = null, drag = null, view = { s: 1, x: 0, y: 0, d: 1 }, raf = 0, last = 0, dir = 1, auto = false, nudge = 0, dropped = false;
 const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
 // How sharp the canvas is: the screen's own pixels, except while the camera flies or the light pours out. If a machine still falls behind, 'ease' lowers the resolution while things move and the shelf is drawn sharp again when it rests.
-let ease = 1, pace = 14, run = 0, crisp = false, still_ = 0, good = 0, ups = 0;
+// One late frame proves nothing: only a long run of them does. And if fewer pixels do not help (a screen held at 30 frames, a battery saver), the picture goes back to full and stays there.
+let ease = 1, pace = 16, run = 0, crisp = false, still_ = 0, good = 0, ups = 0, late = 0, before = 0;
+function tempo(ms) {
+  pace += (ms - pace) * .1; if (ms > 25) { late++; good = 0; } else { late = Math.max(0, late - 1); if (ms < 19) good++; }
+  if (late > 14 && ease > .6 && before !== Infinity && mode !== 'zoom') { if (before && pace > before * .85) { ease = 1; before = Infinity; } else { before = pace; ease = Math.max(.6, ease * .8); } late = 0; good = 0; }
+  else if (good > 150 && ease < 1 && ups < 4) { ease = Math.min(1, ease / .8); ups++; good = 0; before = 0; }
+}
 const busyNow = () => raf && (mode !== 'shelf' || run > 3) || performance.now() - scrolled.at < 350;
 function res() {
   const w = cv.clientWidth, h = cv.clientHeight, most = mode === 'zoom' || mode === 'open' && !settled || dir < 0 && mode !== 'shelf' ? 1600 : 2880, full = Math.min(devicePixelRatio || 1, 2, Math.max(1, most / w)), d = crisp ? full : Math.max(Math.min(full, .8), full * ease), a = Math.round(w * d), b = Math.round(h * d);
@@ -363,7 +370,7 @@ function bars() { if (view.y > 4) { g.setTransform(view.s, 0, 0, view.s, view.x,
 const drawBlack = () => { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, cv.width, cv.height); };
 function tick(now) {
   raf = 0; const ms = now - last, dt = Math.min(.05, ms / 1000 || .016); last = now; let busy = false; if (mode === 'load') return;
-  if (run > 4 && ms > 4) { pace += (Math.min(ms, 60) - pace) * .12; if (pace > 24 && ease > .5 && mode !== 'zoom') { ease = Math.max(.5, ease * .82); pace = 14; run = 0; good = 0; } else if (pace < 18 && ease < 1 && ++good > 240 && ups < 2) { ease = Math.min(1, ease / .82); ups++; good = 0; } }
+  if (run > 4 && ms > 4) tempo(Math.min(ms, 80));
   res();
   drawBlack();
   if (mode === 'shelf' || mode === 'fetch') {
@@ -404,7 +411,7 @@ const place = () => { const r = $('#sheet').getBoundingClientRect(); return { x:
 function paper(now) { if (!PAPER || !PAPER.ready()) return; const [x0, y0] = toPage(570, 757), [x1, y1] = toPage(1812, 765), p = slide > 0 ? 1 : P; PAPER.draw(p, place(), { x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: (x1 - x0) * .74, slope: (y1 - y0) / (x1 - x0) }, clamp(light(clock) * .6), slide); }
 function sheet(on) {
   const s = $('#sheet'); s.classList.toggle('on', on); if (!on) s.classList.remove('near'); s.inert = !on; settled = on;
-  if (on) { P = 1; $('#page').scrollTop = 0; edge.on = false; edge.last = performance.now(); tint(); slider(); $('#page').focus({ preventScroll: true }); setTimeout(() => settled && slide <= 0 && PAPER && PAPER.clear(), 420); }
+  if (on) { P = 1; $('#page').scrollTop = 0; edge.on = false; edge.last = performance.now(); tint(); slider(); $('#page').focus({ preventScroll: true }); setTimeout(() => { if (settled && slide <= 0) { PAPER?.clear(); wake(); } }, 420); }
 }
 // the scroll bar on the right edge of a project: always visible, so you see there is more below
 const bar = $('#bar'), knob = bar.firstElementChild; let held = null;
