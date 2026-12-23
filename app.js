@@ -145,6 +145,7 @@ function drawBall(b, z, q = g) {
 }
 
 // ---------------------------------------------------------------- shelf objects
+const FINGER = matchMedia('(pointer:coarse)');      // on a small screen the same share would be 3 pixels, so there it grows by at least 8
 const byName = {}; OBJ.forEach((o, i) => { o.i = i; o.t = -9e9; o.lift = 0; byName[o.n] = o; o.near = []; o.box = o.a === 'box'; });
 for (const a of OBJ) for (const b of OBJ) if (a !== b && b.d < a.d + .02 && b.x < a.x + a.w + 30 && b.x + b.w > a.x - 30 && b.y < a.y + a.h + 30 && b.y + b.h > a.y - 30) a.near.push(b);
 const BOXES = OBJ.filter(o => o.box), DROPS = OBJ.filter(o => o.drop), lamp = {}; LAMPS.forEach(l => lamp[l] = { on: false, flick: 0 });
@@ -174,7 +175,7 @@ function drawObj(o, now) {
     if (o.a === 'flash') r = w(9, .03);
     if (o.a === 'sway') sk = w(1.9, .085) * dir;
   }
-  if (o.lift > .003) { bake(o); const c = 1 + .075 * o.lift, cx = o.x + o.w / 2, cy = o.y + o.h / 2; g.save(); g.translate(cx, cy + 12 - 7 * o.lift); g.scale(c, c); g.translate(0, -12 + dy); g.rotate(r); g.globalAlpha = o.lift; g.drawImage(o.dim, -o.w / 2 - 80, -o.h / 2 - 80 + 16 * o.lift, o.w + 160, o.h + 160); g.globalAlpha = 1; spr(o, -o.w / 2, -o.h / 2); g.globalAlpha = o.lift; g.drawImage(o.lit, -o.w / 2, -o.h / 2, o.w, o.h); g.restore(); return; }
+  if (o.lift > .003) { bake(o); const c = 1 + (FINGER.matches ? Math.max(.075, 8 * view.d / view.s / o.w) : .075) * o.lift, cx = o.x + o.w / 2, cy = o.y + o.h / 2; g.save(); g.translate(cx, cy + 12 - 7 * o.lift); g.scale(c, c); g.translate(0, -12 + dy); g.rotate(r); g.globalAlpha = o.lift; g.drawImage(o.dim, -o.w / 2 - 80, -o.h / 2 - 80 + 16 * o.lift, o.w + 160, o.h + 160); g.globalAlpha = 1; spr(o, -o.w / 2, -o.h / 2); g.globalAlpha = o.lift; g.drawImage(o.lit, -o.w / 2, -o.h / 2, o.w, o.h); g.restore(); return; }
   if (!on) return spr(o);
   g.save(); g.translate(px + dx, py + dy); if (sk) g.transform(1, 0, -sk, 1, 0, 0); g.rotate(r); g.scale(sx, sy); g.translate(-px, -py); spr(o); g.restore();
 }
@@ -399,10 +400,12 @@ function tick(now) {
   run = busy ? run + 1 : 0; if (busy) wake(); else if (ease < 1 && !crisp) { clearTimeout(still_); still_ = setTimeout(() => { if (!raf) { crisp = true; tick(performance.now()); crisp = false; } }, 220); }
 }
 function hint() { const [x, y] = toPage(W * .5 + 84, 985), h = $('#hint'); h.style.left = Math.min(x, innerWidth - h.offsetWidth - 10) + 'px'; h.style.top = y + 'px'; h.style.opacity = 1; lure.n = 0; lure(); }
+let press = 0; const grown = o => new Promise(ok => { const t = performance.now(), w = setInterval(() => { if (o.lift > .97 || performance.now() - t > 600) { clearInterval(w); setTimeout(ok, 90); } }, 16); });
 function openBox(o, now, sure) {
   if (!sure && (S < .985 || past > 6)) { openBox.next = o; scrollTo({ top: Math.ceil(REST()) + 2, behavior: 'smooth' }); const w = setInterval(() => { if (S >= .985 && past <= 6) { clearInterval(w); if (openBox.next === o && mode === 'shelf') openBox(o, performance.now()); } }, 60); setTimeout(() => { clearInterval(w); if (openBox.next === o && mode === 'shelf') { scrollTo(0, Math.ceil(REST()) + 1); scrolled(); openBox(o, performance.now(), true); } }, 1600); return; }
   const p = PROJECTS[o.n]; openBox.next = null; side = (o.x + o.w / 2) / W * 2 - 1; click('cardboard'); side = 0; mode = 'fetch'; const slow = setTimeout(() => { const [x, y] = toPage(o.x + o.w / 2, o.y - 24); bubble(say.wait, x, y); }, 350);
-  bring(o).then(() => {
+  if (FINGER.matches) { clearTimeout(press); hover = o; wake(); }
+  Promise.all([bring(o), FINGER.matches && grown(o)]).then(() => {
     cur = o; clearTimeout(slow); clearTimeout(talk.t); $('#say').style.opacity = 0; now = performance.now(); fill(p); V = p.blue ? 'b' : ''; snapshot(now); hover = null; OBJ.forEach(q => { q.lift = 0; q.t = -9e9; }); document.documentElement.classList.add('lock'); dir = 1; T = glare = clock = P = lastP = slide = pull = 0; settled = hurry = false; mode = 'zoom'; auto = false; tidyUp(); cv.style.cursor = ''; last = now; wake();
   }).catch(() => { clearTimeout(slow); near = null; $('#say').style.opacity = 0; mode = 'shelf'; wake(); });      // a picture did not arrive: stay on the shelf
 }
@@ -530,6 +533,7 @@ cv.addEventListener('pointermove', e => {
 });
 const onTape = (x, y) => Math.abs(x - 1195) < 190 && y > 250 && y < 1130;
 // Pull anywhere on the box. It follows the hand; when you let go, the speed of the hand decides: a quick flick is enough to finish it, a small tug springs back.
+cv.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch' || mode !== 'shelf' || !e.isPrimary) return; const [x, y] = toStage(e), o = hitBall(x, y) || hitFallen(x, y) ? null : hitObj(x, y) || nearBox(x, y); clearTimeout(press); if (o && o.box) press = setTimeout(() => { if (mode === 'shelf') { hover = o; bring(o).catch(() => {}); wake(); } }, 70); });      // 70 ms: a finger that only scrolls leaves the boxes alone
 cv.addEventListener('pointerdown', e => { audio(); if (mode !== 'peel' || dir < 0) return; const [x, y] = toStage(e); calm(); drag = { y: e.clientY, p: peel, on: onTape(x, y), far: 0, v: 0, at: e.timeStamp, last: e.clientY }; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; auto = false; });
 cv.addEventListener('click', e => {
   audio(); const [x, y] = toStage(e), now = performance.now(); side = x / W * 2 - 1; if (mode === 'open' && dir > 0 && settled) return closeBox(); impatient(); if (mode !== 'shelf') return;
@@ -538,12 +542,12 @@ cv.addEventListener('click', e => {
   const o = hitObj(x, y) || nearBox(x, y); if (o) o.box ? openBox(o, now) : o.drop ? drop(o, now) : touch(o, now);
 });
 // a fingertip is wider than the gap beside a box: a tap that lands just next to one still means that box
-const nearBox = (x, y) => { if (!matchMedia('(pointer:coarse)').matches) return null; const m = 9 * view.d / view.s; let best = null, d = m; for (const o of BOXES) { const q = Math.hypot(Math.max(o.x - x, 0, x - o.x - o.w), Math.max(o.y - y, 0, y - o.y - o.h)); if (q < d) { d = q; best = o; } } return best; };
+const nearBox = (x, y) => { if (!FINGER.matches) return null; const m = 9 * view.d / view.s; let best = null, d = m; for (const o of BOXES) { const q = Math.hypot(Math.max(o.x - x, 0, x - o.x - o.w), Math.max(o.y - y, 0, y - o.y - o.h)); if (q < d) { d = q; best = o; } } return best; };
 const letGo = e => { if (!drag) return; const d = drag; drag = null; cv.style.cursor = 'grab'; if (mode !== 'peel' || dir < 0) return; if (d.far < 6 && !d.on && e?.type === 'pointerup') return closeBox(); peelTo = peelTo + (performance.now() - d.at < 90 || (e && e.timeStamp - d.at < 90) ? d.v * .28 : 0) > .5 ? 1 : 0; if (d.far < 6) lure(200); wake(); };
 // nobody pulled yet: the loose corner lifts by itself a few times, without a sound
 function lure(wait = 1500) { clearTimeout(lure.t); lure.t = setTimeout(() => { if (mode !== 'peel' || dir < 0 || drag || auto || peelTo > .02) return; lure.on = true; peelTo = .055; wake(); setTimeout(() => { if (!drag && !auto && lure.on) { peelTo = 0; wake(); } }, 260); setTimeout(() => { lure.on = false; }, 900); if ((lure.n = (lure.n || 0) + 1) < 4) lure(2600); }, wait); }
 function calm() { clearTimeout(lure.t); lure.on = false; }
-cv.addEventListener('pointerup', letGo); cv.addEventListener('pointercancel', letGo); cv.addEventListener('pointerleave', () => { if (settled) $('#say').style.opacity = 0; if (hover) { hover = null; wake(); } });
+cv.addEventListener('pointerup', letGo); cv.addEventListener('pointercancel', letGo); cv.addEventListener('pointerleave', () => { clearTimeout(press); if (settled) $('#say').style.opacity = 0; if (hover && mode !== 'fetch') { hover = null; wake(); } });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeBox(); if ((e.key === 'Enter' || e.key === ' ') && mode === 'peel' && dir > 0) { audio(); calm(); auto = true; peelTo = peel; e.preventDefault(); wake(); } });
 $('#shut').onclick = () => closeBox(); addEventListener('wheel', e => { impatient(); if (mode === 'open' && dir < 0) shove(e.deltaY, performance.now()); }, { passive: true });
 
