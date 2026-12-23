@@ -5,8 +5,11 @@ const FLIGHT = (() => {
   const cv = document.createElement('canvas'), gl = cv.getContext('webgl', { alpha: true, antialias: false, depth: false, powerPreference: 'high-performance' });
   if (!gl || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 5760) return null;
   const V = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }', F = `precision highp float;
-  uniform sampler2D A, B, M; uniform vec3 view; uniform vec2 size, W, move; uniform float f, first; uniform mat3 toA, AB; uniform vec4 ra, rb, rm;
-  vec3 pick(sampler2D t, vec4 r, vec2 u, vec2 px) { u = clamp(u, px, 1. - px); return texture2D(t, r.xy + u * r.zw).rgb; }
+  uniform sampler2D A, B, M; uniform vec3 view; uniform vec2 size, W, move; uniform float f, first; const vec2 D = vec2(1. / 960., 1. / 600.); uniform mat3 toA, AB; uniform vec4 ra, rb, rm;
+  vec3 at(sampler2D t, vec4 r, vec2 u, vec2 px) { u = clamp(u, px, 1. - px); return texture2D(t, r.xy + u * r.zw).rgb; }
+  vec3 pick(sampler2D t, vec4 r, vec2 u, vec2 px) {      // the frames are small: a light sharpening on the way up, held inside what the neighbours allow
+    vec3 c = at(t, r, u, px), a = at(t, r, u + vec2(D.x, 0.), px), b = at(t, r, u - vec2(D.x, 0.), px), d = at(t, r, u + vec2(0., D.y), px), e = at(t, r, u - vec2(0., D.y), px);
+    vec3 lo = min(c, min(min(a, b), min(d, e))), hi = max(c, max(max(a, b), max(d, e))); return clamp(c + (c - (a + b + d + e) * .25) * 1.1, lo, hi); }
   float soft(vec2 u) { vec2 e = smoothstep(vec2(0.), vec2(.05), u) * smoothstep(vec2(0.), vec2(.05), 1. - u); return e.x * e.y; }
   void main() {
     vec2 q = (vec2(gl_FragCoord.x, size.y - gl_FragCoord.y) - view.xy) / view.z, a = (toA * vec3(q, 1.)).xy;

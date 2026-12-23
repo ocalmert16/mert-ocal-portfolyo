@@ -56,30 +56,42 @@ function click(m, vol = 1, pitch = 1) {
 // Files are fetched and unpacked off the main thread, so nothing stops while they arrive.
 const im = {}; let got = 0, need = 1;
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
-const files = {}, fetched = src => files[src] ||= src.startsWith('data:') ? Promise.resolve(null) : fetch(src).then(r => r.ok ? r.blob() : null).catch(() => null);
+// The public site keeps every picture twice: AVIF for browsers that read it (sharper and about half the size) and WebP for the rest.
+const AVIF = typeof AV === 'undefined' ? Promise.resolve(false) : (async () => { try { const i = new Image(); i.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAIQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAKW1kYXQSAAoIGAA2iAhoNCAyExlHh4Yhh5555oAAAJBAyRxhQpY='; await i.decode(); return i.width > 0; } catch { return false; } })();
+let quiet = 'high'; const blob = (src, priority) => fetch(src, { priority }).then(r => r.ok ? r.blob() : null).catch(() => null);
+const files = {}, fetched = src => files[src] ||= src.startsWith('data:') ? Promise.resolve(null) : (q => AVIF.then(a => a && src.endsWith('.webp') && !/move/.test(src) ? blob(src.replace('.webp', '.avif'), q).then(b => b || blob(src, q)) : blob(src, q)))(quiet).then(b => { if (!b) delete files[src]; return b; });
 async function picture(src) { const b = await fetched(src); if (b) try { return await createImageBitmap(b); } catch {} const i = new Image(); i.src = src; try { await i.decode(); } catch {} return i; }
-const pic = (key, src) => picture(src).then(i => { if (i.width) im[key] = i; got++; });
+const pic = (key, src) => im[key] ? Promise.resolve() : picture(src).then(i => { if (i.width) im[key] = i; got++; });
 const LAMPS = ['globe0', 'globe1', 'globe2', 'mush0', 'mush1', 'arm'];
 const cut = async (from, key, x, y, w, h) => { try { im[key] = await createImageBitmap(from, x, y, w, h); } catch { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(from, x, y, w, h, 0, 0, w, h); im[key] = c; } };
 const seq = (k, n) => Array.from({ length: n }, (_, i) => k + i), sheetOf = (s, names) => pic('_' + s, `img/${s}.webp`).then(() => { const [w, h, n] = SHEET[s]; return Promise.all(names.map((k, i) => cut(im['_' + s], k, i % n * w, Math.floor(i / n) * h, w, h))); });
 // a film is kept as one picture per row; cel() draws one frame of it
 const rows = (s, n) => Promise.all(Array.from({ length: Math.ceil(n / SHEET[s][2]) }, (_, r) => pic(s + '_' + r, `img/${s}_${r}.webp`)));
-const cel = (q, s, i, x, y, w, h) => { const [a, b, n] = SHEET[s], p = im[s + '_' + Math.floor(i / n)]; if (p) q.drawImage(p, i % n * a, 0, a, b, x, y, w, h); };
+const cel = (q, s, i, x, y, w, h) => { const [a, b, n] = SHEET[s]; let r = Math.floor(i / n), c = i % n; while (r > 0 && !im[s + '_' + r]) { r--; c = n - 1; } const p = im[s + '_' + r]; if (p) q.drawImage(p, c * a, 0, a, b, x, y, w, h); };
 const first = () => [...['base', 'plate', 'front', 'tennis', 'basket'].map(n => pic(n, `img/${n}.webp`)), pic('id', IDMAP), sheetOf('lamps', LAMPS.map(l => 'off_' + l)), pic('_obj', 'img/objects.webp').then(() => Promise.all(OBJ.map(o => cut(im._obj, 'sp_' + o.n, o.u, o.v, o.pw, o.ph))))];
 // ---- a box close up. The seven boxes are the same size, so the moving parts (tape, flaps, light) are shared and only the surroundings and the label change
-const parts = {}, moving = v => parts[v] ||= Promise.all(['peel', 'opena', 'openl'].map(s => rows(s + v, 30)));
+const parts = {}, whole = {}, tape = v => parts['t' + v] ||= Promise.all([pic('peel' + v + '_0', `img/peel${v}_0.webp`), pic('tape' + v, `img/tape${v}.webp`)]);
+const moving = v => parts[v] ||= tape(v).then(() => rows('peel' + v, 30)).then(() => Promise.all([rows('opena' + v, 30), rows('openl' + v, 30)])).then(() => { whole[v] = true; wake(); });
 const HUSH = ms => new Promise(r => { const go = () => busyNow() ? setTimeout(go, 150) : (window.requestIdleCallback || setTimeout)(() => r(), { timeout: 400 }); setTimeout(go, ms); });      // wait for a quiet moment
 let near = null, nearing = null; const breath = () => new Promise(r => requestAnimationFrame(() => setTimeout(r)));
 function bring(o) { const n = o.n.slice(4); if (near === n) return nearing; near = n; return nearing = unpack(o, n).catch(e => { if (near === n) near = null; throw e; }); }
 async function unpack(o, n) {     // the pictures of one box, ready on the graphics chip before the camera moves
-  const v = PROJECTS[o.n].blue ? 'b' : '', all = await Promise.all([`img/close${n}.webp`, `img/light${n}.webp`, `img/move${n}.webp`, ...[0, 1, 2, 3].map(r => `img/zoom${n}_${r}.webp`)].map(picture)); await moving(v); if (near !== n) return; if (all.some(i => !i.width)) throw 0;
+  const v = PROJECTS[o.n].blue ? 'b' : ''; leaf(o.n); const all = await Promise.all(BIT(n).map(picture)); await tape(v); moving(v); if (near !== n) return; if (all.some(i => !i.width)) throw 0;
   const [close, light, move, ...film] = all, old = [im.close, im.light]; im.close = close; im.light = light; old.forEach(i => i?.close?.());
   const c = im.end && im.end.width === close.width ? im.end : canvas(close.width, close.height), q = c.getContext('2d'); q.setTransform(c.width / W, 0, 0, c.height / H, 0, 0); q.drawImage(close, 0, 0, W, H); part(q, 'peel' + v, 0); im.end = c;
   if (!FLIGHT || FLIGHT.lost) { film.forEach((i, r) => { im['film_' + r]?.close?.(); im['film_' + r] = i; }); SHEET.film = SHEET['zoom' + n]; return; }
   for (const [k, i] of [['end', c], ['move', move], ...film.map((i, r) => ['r' + r, i])]) { if (near !== n) return; FLIGHT.put(k, i); i.close?.(); await breath(); }
 }
-const later = async () => { while (S < .15) await new Promise(r => setTimeout(r, 300)); await HUSH(300); await moving(''); for (const o of OBJ) if (!o.drop) { await HUSH(0); bake(o); } PAPER?.warm(); const net = navigator.connection; if (net && (net.saveData || /2g|3g/.test(net.effectiveType))) return; for (const n of [2, 0, 1, 3, 5, 6, 4]) { await HUSH(50); await Promise.all([`img/close${n}.webp`, `img/light${n}.webp`, `img/move${n}.webp`, ...[0, 1, 2, 3].map(r => `img/zoom${n}_${r}.webp`)].map(fetched)); } for (const s of ['peelb', 'openab', 'openlb']) for (let r = 0; r < 5; r++) { await HUSH(0); await fetched(`img/${s}_${r}.webp`); } };
-function part(q, k, i) { const b = k.startsWith('peel') ? PEELBOX : OPENBOX; cel(q, k, i, b[0] * W, b[1] * H, b[2] * W, b[3] * H); }
+const BIT = n => [`img/close${n}.webp`, `img/light${n}.webp`, `img/move${n}.webp`, ...[0, 1, 2, 3].map(r => `img/zoom${n}_${r}.webp`)], net = navigator.connection, SLIM = !!net && (net.saveData || /2g|3g/.test(net.effectiveType));
+const later = async () => {      // nothing here may hold up what is on screen
+  await HUSH(200); if (SLIM) while (S < .15) await new Promise(r => setTimeout(r, 300)); await softly(['peel_0', 'tape', 'peel_1', 'peel_2', 'peel_3', 'peel_4'].map(k => `img/${k}.webp`));
+  while (rise < 1) await new Promise(r => setTimeout(r, 200)); PAPER?.warm(); for (const o of OBJ) if (!o.drop) { await HUSH(0); bake(o); } moving(''); await parts['']; if (SLIM) return;
+  for (const n of [2, 0, 1, 3, 5, 6, 4]) { await HUSH(50); await softly(BIT(n)); leaf('koli' + n); }
+  await softly(['tapeb', ...['peelb', 'openab', 'openlb'].flatMap(s => [0, 1, 2, 3, 4].map(r => s + '_' + r))].map(k => `img/${k}.webp`));
+};
+const softly = names => { quiet = 'low'; const p = names.map(fetched); quiet = 'high'; return Promise.all(p); };      // for later: what is needed now goes first
+const leaves = {}; function leaf(k) { const p = PROJECTS[k].page; if (p && !leaves[p]) { leaves[p] = 1; const l = document.createElement('link'); l.rel = 'prefetch'; l.href = `projects/${p}/page.html`; document.head.append(l); } }
+function part(q, k, i) { const v = k.slice(4), t = !i && k.startsWith('peel') && im['tape' + v]; if (t) return q.drawImage(t, TAPEBOX[0] * W, TAPEBOX[1] * H, TAPEBOX[2] * W, TAPEBOX[3] * H); const b = k.startsWith('peel') ? PEELBOX : OPENBOX; cel(q, k, i, b[0] * W, b[1] * H, b[2] * W, b[3] * H); }
 let ids;
 
 // ---------------------------------------------------------------- camera (the same numbers as the Blender camera)
@@ -234,11 +246,11 @@ let said = null; function bubble(text, x, y) { const s = $('#say'); s.textConten
 // ---------------------------------------------------------------- state and view
 let lay = 0, P = 0, lastP = 0, settled = false, hurry = false, slide = 0, mode = 'load', T = 0, S = 0, peel = 0, peelTo = 0, glare = 0, clock = 0, hover = null, drag = null, view = { s: 1, x: 0, y: 0, d: 1 }, raf = 0, last = 0, dir = 1, auto = false, nudge = 0, dropped = false;
 const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
-// How sharp the canvas is. Close-ups are 1600 wide, so more pixels would only cost time. If a machine still falls behind, 'ease' lowers the resolution while things move and the shelf is drawn sharp again when it rests.
+// How sharp the canvas is: the screen's own pixels, except while the camera flies. If a machine still falls behind, 'ease' lowers the resolution while things move and the shelf is drawn sharp again when it rests.
 let ease = 1, pace = 14, run = 0, crisp = false, still_ = 0, good = 0, ups = 0;
 const busyNow = () => raf && (mode !== 'shelf' || run > 3) || performance.now() - scrolled.at < 350;
 function res() {
-  const w = cv.clientWidth, h = cv.clientHeight, most = mode === 'shelf' || mode === 'load' || mode === 'fetch' ? 2400 : 1600, full = Math.min(devicePixelRatio || 1, 2, Math.max(1, most / w)), d = crisp ? full : Math.max(Math.min(full, .8), full * ease), a = Math.round(w * d), b = Math.round(h * d);
+  const w = cv.clientWidth, h = cv.clientHeight, most = mode === 'zoom' ? 1920 : 2880, full = Math.min(devicePixelRatio || 1, 2, Math.max(1, most / w)), d = crisp ? full : Math.max(Math.min(full, .8), full * ease), a = Math.round(w * d), b = Math.round(h * d);
   if (cv.width !== a || cv.height !== b) { cv.width = a; cv.height = b; } view.d = a / w;
 }
 function size() { res(); stage = null; scrolled(); keys(); wake(); }
@@ -360,12 +372,12 @@ function tick(now) {
     for (const o of OBJ) { if (o.box) { const to = hover === o ? 1 : 0; if (Math.abs(to - o.lift) > .002) { o.lift += (to - o.lift) * (1 - Math.exp(-dt * 14)); busy = true; } else o.lift = to; } if (now - o.t < 1900) busy = true; }
     if (now - flash < 450 || LAMPS.some(l => now < lamp[l].flick + 60)) busy = true; drawShelf(now); if (fallen() !== tick.n) { tick.n = fallen(); tidyUp(); }
   } else {
-    if (mode === 'zoom') { for (const b of BALLS) stepBall(b, dt); for (const o of DROPS) stepDrop(o, dt, now); T = clamp(T + dt * dir / 1.05); if (dir > 0 && T >= 1) { mode = 'peel'; peel = peelTo = 0; hint(); setTimeout(() => { if (cur && dir > 0 && mode === 'peel') { firstView(); page(PROJECTS[cur.n]); } }, 160); } else if (dir < 0 && T <= 0) { mode = 'shelf'; empty(); tidyUp(); document.documentElement.classList.remove('lock'); keys(); } }
+    if (mode === 'zoom') { for (const b of BALLS) stepBall(b, dt); for (const o of DROPS) stepDrop(o, dt, now); T = clamp(T + dt * dir / 1.05); if (dir > 0 && T >= 1) { mode = 'peel'; peel = peelTo = 0; busy = true; hint(); setTimeout(() => { if (cur && dir > 0 && mode === 'peel') { firstView(); page(PROJECTS[cur.n]); } }, 160); } else if (dir < 0 && T <= 0) { mode = 'shelf'; empty(); tidyUp(); document.documentElement.classList.remove('lock'); keys(); } }
     if (mode === 'peel') {
       if (dir < 0) { peelTo = 0; lay = Math.max(0, lay - dt / .95); peel = lay * lay * (3 - 2 * lay); if (lay <= 0) { mode = 'zoom'; T = 1; click('cardboard', .8, 1.2); } } else if (auto) peelTo = Math.min(1, peelTo + dt / 1.3);
       const was = peel, grip = .5 + .5 * Math.sin(peel * 95);                                                                    // tape lets go in small steps
       if (dir > 0) peel += (peelTo - peel) * (1 - Math.exp(-dt * (drag ? 18 + 20 * grip : 11 + 12 * grip))); if (dir > 0 && Math.abs(peelTo - peel) < .002) peel = peelTo; const v = Math.abs(peel - was) / dt * (dir < 0 ? .5 : 1); nudge += ((dir < 0 ? -.4 * peel : clamp((peelTo - peel) * 5, -1, 1)) - nudge) * .25; tapeSound(v > .02 && !lure.on ? dir < 0 ? .06 : .1 + v * .55 : 0);
-      if (peel > .06) $('#hint').style.opacity = 0; if (dir > 0 && peel > .93) { firstView(); page(PROJECTS[cur.n]); mode = 'open'; T = clock = glare = P = lastP = 0; settled = hurry = false; auto = false; drag = null; cv.style.cursor = ''; tapeCut(); navigator.vibrate?.(18); } if (peel !== was || auto || dir < 0 || Math.abs(nudge) > .01 || peel > .3) busy = true;
+      if (peel > .06) $('#hint').style.opacity = 0; if (dir > 0 && peel > .93 && !whole[V]) { peel = Math.min(peel, .96); busy = true; } if (dir > 0 && peel > .93 && whole[V]) { firstView(); page(PROJECTS[cur.n]); mode = 'open'; T = clock = glare = P = lastP = 0; settled = hurry = false; auto = false; drag = null; cv.style.cursor = ''; tapeCut(); navigator.vibrate?.(18); } if (peel !== was || auto || dir < 0 || Math.abs(nudge) > .01 || peel > .3) busy = true;
     }
     if (mode === 'open') {
       nudge *= .8; if (!settled && slide <= 0) {
@@ -453,11 +465,14 @@ const impatient = () => { if (mode === 'open' && dir > 0 && !settled && P > .05)
 // ---------------------------------------------------------------- project page inside the box
 let filled; function fill(p) { $('#end').classList.toggle('over', !!p.doodle); $('#draw').hidden = !p.doodle; if (p.doodle) drawDoodle(); }
 function page(p) { const f = $('#files'); if (filled === p && (f.firstChild || !p.page)) return; filled = p; f.textContent = ''; if (p.page) { const i = document.createElement('iframe'); i.src = `projects/${p.page}/page.html#vh=${Math.round(place().h)}`; i.title = p.name; i.scrolling = 'no'; i.allow = 'autoplay; fullscreen'; f.append(i); } }
+let ahead_ = 0; function ahead() {      // one after another, from the top
+  clearTimeout(ahead_); ahead_ = setTimeout(async () => { if (!settled) return ahead(); const f = $('#files iframe'); try { for (const i of f.contentDocument.querySelectorAll('img[loading=lazy]')) { if (!f.isConnected) return; i.loading = 'eager'; if (!i.complete) await new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); setTimeout(r, 8000); }); } } catch {} }, 500);
+}
 function empty() { $('#files').textContent = ''; filled = null; }      // the box is shut: stop films and sounds
 addEventListener('message', e => {
   const i = $('#files iframe'), m = e.data; if (!i || e.source !== i.contentWindow || !m) return;
   if (m.boxPage === 'close') closeBox(); else if (m.boxPage > 0) i.style.height = Math.min(60000, Math.ceil(m.boxPage)) + 'px';
-  if (m.boxWheel) shove(m.boxWheel, performance.now()); if (m.boxTouch) touchEdge(m.boxTouch, m.y); if (m.boxScroll != null) $('#page').scrollTo({ top: i.offsetTop + m.boxScroll, behavior: CALM ? 'auto' : 'smooth' });
+  if (m.boxPage > 0) ahead(); if (m.boxWheel) shove(m.boxWheel, performance.now()); if (m.boxTouch) touchEdge(m.boxTouch, m.y); if (m.boxScroll != null) $('#page').scrollTo({ top: i.offsetTop + m.boxScroll, behavior: CALM ? 'auto' : 'smooth' });
 });
 
 // ---- the empty box: a blank sheet and four pens. What you draw stays in the box
