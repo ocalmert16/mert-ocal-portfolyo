@@ -257,7 +257,7 @@ function tempo(ms) {
 }
 const busyNow = () => raf && (mode !== 'shelf' || run > 3) || performance.now() - scrolled.at < 350;
 function res() {
-  const w = cv.clientWidth, h = cv.clientHeight, most = mode === 'zoom' || mode === 'open' && !settled || dir < 0 && mode !== 'shelf' ? 1600 : 2880, full = Math.min(devicePixelRatio || 1, 2, Math.max(1, most / w)), d = crisp ? full : Math.max(Math.min(full, .8), full * ease), a = Math.round(w * d), b = Math.round(h * d);
+  const w = cv.clientWidth, h = cv.clientHeight, most = mode === 'open' && (!settled || slide > 0 || dir < 0) ? 1440 : mode === 'zoom' || dir < 0 && mode !== 'shelf' ? 1600 : 2880, full = Math.min(devicePixelRatio || 1, 2, Math.max(1, most / w)), d = crisp ? full : Math.max(Math.min(full, .8), full * ease), a = Math.round(w * d), b = Math.round(h * d);
   if (cv.width !== a || cv.height !== b) { cv.width = a; cv.height = b; } view.d = a / w;
 }
 function size() { res(); stage = null; scrolled(); keys(); wake(); }
