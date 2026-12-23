@@ -32,7 +32,22 @@ h3{font-size:19px;font-weight:700;margin-bottom:6px}
 @media(max-width:760px){.head,.duo{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style id="tur">@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px.woff2) format("woff2");font-display:block}@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF;font-display:block}.tur{margin:0;padding:clamp(26px,3.6vw,54px) clamp(20px,5vw,80px) clamp(16px,2.2vw,32px);background:var(--paper);color:inherit}.tur b{display:block;font:600 1em/1.08 Px,monospace;font-size:clamp(24px,5.4vw,70px);text-wrap:balance}.top{min-height:calc(var(--vh,100vh) - min(11.6vw,162px))!important;padding-top:clamp(20px,3vw,44px)!important}h2{font:600 clamp(30px,5vw,72px)/1.05 Px,monospace;letter-spacing:0}.top b{font:600 clamp(22px,3.7vw,56px)/1.15 Px,monospace;letter-spacing:0}</style><style>picture{display:contents}picture>source{display:none}</style></head>
+<style id="tur">@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px.woff2) format("woff2");font-display:block}@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF;font-display:block}.tur{margin:0;padding:clamp(26px,3.6vw,54px) clamp(20px,5vw,80px) clamp(16px,2.2vw,32px);background:var(--paper);color:inherit}.tur b{display:block;font:600 1em/1.08 Px,monospace;font-size:clamp(24px,5.4vw,70px);text-wrap:balance}.top{min-height:calc(var(--vh,100vh) - min(11.6vw,162px))!important;padding-top:clamp(20px,3vw,44px)!important}h2{font:600 clamp(30px,5vw,72px)/1.05 Px,monospace;letter-spacing:0}.top b{font:600 clamp(22px,3.7vw,56px)/1.15 Px,monospace;letter-spacing:0}</style><style id="fit">
+/* --vh is the visible height of the sheet. .full: one picture, whole, its own backdrop carried on to both sides. .row: pictures side by side at one height. .tri: one big, two small. */
+.pad{padding-block:clamp(44px,min(8vw,calc(var(--vh,100vh)*.11)),112px)}
+.full{display:grid;justify-items:center;background:var(--e) 0 0/100% 100% no-repeat}
+.full img{width:min(100%,calc((var(--vh,100vh) - var(--top,0px))*var(--r)));height:auto}
+@media(min-width:701px){.full img{-webkit-mask:linear-gradient(90deg,#0000,#000 var(--f,2%),#000 calc(100% - var(--f,2%)),#0000);mask:linear-gradient(90deg,#0000,#000 var(--f,2%),#000 calc(100% - var(--f,2%)),#0000)}}
+.row,.tri{--p:clamp(20px,4vw,56px);--g:clamp(10px,1.4vw,20px);padding:var(--p);display:grid;justify-items:center}
+.row>div,.tri>div{width:min(100%,calc((var(--vh,100vh) - 2*var(--p))*var(--r)));display:flex;align-items:flex-start;gap:var(--g)}
+.row img{flex:var(--a) 1 0;width:0;min-width:0;height:auto;aspect-ratio:var(--a);object-fit:cover}
+.row.edge{--p:0px;--g:0px}
+.tri>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));align-items:stretch}
+.tri img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}.tri .big{grid-row:1/3;aspect-ratio:auto}
+.pad+.row{padding-top:0}
+.wall{width:100%;height:min(56.25vw,var(--vh,100vh));object-fit:cover}
+@media(max-width:700px){.row>div{flex-direction:column;width:100%}.row img{flex:none;width:100%}.tri>div{grid-template-rows:none;width:100%}.tri .big{grid-row:auto;grid-column:1/3;aspect-ratio:3/2}.tri>div{grid-template-columns:1fr 1fr}}
+</style><style>picture{display:contents}picture>source{display:none}</style></head>
 <body>
 <p class="tur"><b>Afiş, logo, kitap kapağı</b></p>
 
@@ -55,13 +70,13 @@ h3{font-size:19px;font-weight:700;margin-bottom:6px}
 
 <section id="afad" style="background:#213d8f;color:#fff">
   <div class="pad head"><h2>Hazır mısın?</h2><div><h3>AFAD için konsept afişler</h3><p>Uçaktan atlarken yanlış çantayı aldığını fark etmek için biraz geç. Afet için değil. Her afişte hazırlıksız yakalanmış biri var, soru hep aynı: Hazır mısın? Toplanma alanını e-Devlet’ten öğrenebilirsin.</p></div></div>
-  <div class="duo"><picture><source type="image/avif" srcset="01.avif 1122w" sizes="100vw"><img decoding="async" src="01.jpg" width="1122" height="1402" loading=lazy alt="Metroda, sırtında çocuk çantasıyla uçaktan atlamak üzere olan bir adamın afişi, başlık: Hazır mısın?"></picture><picture><source type="image/avif" srcset="02.avif 1114w" sizes="100vw"><img decoding="async" class="fill" src="02.jpg" width="1114" height="1392" loading=lazy alt="Sokakta, karate öğrencilerinin arasında pembe bornozla duran bir adamın afişi"></picture></div>
+  <div class="row" style="--r:1.6000"><div><picture><source type="image/avif" srcset="01.avif 1122w" sizes="100vw"><img style="--a:0.8000" decoding="async" src="01.jpg" width="1122" height="1402" loading=lazy alt="Metroda, sırtında çocuk çantasıyla uçaktan atlamak üzere olan bir adamın afişi, başlık: Hazır mısın?"></picture><picture><source type="image/avif" srcset="02.avif 1114w" sizes="100vw"><img style="--a:0.8000" decoding="async" src="02.jpg" width="1114" height="1392" loading=lazy alt="Sokakta, karate öğrencilerinin arasında pembe bornozla duran bir adamın afişi"></picture></div></div>
 </section>
 
 <section id="wall" style="background:#ebf0ac;color:#0a111c">
   <div class="pad head"><h2>The Wall</h2><div><h3>Konsept kapak, Jean-Paul Sartre</h3></div></div>
-  <picture><source type="image/avif" srcset="03-s.avif 1200w, 03.avif 2000w" sizes="100vw"><img decoding="async" src="03.jpg" width="2000" height="1250" loading=lazy alt="Dik duran The Wall kitabı, yanında üç kitaplık yığın"></picture>
-  <picture><source type="image/avif" srcset="04-s.avif 1200w, 04.avif 2000w" sizes="100vw"><img decoding="async" src="04.jpg" width="2000" height="1250" loading=lazy alt="Tuğla gibi dizilmiş kitaplardan bir duvar, biri öne çekilmiş"></picture>
+  <div class="full" style="--r:1.6000;--e:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAgCAIAAAC6rk4JAAABAElEQVQYGQXB3WrUUBgAwPne2d9s6oUgiIj6GupFZdmkrU2KCApFikVEvDWrm5xs0p5sX8CZqC9WSLtbRH2xQtrdIuq2QOozom4LpD4jqqZA6jNi0xQY+4zYnBcYhwVRna8wpgVRNyXGlBF1U2JMC+KkPUIaMuKkPUIaMqJuSoxpQdRNiTRkxObjCmPKiPXpY6SUEcfVQwxDRrxb38eYFsTbD/cwTXeI9+sHmOc7xHH1CNN8QKxPC0zTAVE1JabxgDj79AQpLYj2y1P0uxvE58tn+PvvBvH16jm67Yy4vH6Bbjsjvv14ia6bEFc/X6Hr9ojvv16j6/aI699vsP2zx39n/pbUA3MZTQAAAABJRU5ErkJggg==)"><picture><source type="image/avif" srcset="03-s.avif 1200w, 03.avif 2000w" sizes="100vw"><img decoding="async" src="03.jpg" width="2000" height="1250" loading=lazy alt="Dik duran The Wall kitabı, yanında üç kitaplık yığın"></picture></div>
+  <div class="row" style="--r:1.6000"><div><picture><source type="image/avif" srcset="04-s.avif 1200w, 04.avif 2000w" sizes="100vw"><img style="--a:1.6000" decoding="async" src="04.jpg" width="2000" height="1250" loading=lazy alt="Tuğla gibi dizilmiş kitaplardan bir duvar, biri öne çekilmiş"></picture></div></div>
 </section>
 
 <style>.pal{display:flex;height:clamp(90px,14vw,220px)}.pal i{display:block}</style>
@@ -69,22 +84,21 @@ h3{font-size:19px;font-weight:700;margin-bottom:6px}
   <div class="pad head"><h2>Origin Fabric Studio</h2><div><h3>Marka ve pop-up kampanyası</h3><p>Tişört dediğin pamuktan olur, değil mi? Origin pek öyle düşünmüyor, daha az su isteyen liflerin peşinde. Logoyu, renkleri ve pop-up’ı tasarladım. Kartları çevirdikçe tişörtünün gerçek bedelini öğreniyorsun. Keyfin biraz kaçabilir.</p></div></div>
   <div class="panel" style="background:#1d1f1d"><picture><source type="image/avif" srcset="05-s.avif 1200w, 05.avif 1600w" sizes="100vw"><img decoding="async" src="05.jpg" width="1600" height="398" loading="lazy" alt="Origin Fabric Studio logosu" style="width:min(72%,900px)"></picture></div>
   <div class="pal" role="img" aria-label="Marka renkleri: krem, siyah, mavi, sarı, turuncu ve açık mavi"><i style="background:#f7f4df;flex:4"></i><i style="background:#222221;flex:4"></i><i style="background:#2b4289;flex:4"></i><i style="background:#e2df2f;flex:1.6"></i><i style="background:#f39f0d;flex:1.6"></i><i style="background:#7e93ca;flex:1.6"></i></div>
-  <picture><source type="image/avif" srcset="06-s.avif 1200w, 06.avif 1900w" sizes="100vw"><img decoding="async" src="06.jpg" width="1900" height="1351" loading=lazy alt="Beyond Cotton kampanyasından üç roll-up"></picture>
-  <div class="duo"><picture><source type="image/avif" srcset="07-s.avif 1200w, 07.avif 1400w" sizes="100vw"><img decoding="async" src="07.jpg" width="1400" height="1867" loading=lazy alt="Dokuz kartla NEW ORIGIN yazan pop-up panosu"></picture><picture><source type="image/avif" srcset="08.avif 1080w" sizes="100vw"><img decoding="async" class="fill" src="08.jpg" width="1080" height="1350" loading=lazy alt="Yapraktan lif çeken bir el"></picture></div>
+  <div class="full" style="--r:1.4064;--e:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAgCAIAAAC6rk4JAAAAlUlEQVQYGTXBwRHCUAxDwSdg6ESpQHTin/4riRkfvKvrdwPdD6DrdwPdDyDnZjyAnMNoQM5hNCDnMBqQcxgNyDmMBuQcRgNyDqMBOYfRgJzDaEBOseQUS06x5BRLTrHkFEtOseQUS04xBMgphgA5xRAgp4CXBMg5wPfzAuQU8P28ATkFSALkFEOAnGIIkFMsOcWSU6w/HEkl57amUB8AAAAASUVORK5CYII=)"><picture><source type="image/avif" srcset="06-s.avif 1200w, 06.avif 1900w" sizes="100vw"><img decoding="async" src="06.jpg" width="1900" height="1351" loading=lazy alt="Beyond Cotton kampanyasından üç roll-up"></picture></div>
+  <div class="row" style="--r:1.5499"><div><picture><source type="image/avif" srcset="07-s.avif 1200w, 07.avif 1400w" sizes="100vw"><img style="--a:0.7499" decoding="async" src="07.jpg" width="1400" height="1867" loading=lazy alt="Dokuz kartla NEW ORIGIN yazan pop-up panosu"></picture><picture><source type="image/avif" srcset="08.avif 1080w" sizes="100vw"><img style="--a:0.8000" decoding="async" src="08.jpg" width="1080" height="1350" loading=lazy alt="Yapraktan lif çeken bir el"></picture></div></div>
 </section>
 
 <section id="say" style="background:#fff;color:#000">
   <div class="pad head"><h2>Say-ınn</h2><div><h3>İnşaat şirketi için logo</h3><p>Eğik çatılı dört kule. Aynı eğim ismin son harflerine de bulaştı.</p></div></div>
-  <picture><source type="image/avif" srcset="09-s.avif 1200w, 09.avif 2200w" sizes="100vw"><img decoding="async" src="09.jpg" width="2200" height="1467" loading=lazy alt="Siyah dış mekân tabelasında kabartma beyaz logo"></picture>
+  <div class="row" style="--r:1.4997"><div><picture><source type="image/avif" srcset="09-s.avif 1200w, 09.avif 2200w" sizes="100vw"><img style="--a:1.4997" decoding="async" src="09.jpg" width="2200" height="1467" loading=lazy alt="Siyah dış mekân tabelasında kabartma beyaz logo"></picture></div></div>
   <div class="panel"><picture><source type="image/avif" srcset="10-s.avif 1200w, 10.avif 1500w" sizes="100vw"><img decoding="async" src="10.jpg" width="1500" height="1237" loading="lazy" alt="Beyaz üzerine siyah Say-ınn logosu" style="width:min(70%,560px)"></picture></div>
 </section>
 
 <section id="ekofit" style="background:#272727;color:#fff">
   <div class="pad head"><h2>EkoFit</h2><div><h3>Spor salonu için logo</h3><p>O kırmızı şekil bir nefes. Son tekrardan sonra verdiğin türden.</p></div></div>
   <div class="panel" style="padding-top:clamp(24px,4vw,64px)"><picture><source type="image/avif" srcset="11.avif 1168w" sizes="100vw"><img decoding="async" src="11.jpg" width="1168" height="581" loading="lazy" alt="EkoFit logosu" style="width:min(76%,760px)"></picture></div>
-  <picture><source type="image/avif" srcset="12-s.avif 1200w, 12.avif 2000w" sizes="100vw"><img decoding="async" src="12.jpg" width="2000" height="1333" loading=lazy alt="Spor salonunun camında logo"></picture>
-  <div class="duo"><picture><source type="image/avif" srcset="13-s.avif 1200w, 13.avif 1500w" sizes="100vw"><img decoding="async" src="13.jpg" width="1500" height="1000" loading=lazy alt="Tuğlaların üstünde EkoFit kartviziti"></picture><picture><source type="image/avif" srcset="14-s.avif 1200w, 14.avif 1500w" sizes="100vw"><img decoding="async" src="14.jpg" width="1500" height="1000" loading=lazy alt="Laptop üstünde EkoFit çıkartmaları"></picture></div>
-  <div style="overflow:hidden;max-height:46vw"><picture><source type="image/avif" srcset="15-s.avif 1200w, 15.avif 1800w" sizes="100vw"><img decoding="async" src="15.jpg" width="1800" height="1125" loading=lazy alt="E ve F harflerinden kırmızı beyaz desen"></picture></div>
+  <div class="tri" style="--r:2.25;background:transparent"><div><picture><source type="image/avif" srcset="12-s.avif 1200w, 12.avif 2000w" sizes="100vw"><img class="big" decoding="async" src="12.jpg" width="2000" height="1333" loading=lazy alt="Spor salonunun camında logo"></picture><picture><source type="image/avif" srcset="13-s.avif 1200w, 13.avif 1500w" sizes="100vw"><img decoding="async" src="13.jpg" width="1500" height="1000" loading=lazy alt="Tuğlaların üstünde EkoFit kartviziti"></picture><picture><source type="image/avif" srcset="14-s.avif 1200w, 14.avif 1500w" sizes="100vw"><img decoding="async" src="14.jpg" width="1500" height="1000" loading=lazy alt="Laptop üstünde EkoFit çıkartmaları"></picture></div></div>
+  <picture><source type="image/avif" srcset="15-s.avif 1200w, 15.avif 1800w" sizes="100vw"><img class="wall" decoding="async" src="15.jpg" width="1800" height="1125" loading=lazy alt="E ve F harflerinden kırmızı beyaz desen"></picture>
 </section>
 
 <script>
@@ -100,5 +114,6 @@ if (parent !== self) {
   addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), t = a && document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); send({ boxScroll: t.getBoundingClientRect().top }); } });
 }
 </script>
+<style>.top{gap:clamp(20px,calc(var(--vh,100vh)*.05),64px)}.top h1{font-size:clamp(28px,min(4.2vw,calc(var(--vh,100vh)*.062)),62px)}@media(min-width:561px){.top b{font-size:clamp(20px,min(3.7vw,calc(var(--vh,100vh)*.052)),56px)!important}.top a{padding-block:clamp(6px,calc(var(--vh,100vh)*.0135),18px)}}.panel{padding-block:clamp(40px,calc(var(--vh,100vh)*.13),140px)}</style>
 </body>
 </html>

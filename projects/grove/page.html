@@ -26,7 +26,22 @@ h2{font-weight:500;font-size:clamp(32px,5vw,60px);line-height:1.05;text-wrap:bal
 .pad{padding:clamp(56px,9vw,120px) clamp(20px,6vw,96px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style id="tur">@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px.woff2) format("woff2");font-display:block}@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF;font-display:block}.tur{margin:0;padding:clamp(26px,3.6vw,54px) clamp(20px,6vw,96px) clamp(16px,2.2vw,32px);background:linear-gradient(90deg,rgb(51,125,72),rgb(52,126,73) 25%,rgb(48,122,69) 50%,rgb(44,114,63));color:#fff}.tur b{display:block;font:600 1em/1.08 Px,monospace;font-size:clamp(24px,5.4vw,70px);text-wrap:balance}</style><style>picture{display:contents}picture>source{display:none}</style></head>
+<style id="tur">@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px.woff2) format("woff2");font-display:block}@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF;font-display:block}.tur{margin:0;padding:clamp(26px,3.6vw,54px) clamp(20px,6vw,96px) clamp(16px,2.2vw,32px);background:linear-gradient(90deg,rgb(48,122,69) 33%,rgb(48,122,69) 67%);color:#fff}.tur b{display:block;font:600 1em/1.08 Px,monospace;font-size:clamp(24px,5.4vw,70px);text-wrap:balance}</style><style id="fit">
+/* --vh is the visible height of the sheet. .full: one picture, whole, its own backdrop carried on to both sides. .row: pictures side by side at one height. .tri: one big, two small. */
+.pad{padding-block:clamp(44px,min(8vw,calc(var(--vh,100vh)*.11)),112px)}
+.full{display:grid;justify-items:center;background:var(--e) 0 0/100% 100% no-repeat}
+.full img{width:min(100%,calc((var(--vh,100vh) - var(--top,0px))*var(--r)));height:auto}
+@media(min-width:701px){.full img{-webkit-mask:linear-gradient(90deg,#0000,#000 var(--f,2%),#000 calc(100% - var(--f,2%)),#0000);mask:linear-gradient(90deg,#0000,#000 var(--f,2%),#000 calc(100% - var(--f,2%)),#0000)}}
+.row,.tri{--p:clamp(20px,4vw,56px);--g:clamp(10px,1.4vw,20px);padding:var(--p);display:grid;justify-items:center}
+.row>div,.tri>div{width:min(100%,calc((var(--vh,100vh) - 2*var(--p))*var(--r)));display:flex;align-items:flex-start;gap:var(--g)}
+.row img{flex:var(--a) 1 0;width:0;min-width:0;height:auto;aspect-ratio:var(--a);object-fit:cover}
+.row.edge{--p:0px;--g:0px}
+.tri>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));align-items:stretch}
+.tri img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}.tri .big{grid-row:1/3;aspect-ratio:auto}
+.pad+.row{padding-top:0}
+.wall{width:100%;height:min(56.25vw,var(--vh,100vh));object-fit:cover}
+@media(max-width:700px){.row>div{flex-direction:column;width:100%}.row img{flex:none;width:100%}.tri>div{grid-template-rows:none;width:100%}.tri .big{grid-row:auto;grid-column:1/3;aspect-ratio:3/2}.tri>div{grid-template-columns:1fr 1fr}}
+</style><style>picture{display:contents}picture>source{display:none}</style></head>
 <body>
 <p class="tur"><b>Uygulama tasarımı</b></p>
 
@@ -36,7 +51,7 @@ h2{font-weight:500;font-size:clamp(32px,5vw,60px);line-height:1.05;text-wrap:bal
 </style>
 <header class="hero">
   <h1>GROVE</h1>
-  <picture><source type="image/avif" srcset="01-s.avif 1200w, 01.avif 2200w" sizes="100vw"><img decoding="async" src="01.jpg" width="2200" height="1238" alt="Yeşil zeminde GROVE ekranlarını gösteren beş telefon: boyama, ana sayfa, çekim, park haritası ve renk seçimi"></picture>
+  <div class="full" style="--r:1.7771;--e:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAgCAIAAAC6rk4JAAAApElEQVQYGTXBTQ+BAAAG4Pf9I4qJNabGGoVCdTH+gUMHhxatfM7H0YGf7fQ+D91XCqH7SiF0ngmEziOB0LnHEDq3GMLBdQVh/7KE0D4vIGyfIgjNKoSwcZxBaBQBhM3ch7BTBBDa5QzCXh1B2K8jCHt1CKFdzSHsllMIrYMPYSsfQ2juPQiNbARhczeE0Mo8CAflHELvnUI4+awh9L8bCP3fFvIHuS8bSP27l80AAAAASUVORK5CYII=);--top:calc(clamp(26px,3.6vw,54px) + clamp(16px,2.2vw,32px) + clamp(24px,5.4vw,70px)*1.08);--f:3%"><picture><source type="image/avif" srcset="01-s.avif 1200w, 01.avif 2200w" sizes="100vw"><img decoding="async" src="01.jpg" width="2200" height="1238" alt="Yeşil zeminde GROVE ekranlarını gösteren beş telefon: boyama, ana sayfa, çekim, park haritası ve renk seçimi"></picture></div>
 </header>
 
 <style>
@@ -92,7 +107,7 @@ h2{font-weight:500;font-size:clamp(32px,5vw,60px);line-height:1.05;text-wrap:bal
   </ol>
 </section>
 
-<picture><source type="image/avif" srcset="14-s.avif 1200w, 14.avif 2400w" sizes="100vw"><img decoding="async" src="14.jpg" width="2352" height="1568" loading="lazy" alt="Parkta renkli yaprak, taş ve ağaç halkalarıyla dolu büyük GROVE whiteboard’u, önünden geçen insanlar"></picture>
+<div class="row" style="--r:1.5000;background:#0b0b0b"><div><picture><source type="image/avif" srcset="14-s.avif 1200w, 14.avif 2400w" sizes="100vw"><img style="--a:1.5000" decoding="async" src="14.jpg" width="2352" height="1568" loading="lazy" alt="Parkta renkli yaprak, taş ve ağaç halkalarıyla dolu büyük GROVE whiteboard’u, önünden geçen insanlar"></picture></div></div>
 
 <style>
 .six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -112,11 +127,11 @@ h2{font-weight:500;font-size:clamp(32px,5vw,60px);line-height:1.05;text-wrap:bal
   <p>Ekran seçtiğin renge bürünüyor. Basılı tut, kendi çizgilerinin içini boya. Başkasının deseni nasıl bıraktıysa öyle kalıyor.</p>
 </section>
 
-<picture><source type="image/avif" srcset="21-s.avif 1200w, 21.avif 1800w" sizes="100vw"><img decoding="async" src="21.jpg" width="1800" height="1200" loading="lazy" alt="Beyaz zeminde iki telefon: yaprak çizimi ve gönderim onayı"></picture>
+<div class="full" style="--r:1.5000;--e:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAgCAIAAAC6rk4JAAAASElEQVQYGTXBsQEAAAABIP4/OpMqckWuyBW5IlfkilyRK3JFrsgVuSJX5IpckStyRa7IFbkiV+SKXJErckWuyBW5IlfkilyRG4FhX8HAfejYAAAAAElFTkSuQmCC)"><picture><source type="image/avif" srcset="21-s.avif 1200w, 21.avif 1800w" sizes="100vw"><img decoding="async" src="21.jpg" width="1800" height="1200" loading="lazy" alt="Beyaz zeminde iki telefon: yaprak çizimi ve gönderim onayı"></picture></div>
 
-<picture><source type="image/avif" srcset="22-s.avif 1200w, 22.avif 2000w" sizes="100vw"><img decoding="async" src="22.jpg" width="2000" height="1125" loading="lazy" alt="Pembe zeminde Kültürpark × People kitapçığı, kapalı ve iki desende açık"></picture>
+<div class="full" style="--r:1.7778;--e:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAgCAIAAAC6rk4JAAABCUlEQVQYGQXB+29LARgA0PP9/797xiOIIESEiLBHZ5vMrKuiq+pt79z2lrAt9V677ptzIl9OUb5eReTaFPtvGohsHKFqriNy9QCj3U1ELn/DuL2FyKWvGL/bRuTzCepOE5HPxqi7LUQ+rVD32oh8UqLuf0Dk4wHqYg+Rj/qYlD1EPuxh8rmPyAdd1NUAkfc7qEdDRN57j2o0ROTdNspqgMg7LXzaLxB5exedsofIWzt4O+gi8uY2doo9xOLGFppFFzG//gqt4UfE8bVNdKoC8ffqBkbfvyD+XFnH9PdPxK/La/g3O0b8uNTAbD5DTC+uYH5ygji6sIzFYoE4PL+E0zxFHJx7gbOzxH/FRKN/OD2UQAAAAABJRU5ErkJggg==)"><picture><source type="image/avif" srcset="22-s.avif 1200w, 22.avif 2000w" sizes="100vw"><img decoding="async" src="22.jpg" width="2000" height="1125" loading="lazy" alt="Pembe zeminde Kültürpark × People kitapçığı, kapalı ve iki desende açık"></picture></div>
 
-<picture><source type="image/avif" srcset="23-s.avif 1200w, 23.avif 2000w" sizes="100vw"><img decoding="async" src="23.jpg" width="2000" height="1430" loading="lazy" alt="Aydınlatma direğinde “Look closer” yazan iki mavi GROVE afişi"></picture>
+<div class="row" style="--r:1.3996;background:var(--blue)"><div><picture><source type="image/avif" srcset="23-s.avif 1200w, 23.avif 2000w" sizes="100vw"><img style="--a:1.3996" decoding="async" src="23.jpg" width="2000" height="1430" loading="lazy" alt="Aydınlatma direğinde “Look closer” yazan iki mavi GROVE afişi"></picture></div></div>
 
 <script>
 // shown inside the portfolio box: report the height, pass scrolling at the edges and Escape on, scroll the box for in-page links
@@ -131,5 +146,6 @@ if (parent !== self) {
   addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), t = a && document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); send({ boxScroll: t.getBoundingClientRect().top }); } });
 }
 </script>
+<style>@media(min-width:701px){.hero .full img{width:min(100%,calc((var(--vh,100vh) - var(--top))*2.167));height:min(56.25vw,calc(var(--vh,100vh) - var(--top)));object-fit:cover;object-position:50% 52%}}.six{max-width:calc(var(--vh,100vh)*2.77);margin-inline:auto}.about .in{gap:32px clamp(40px,8vw,128px)}</style>
 </body>
 </html>

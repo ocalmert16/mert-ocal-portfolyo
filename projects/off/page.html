@@ -28,7 +28,22 @@ h2{font-weight:800;font-size:clamp(38px,6vw,88px);line-height:.95;letter-spacing
 @media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style id="tur">@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px.woff2) format("woff2");font-display:block}@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF;font-display:block}.tur{margin:0;padding:clamp(26px,3.6vw,54px) clamp(20px,5vw,80px) clamp(16px,2.2vw,32px);background:var(--y);color:inherit}.tur b{display:block;font:600 1em/1.08 Px,monospace;font-size:clamp(24px,5.4vw,70px);text-wrap:balance}.hero{height:calc(var(--vh,100vh) - min(11.6vw,162px))!important;min-height:480px!important}h2{font:600 clamp(26px,3.9vw,56px)/1.1 Px,monospace;letter-spacing:0}.hero h1{font:600 clamp(42px,9vw,150px)/1 Px,monospace!important;letter-spacing:0!important;word-spacing:0}</style><style>picture{display:contents}picture>source{display:none}</style></head>
+<style id="tur">@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px.woff2) format("woff2");font-display:block}@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF;font-display:block}.tur{margin:0;padding:clamp(26px,3.6vw,54px) clamp(20px,5vw,80px) clamp(16px,2.2vw,32px);background:var(--y);color:inherit}.tur b{display:block;font:600 1em/1.08 Px,monospace;font-size:clamp(24px,5.4vw,70px);text-wrap:balance}.hero{height:calc(var(--vh,100vh) - min(11.6vw,162px))!important;min-height:480px!important}h2{font:600 clamp(26px,3.9vw,56px)/1.1 Px,monospace;letter-spacing:0}.hero h1{font:600 clamp(42px,9vw,150px)/1 Px,monospace!important;letter-spacing:0!important;word-spacing:0}</style><style id="fit">
+/* --vh is the visible height of the sheet. .full: one picture, whole, its own backdrop carried on to both sides. .row: pictures side by side at one height. .tri: one big, two small. */
+.pad{padding-block:clamp(44px,min(8vw,calc(var(--vh,100vh)*.11)),112px)}
+.full{display:grid;justify-items:center;background:var(--e) 0 0/100% 100% no-repeat}
+.full img{width:min(100%,calc((var(--vh,100vh) - var(--top,0px))*var(--r)));height:auto}
+@media(min-width:701px){.full img{-webkit-mask:linear-gradient(90deg,#0000,#000 var(--f,2%),#000 calc(100% - var(--f,2%)),#0000);mask:linear-gradient(90deg,#0000,#000 var(--f,2%),#000 calc(100% - var(--f,2%)),#0000)}}
+.row,.tri{--p:clamp(20px,4vw,56px);--g:clamp(10px,1.4vw,20px);padding:var(--p);display:grid;justify-items:center}
+.row>div,.tri>div{width:min(100%,calc((var(--vh,100vh) - 2*var(--p))*var(--r)));display:flex;align-items:flex-start;gap:var(--g)}
+.row img{flex:var(--a) 1 0;width:0;min-width:0;height:auto;aspect-ratio:var(--a);object-fit:cover}
+.row.edge{--p:0px;--g:0px}
+.tri>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));align-items:stretch}
+.tri img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}.tri .big{grid-row:1/3;aspect-ratio:auto}
+.pad+.row{padding-top:0}
+.wall{width:100%;height:min(56.25vw,var(--vh,100vh));object-fit:cover}
+@media(max-width:700px){.row>div{flex-direction:column;width:100%}.row img{flex:none;width:100%}.tri>div{grid-template-rows:none;width:100%}.tri .big{grid-row:auto;grid-column:1/3;aspect-ratio:3/2}.tri>div{grid-template-columns:1fr 1fr}}
+</style><style>picture{display:contents}picture>source{display:none}</style></head>
 <body>
 <p class="tur"><b>Çizim, fotoğraf, albüm kapağı</b></p>
 
@@ -45,14 +60,14 @@ h2{font-weight:800;font-size:clamp(38px,6vw,88px);line-height:.95;letter-spacing
   <div class="pad" style="padding-block:0"><h1>Mesai dışı</h1><p>Kimse istemeden yaptığım işler.</p></div>
 </header>
 
-<section class="duo" style="background:var(--g);color:#fff">
+<section class="duo side" style="--a:.8721;background:var(--g);color:#fff">
   <picture><source type="image/avif" srcset="06-s.avif 1200w, 06.avif 1500w" sizes="100vw"><img decoding="async" src="06.jpg" width="1500" height="1720" loading="lazy" alt="Kalın siyah çizgili, yeşil, kırmızı, sarı ve mavi tablo"></picture>
   <div class="pad t" style="align-self:center"><h2>Önce çiziyorum, ne olduğunu sonra anlıyorum.</h2><p>Gözler, ağızlar, makineler, meyveler. Küçük bir defterde başlıyorlar. Bazıları deftere sığmayıp tablo oluyor.</p></div>
 </section>
 
 <section>
-  <picture><source type="image/avif" srcset="07-s.avif 1200w, 07.avif 1900w" sizes="100vw"><img decoding="async" src="07.jpg" width="1900" height="1368" loading="lazy" alt="Beton duvarda çerçeveli dört mürekkep çizim ve sergi metni"></picture>
-  <div class="duo">
+  <div class="row" style="--r:1.3889;background:var(--k)"><div><picture><source type="image/avif" srcset="07-s.avif 1200w, 07.avif 1900w" sizes="100vw"><img style="--a:1.3889" decoding="async" src="07.jpg" width="1900" height="1368" loading="lazy" alt="Beton duvarda çerçeveli dört mürekkep çizim ve sergi metni"></picture></div></div>
+  <div class="duo side flip" style="--a:.9545">
     <div class="pad t" style="align-self:center"><h2>Sonra duvara çıktılar.</h2><p>Mind-Full, bilinçdışı üzerine bir sergiydi. Mayıs 2025’te beş sınıf arkadaşımla hazırladık. Çizimlerim de orada çerçeveye girdi.</p></div>
     <picture><source type="image/avif" srcset="08.avif 1300w" sizes="100vw"><img decoding="async" src="08.jpg" width="1300" height="1362" loading="lazy" alt="Açık defterde bir çizim"></picture>
   </div>
@@ -63,17 +78,17 @@ h2{font-weight:800;font-size:clamp(38px,6vw,88px);line-height:.95;letter-spacing
     <div class="t"><h2>Beer Bears NFT</h2><p>Sanatçıları bir araya getirecek bir NFT topluluğuydu. Buluşmalar, etkinlikler, ortak sergiler. Ayıları yaptık, siteyi yaptık, gerisi gelmedi. Ayılar hâlâ burada.</p></div>
     <picture><source type="image/avif" srcset="09-s.avif 1200w, 09.avif 1600w" sizes="100vw"><img decoding="async" src="09.jpg" width="1600" height="943" loading="lazy" alt="Beer Bears web sitesi"></picture>
   </div>
-  <div style="margin-top:clamp(32px,5vw,72px)"><picture><source type="image/avif" srcset="10-s.avif 1200w, 10.avif 1800w" sizes="100vw"><img decoding="async" src="10.jpg" width="1800" height="1215" loading="lazy" alt="Koleksiyondan sekiz ayının olduğu dükkân sayfası mockup’ı"></picture></div>
+  <div style="margin-top:clamp(32px,5vw,72px)"><picture><source type="image/avif" srcset="10-s.avif 1200w, 10.avif 1800w" sizes="100vw"><img class="shop" decoding="async" src="10.jpg" width="1800" height="974" loading="lazy" alt="Koleksiyondan dört ayının olduğu dükkân sayfası mockup’ı"></picture></div>
 </section>
 
 <section style="background:var(--k);color:var(--w)">
   <div class="pad t"><h2>Fotoğraf</h2></div>
-  <div class="duo"><picture><source type="image/avif" srcset="11-s.avif 1200w, 11.avif 1400w" sizes="100vw"><img decoding="async" src="11.jpg" width="1400" height="1959" loading="lazy" alt="Siyah zeminde buz ve limonla roket şeklinde kokteyl shaker’ı"></picture><picture><source type="image/avif" srcset="12-s.avif 1200w, 12.avif 1400w" sizes="100vw"><img decoding="async" src="12.jpg" width="1400" height="1959" loading="lazy" alt="Topraktan filiz gibi çıkan mavi plastik"></picture></div>
+  <div class="row" style="--r:1.4293"><div><picture><source type="image/avif" srcset="11-s.avif 1200w, 11.avif 1400w" sizes="100vw"><img style="--a:0.7147" decoding="async" src="11.jpg" width="1400" height="1959" loading="lazy" alt="Siyah zeminde buz ve limonla roket şeklinde kokteyl shaker’ı"></picture><picture><source type="image/avif" srcset="12-s.avif 1200w, 12.avif 1400w" sizes="100vw"><img style="--a:0.7147" decoding="async" src="12.jpg" width="1400" height="1959" loading="lazy" alt="Topraktan filiz gibi çıkan mavi plastik"></picture></div></div>
 </section>
 
 <section style="background:var(--b)">
   <div class="pad t"><h2>Albüm kapakları</h2><p>Mest ve Thege için Rowenta ve Hatıra.</p></div>
-  <div class="duo"><picture><source type="image/avif" srcset="13-s.avif 1200w, 13.avif 1500w" sizes="100vw"><img decoding="async" src="13.jpg" width="1500" height="1500" loading="lazy" alt="Rowenta kapağı, lacivert ve turuncu, yığının üstünde bir koyun"></picture><picture><source type="image/avif" srcset="14-s.avif 1200w, 14.avif 1500w" sizes="100vw"><img decoding="async" src="14.jpg" width="1500" height="1500" loading="lazy" alt="Hatıra kapağı, çölde ışıklı bir kapıya yürüyen figür"></picture></div>
+  <div class="row" style="--r:2.0000"><div><picture><source type="image/avif" srcset="13-s.avif 1200w, 13.avif 1500w" sizes="100vw"><img style="--a:1.0000" decoding="async" src="13.jpg" width="1500" height="1500" loading="lazy" alt="Rowenta kapağı, lacivert ve turuncu, yığının üstünde bir koyun"></picture><picture><source type="image/avif" srcset="14-s.avif 1200w, 14.avif 1500w" sizes="100vw"><img style="--a:1.0000" decoding="async" src="14.jpg" width="1500" height="1500" loading="lazy" alt="Hatıra kapağı, çölde ışıklı bir kapıya yürüyen figür"></picture></div></div>
 </section>
 
 
@@ -100,5 +115,9 @@ if (parent !== self) {
   addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), t = a && document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); send({ boxScroll: t.getBoundingClientRect().top }); } });
 }
 </script>
+<style>@media(min-width:761px){.side{grid-template-columns:min(50%,calc(var(--vh,100vh)*var(--a))) minmax(0,1fr)}.side.flip{grid-template-columns:minmax(0,1fr) min(50%,calc(var(--vh,100vh)*var(--a)))}}
+.shop{width:min(100%,calc(var(--vh,100vh)*.84*1.848));margin-inline:auto}
+.hero{height:calc(var(--vh,100vh) - calc(clamp(26px,3.6vw,54px) + clamp(16px,2.2vw,32px) + clamp(24px,5.4vw,70px)*1.08))!important;min-height:380px!important}
+@media(min-width:761px){.ink{--w:min(17vw,calc((var(--vh,100vh) - 150px)*.38));width:var(--w)!important}.ink:nth-of-type(1){top:3%!important;left:76%!important}.ink:nth-of-type(5){top:3%!important;left:42%!important}.ink:nth-of-type(2){top:auto!important;bottom:3%;left:6%!important;width:calc(var(--w)*.74)!important}.ink:nth-of-type(3){top:auto!important;bottom:3%;left:42%!important}.ink:nth-of-type(4){top:auto!important;bottom:3%;left:76%!important}.hero h1{font-size:clamp(42px,min(9vw,calc(var(--vh,100vh)*.15)),150px)!important}.hero p{margin-top:14px}}</style>
 </body>
 </html>

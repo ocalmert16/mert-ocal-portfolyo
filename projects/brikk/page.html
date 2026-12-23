@@ -28,14 +28,29 @@ h2{font-weight:800;font-size:clamp(30px,4.6vw,58px);line-height:1.05;text-wrap:b
 @media(max-width:800px){.head{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style id="tur">@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px.woff2) format("woff2");font-display:block}@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF;font-display:block}.tur{margin:0;padding:clamp(26px,3.6vw,54px) clamp(20px,6vw,96px) clamp(16px,2.2vw,32px);background:linear-gradient(90deg,rgb(57,57,57) 25%,rgb(53,53,53) 50%,rgb(46,46,46) 75%,rgb(40,40,40));color:#f05032}.tur b{display:block;font:600 1em/1.08 Px,monospace;font-size:clamp(24px,5.4vw,70px);text-wrap:balance}</style><style>picture{display:contents}picture>source{display:none}</style></head>
+<style id="tur">@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px.woff2) format("woff2");font-display:block}@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF;font-display:block}.tur{margin:0;padding:clamp(26px,3.6vw,54px) clamp(20px,6vw,96px) clamp(16px,2.2vw,32px);background:linear-gradient(90deg,rgb(57,57,57) 33%,rgb(40,40,40) 67%);color:#f05032}.tur b{display:block;font:600 1em/1.08 Px,monospace;font-size:clamp(24px,5.4vw,70px);text-wrap:balance}</style><style id="fit">
+/* --vh is the visible height of the sheet. .full: one picture, whole, its own backdrop carried on to both sides. .row: pictures side by side at one height. .tri: one big, two small. */
+.pad{padding-block:clamp(44px,min(8vw,calc(var(--vh,100vh)*.11)),112px)}
+.full{display:grid;justify-items:center;background:var(--e) 0 0/100% 100% no-repeat}
+.full img{width:min(100%,calc((var(--vh,100vh) - var(--top,0px))*var(--r)));height:auto}
+@media(min-width:701px){.full img{-webkit-mask:linear-gradient(90deg,#0000,#000 var(--f,2%),#000 calc(100% - var(--f,2%)),#0000);mask:linear-gradient(90deg,#0000,#000 var(--f,2%),#000 calc(100% - var(--f,2%)),#0000)}}
+.row,.tri{--p:clamp(20px,4vw,56px);--g:clamp(10px,1.4vw,20px);padding:var(--p);display:grid;justify-items:center}
+.row>div,.tri>div{width:min(100%,calc((var(--vh,100vh) - 2*var(--p))*var(--r)));display:flex;align-items:flex-start;gap:var(--g)}
+.row img{flex:var(--a) 1 0;width:0;min-width:0;height:auto;aspect-ratio:var(--a);object-fit:cover}
+.row.edge{--p:0px;--g:0px}
+.tri>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));align-items:stretch}
+.tri img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}.tri .big{grid-row:1/3;aspect-ratio:auto}
+.pad+.row{padding-top:0}
+.wall{width:100%;height:min(56.25vw,var(--vh,100vh));object-fit:cover}
+@media(max-width:700px){.row>div{flex-direction:column;width:100%}.row img{flex:none;width:100%}.tri>div{grid-template-rows:none;width:100%}.tri .big{grid-row:auto;grid-column:1/3;aspect-ratio:3/2}.tri>div{grid-template-columns:1fr 1fr}}
+</style><style>picture{display:contents}picture>source{display:none}</style></head>
 <body>
 <p class="tur"><b>Font tasarımı</b></p>
 
 <style>.cover{background:#232425}.cover h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>
 <header class="cover">
   <h1>BRIKK</h1>
-  <picture><source type="image/avif" srcset="01-s.avif 1200w, 01.avif 2200w" sizes="100vw"><img decoding="async" src="01.jpg" width="2200" height="1238" alt="Koyu zeminde beş turuncu bloktan oluşan BRIKK yazısı"></picture>
+  <div class="full" style="--r:1.7771;--e:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAgCAIAAAC6rk4JAAAA2UlEQVQYGQXBW27bMBAAwNkzWRJFyGgLNEgt3f8c5lKP1kj80ZmotaK1hqi1orWGmOcZrTVEKQWZiSilIDMR0zSh944YxxH7viPGcUTvHTEMA47jQEzThH3fEbVWZCZiWRa01hD3+x3P5xOxLAtaa4haKzITUUpB7x0xjAPO40Tcbjdc14UYhgHneSKmacJ1XYi5FLxeL0SdZ7y/34gfy4Kv7zfi49dP/H19IR4fv7Ff/xDr5yf6cSK2Pw/ksSO2x4rcO2JbV2TviG1dkb0jtnVD9kRs24bMxH/O83FyJv/s3gAAAABJRU5ErkJggg==);--top:calc(clamp(26px,3.6vw,54px) + clamp(16px,2.2vw,32px) + clamp(24px,5.4vw,70px)*1.08)"><picture><source type="image/avif" srcset="01-s.avif 1200w, 01.avif 2200w" sizes="100vw"><img decoding="async" src="01.jpg" width="2200" height="1238" alt="Koyu zeminde beş turuncu bloktan oluşan BRIKK yazısı"></picture></div>
 </header>
 
 <style>
@@ -63,10 +78,8 @@ h2{font-weight:800;font-size:clamp(30px,4.6vw,58px);line-height:1.05;text-wrap:b
 .sk p{margin-top:18px;max-width:34ch}
 @media(max-width:800px){.sk{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="pad sk">
-  <div><h2>Önce kâğıtta.</h2><p>Bir bloğu harf yapmak için en az ne kadar kesmem gerekiyor? Cevabı kurşun kalemle aradım.</p></div>
-  <picture><source type="image/avif" srcset="02-s.avif 1200w, 02.avif 1660w" sizes="100vw"><img decoding="async" src="02.jpg" width="1660" height="1168" loading="lazy" alt="Çentikli ve yarıklı kare harflerin kurşun kalem eskizleri"></picture>
-</section>
+<section class="pad sk"><h2>Önce kâğıtta.</h2><p>Bir bloğu harf yapmak için en az ne kadar kesmem gerekiyor? Cevabı kurşun kalemle aradım.</p></section>
+<div class="full" style="--r:1.4212;--e:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAgCAIAAAC6rk4JAAAA60lEQVQYGQXB647SUBgAwPnS++GUZOOvjckmPrwEqUsNikuhhbW8mDNxO+/x9vYNMf3e4fX1K+Jy+o6Xly+I63mPtMmI28eAtu0Q1/MPdGmDuJx22PQ94nLaIfc9YvqzR84Zcf17QE4JcfsYkFNCLJcBOWXEPA3oU0bM0wF9yohlOmCTMuJ+HZDahLhPA7ouIe7TgK5LiMftJ9omIR7zO9q6Q3wuRzRVi/hcjmjKBvFvOaIqasQ6jyjLCrHOI4qiRKzziKIoEet8RFnWiOcyoqoaxHMZUdct4rn8QtO0iHUe0bYd4jG9Y7vd4j/6+kgv7fUFzQAAAABJRU5ErkJggg==)"><picture><source type="image/avif" srcset="02-s.avif 1200w, 02.avif 1660w" sizes="100vw"><img decoding="async" src="02.jpg" width="1660" height="1168" loading="lazy" alt="Çentikli ve yarıklı kare harflerin kurşun kalem eskizleri"></picture></div>
 
 <style>
 .build .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,7vw,112px);align-items:center}
@@ -106,7 +119,7 @@ h2{font-weight:800;font-size:clamp(30px,4.6vw,58px);line-height:1.05;text-wrap:b
     <div role="img" aria-label="Rakamlar, 0–9"><svg viewBox="0 0 8 8" aria-hidden="true"><path fill-rule="evenodd" d="M0.000,1.000L0.000,7.000L1.000,8.000L7.000,8.000L8.000,7.000L8.000,1.000L7.000,0.000L1.000,0.000ZM3.867,6.000L3.867,2.000L4.000,2.000L4.000,6.000Z"/></svg><svg viewBox="0 0 8 8" aria-hidden="true"><path fill-rule="evenodd" d="M0.000,2.000L1.000,2.000L1.000,6.000L0.000,6.000L0.000,8.000L8.000,8.000L8.000,6.000L7.000,6.000L7.000,0.000L1.000,0.000L0.000,1.000Z"/></svg><svg viewBox="0 0 8 8" aria-hidden="true"><path fill-rule="evenodd" d="M0.000,2.867L5.000,2.867L5.000,3.000L0.000,3.000L0.000,8.000L8.000,8.000L8.000,6.000L3.000,6.000L3.000,5.867L8.000,5.867L8.000,1.000L7.000,0.000L0.000,0.000Z"/></svg><svg viewBox="0 0 8 8" aria-hidden="true"><path fill-rule="evenodd" d="M0.000,2.867L5.000,2.867L5.000,3.000L0.000,3.000L0.000,5.867L5.000,5.867L5.000,6.000L0.000,6.000L0.000,8.000L7.000,8.000L8.000,7.000L8.000,5.000L7.000,4.000L8.000,3.000L8.000,1.000L7.000,0.000L0.000,0.000Z"/></svg><svg viewBox="0 0 8 8" aria-hidden="true"><path fill-rule="evenodd" d="M0.000,0.000L0.000,5.000L1.000,5.000L1.000,8.000L8.000,8.000L8.000,0.000L4.000,0.000L4.000,3.000L3.867,3.000L3.867,0.000Z"/></svg><svg viewBox="0 0 8 8" aria-hidden="true"><path fill-rule="evenodd" d="M0.000,0.000L0.000,5.867L5.000,5.867L5.000,6.000L0.000,6.000L0.000,8.000L7.000,8.000L8.000,7.000L8.000,3.000L3.000,3.000L3.000,2.867L8.000,2.867L8.000,0.000Z"/></svg><svg viewBox="0 0 8 8" aria-hidden="true"><path fill-rule="evenodd" d="M0.000,1.000L0.000,7.000L1.000,8.000L7.000,8.000L8.000,7.000L8.000,3.000L3.000,3.000L3.000,2.867L8.000,2.867L8.000,0.000L1.000,0.000ZM2.000,6.000L2.000,5.867L6.000,5.867L6.000,6.000Z"/></svg><svg viewBox="0 0 8 8" aria-hidden="true"><path fill-rule="evenodd" d="M0.000,2.867L5.000,2.867L5.000,3.000L0.000,3.000L1.000,4.000L1.000,8.000L8.000,8.000L8.000,0.000L0.000,0.000Z"/></svg><svg viewBox="0 0 8 8" aria-hidden="true"><path fill-rule="evenodd" d="M0.000,5.000L0.000,7.000L1.000,8.000L7.000,8.000L8.000,7.000L8.000,5.000L7.000,4.000L8.000,3.000L8.000,1.000L7.000,0.000L1.000,0.000L0.000,1.000L0.000,3.000L1.000,4.000ZM2.000,6.000L2.000,5.867L6.000,5.867L6.000,6.000ZM3.000,2.000L3.000,1.867L5.000,1.867L5.000,2.000Z"/></svg><svg viewBox="0 0 8 8" aria-hidden="true"><path fill-rule="evenodd" d="M0.000,1.000L0.000,5.867L5.000,5.867L5.000,6.000L0.000,6.000L0.000,8.000L7.000,8.000L8.000,7.000L8.000,1.000L7.000,0.000L1.000,0.000ZM6.000,3.000L2.000,3.000L2.000,2.867L6.000,2.867Z"/></svg></div>
   </div>
 </section>
-<picture><source type="image/avif" srcset="03-s.avif 1200w, 03.avif 2000w" sizes="100vw"><img decoding="async" src="03.jpg" width="2000" height="1400" loading="lazy" alt="Mavi zeminde piramit gibi dizilmiş on krem rakam bloğu"></picture>
+<div class="full" style="--r:1.4286;--e:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAgCAIAAAC6rk4JAAABE0lEQVQYGQXBXUtaARgA4Of9R8ss1xfrvlJrK4PB9gt3sYtuAxkMBtHFGDVR29HMPo5fx+PJYgz2PLFzOkY2bSO2GyPMZx3EdmOEPOsithopFtkNYqvxiEWWIDZPHlDME8TG8T2e8x5i43iIYt5DvP1wh+e8j6i8v8VycYtYP+rjpRgg1g57eC0GiHI9wWvRR5RrN3hZJIjVagfLvIsoVdtYZi1E6aCFYnaFWNm/RjH9hXizd4Vi+hOxsn+NfHyJKFd/Y5ZeINbrbUwefyAqh12MH74j1updjO+/IVZrHUyGTUSp2sJk2ESUay2MBueIylGCp94ZYvMkxdOfL4idjwXS5Cvi3ae/mNw1Ebuf/2GWXuI/yTOD4+EBO4gAAAAASUVORK5CYII=)"><picture><source type="image/avif" srcset="03-s.avif 1200w, 03.avif 2000w" sizes="100vw"><img decoding="async" src="03.jpg" width="2000" height="1400" loading="lazy" alt="Mavi zeminde piramit gibi dizilmiş on krem rakam bloğu"></picture></div>
 
 <style>
 .play{background:var(--or)}
@@ -137,12 +150,8 @@ h2{font-weight:800;font-size:clamp(30px,4.6vw,58px);line-height:1.05;text-wrap:b
 </section>
 
 <style>.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}</style>
-<picture><source type="image/avif" srcset="04-s.avif 1200w, 04.avif 2200w" sizes="100vw"><img decoding="async" src="04.jpg" width="2200" height="1238" loading="lazy" alt="Duvarda çerçeveli üç BRIKK afişi"></picture>
-<picture><source type="image/avif" srcset="05-s.avif 1200w, 05.avif 2200w" sizes="100vw"><img decoding="async" src="05.jpg" width="2200" height="1467" loading="lazy" alt="Üstünde BRIKK yazan turuncu kamyon"></picture>
-<div class="pair">
-  <picture><source type="image/avif" srcset="06-s.avif 1200w, 06.avif 1500w" sizes="100vw"><img decoding="async" src="06.jpg" width="1500" height="1000" loading="lazy" alt="BRIKK baskılı karton kutu"></picture>
-  <picture><source type="image/avif" srcset="07-s.avif 1200w, 07.avif 1500w" sizes="100vw"><img decoding="async" src="07.jpg" width="1500" height="1000" loading="lazy" alt="Alışveriş merkezinde mavi BRIKK ekranı"></picture>
-</div>
+<div class="full" style="--r:1.7771;--e:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAgCAIAAAC6rk4JAAAA/0lEQVQYGQXBjU7aABgAwPve/3Hmftw6CqKIgg2uiCBgLRQ6jAsJmdHM2e0umn8N0m8fEU3zF2nyGdE0f5Amx4imeUGaJIjm/TdaSQvx/nZA2moj3l736HS6iNfnJ3S7Z4jnww69Xh9x2G/R718i9k9rDAZXiF+PJYbDDPFY3yPLRoi6muP6OkdU5RR5foNYFROMxxNEscgxmUwRi9kI0+kd4u42w2w2R9yOB5jPl4ibHxdYLO4R+egcy2WBGF2doihKRDY4wcPDCjG8aKMs14jL8xZWqwrRP0uwXm8Qve5XVNUWcdr5gs2mRpykn7Dd/kS0vx+hrneINPmAut7hP/JBogESmwJYAAAAAElFTkSuQmCC)"><picture><source type="image/avif" srcset="04-s.avif 1200w, 04.avif 2200w" sizes="100vw"><img decoding="async" src="04.jpg" width="2200" height="1238" loading="lazy" alt="Duvarda çerçeveli üç BRIKK afişi"></picture></div>
+<div class="tri" style="--r:2.25;background:var(--ch)"><div><picture><source type="image/avif" srcset="05-s.avif 1200w, 05.avif 2200w" sizes="100vw"><img class="big" decoding="async" src="05.jpg" width="2200" height="1467" loading="lazy" alt="Üstünde BRIKK yazan turuncu kamyon"></picture><picture><source type="image/avif" srcset="06-s.avif 1200w, 06.avif 1500w" sizes="100vw"><img decoding="async" src="06.jpg" width="1500" height="1000" loading="lazy" alt="BRIKK baskılı karton kutu"></picture><picture><source type="image/avif" srcset="07-s.avif 1200w, 07.avif 1500w" sizes="100vw"><img decoding="async" src="07.jpg" width="1500" height="1000" loading="lazy" alt="Alışveriş merkezinde mavi BRIKK ekranı"></picture></div></div>
 
 <script>
 // p5 comes just before the part that needs it
@@ -298,5 +307,6 @@ if (parent !== self) {
   addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), t = a && document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); send({ boxScroll: t.getBoundingClientRect().top }); } });
 }
 </script>
+<style>.sk{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:20px clamp(32px,7vw,112px);padding-block:clamp(36px,5vw,64px)}.sk p{margin:0;max-width:46ch}@media(max-width:800px){.sk{grid-template-columns:minmax(0,1fr)}}.letters{width:min(100%,calc(var(--vh,100vh)*.78*2));margin-inline:auto}@media(max-width:700px){.letters{width:100%}}.build .two>svg{width:min(100%,calc(var(--vh,100vh)*.8));justify-self:center}</style>
 </body>
 </html>
