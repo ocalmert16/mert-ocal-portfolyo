@@ -433,7 +433,7 @@ $('#page').addEventListener('scroll', () => { slider(); $('#sheet').classList.to
 $('#page').addEventListener('scroll', () => { const p = $('#page'); if (!settled || slide > 0 || !PAPER || !cur || PROJECTS[cur.n].doodle || p.scrollTop + p.clientHeight < p.scrollHeight - innerHeight * .6) return; clearTimeout(edge.pre); edge.pre = setTimeout(() => { if (settled && slide <= 0 && printed !== inkOf('last')) { PAPER.clear(); lastView(); } }, 60); }, { passive: true }); new ResizeObserver(slider).observe($('#page')); new ResizeObserver(slider).observe($('#files'));
 bar.addEventListener('pointerdown', e => { if (slide > 0) return; e.preventDefault(); const r = bar.getBoundingClientRect(), t = knob.getBoundingClientRect(), y = e.clientY; if (y < t.top || y > t.bottom) $('#page').scrollTop = clamp((y - r.top - slider.k / 2) / (r.height - slider.k)) * slider.max; held = { y, top: $('#page').scrollTop }; bar.setPointerCapture(e.pointerId); bar.classList.add('held'); });
 bar.addEventListener('pointermove', e => { if (held) $('#page').scrollTop = held.top + (e.clientY - held.y) / (bar.clientHeight - slider.k) * slider.max; });
-for (const n of ['pointerup', 'pointercancel']) bar.addEventListener(n, () => { held = null; settle(); bar.classList.remove('held'); edge.last = performance.now(); });
+for (const n of ['pointerup', 'pointercancel']) bar.addEventListener(n, () => { held = null; bar.classList.remove('held'); edge.last = performance.now(); });
 bar.addEventListener('wheel', e => { e.preventDefault(); const d = e.deltaY * (e.deltaMode ? 24 : 1); if (!shove(d, performance.now())) $('#page').scrollTop += d; }, { passive: false });
 const imgs = {}, WIDTHS = [367, 600, 760, 880], wide = () => place().w >= 900, near_ = (l, v) => l.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a); function shot(when) {      // a picture of the page's first or last screen, from the closest window
   const k = cur && PROJECTS[cur.n], r = place(), n = wide() ? 'wide' : near_(WIDTHS, r.w); if (!k?.page) return null; const u = `img/${when}/${k.page}-${n}.webp`; imgs[u] ||= picture(u).then(i => imgs[u] = i); return imgs[u];
@@ -474,14 +474,9 @@ let stops = [], rest = 0, gliding = 0, finger = false, wait_ = 0;
 const halt = () => { cancelAnimationFrame(gliding); gliding = 0; };
 function glide(to) { const p = $('#page'), a = p.scrollTop, b = Math.min(to, p.scrollHeight - p.clientHeight), d = b - a; halt(); rest = b; if (Math.abs(d) < 2) return; if (CALM) return void (p.scrollTop = b); const t0 = performance.now(), T = clamp(260 + Math.abs(d) * .45, 260, 620);
   const go = now => { const t = clamp((now - t0) / T); p.scrollTop = a + d * (1 - (1 - t) ** 3); gliding = t < 1 && settled && slide <= 0 ? requestAnimationFrame(go) : 0; }; gliding = requestAnimationFrame(go); }
-function land() {
-  if (stops.length < 2 || !settled || slide > 0 || held || finger || gliding) return; const p = $('#page'), y = p.scrollTop, d = y - rest, h = p.clientHeight; let i = 0; while (i < stops.length - 1 && stops[i + 1] <= y + 1) i++;
-  const f = (y - stops[i]) / h; glide(stops[Math.min(stops.length - 1, i + (Math.abs(d) < h * .04 ? Math.round(f) : d > 0 ? +(f > .06) : +(f > .94)))]);
-}
-const settle = () => { clearTimeout(wait_); if (!gliding) wait_ = setTimeout(land, 130); };
-$('#page').addEventListener('scroll', settle, { passive: true });
-addEventListener('keydown', e => { const k = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key]; if (!k || !settled || slide > 0 || stops.length < 2) return; const p = $('#page'), y = gliding ? rest : p.scrollTop, n = k > 0 ? stops.find(s => s > y + 4) : stops.findLast(s => s < y - 4); e.preventDefault(); if (n != null) glide(n); });
-const touchEdge = (type, y) => { if (type === 'touchstart') { finger = true; halt(); } else if (type !== 'touchmove') { finger = false; settle(); } const now = performance.now(); if (type === 'touchstart') edge.touch = { y }; else if (type === 'touchmove' && edge.touch) { const dy = edge.touch.y - y; edge.touch.y = y; shove(dy, now, true); } else { edge.touch = null; edge.last = now; } };
+$('#page').addEventListener('scroll', () => { rest = $('#page').scrollTop; }, { passive: true });
+addEventListener('keydown', e => { const k = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key]; if (!k || !settled || slide > 0 || !stops.length) return; const p = $('#page'); e.preventDefault(); halt(); if (e.key[0] === 'A') p.scrollTop += k * 80; else glide(Math.max(0, p.scrollTop + k * p.clientHeight)); });
+const touchEdge = (type, y) => { if (type === 'touchstart') { finger = true; halt(); } else if (type !== 'touchmove') { finger = false; } const now = performance.now(); if (type === 'touchstart') edge.touch = { y }; else if (type === 'touchmove' && edge.touch) { const dy = edge.touch.y - y; edge.touch.y = y; shove(dy, now, true); } else { edge.touch = null; edge.last = now; } };
 $('#page').addEventListener('wheel', e => { if (e.ctrlKey) return; if (shove(e.deltaY * (e.deltaMode ? 24 : 1), performance.now())) e.preventDefault(); }, { passive: false });
 for (const n of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) $('#page').addEventListener(n, e => { touchEdge(n, (e.touches[0] || e.changedTouches[0]).screenY); if (slide > 0 && e.cancelable) e.preventDefault(); }, { passive: false });
 function closeBox() { if (settled && dir > 0 && PAPER) { audio(); if (pull < 0) pull = 1; else rollUp(atEdge() ? lastView : firstView); return; } shut(); }
@@ -501,7 +496,7 @@ function empty() { soft(false); stops = []; $('#files').textContent = ''; filled
 addEventListener('message', e => {
   const i = $('#files iframe'), m = e.data; if (!i || e.source !== i.contentWindow || !m) return;
   if (m.boxPage === 'close') closeBox(); else if (m.boxPage > 0) i.style.height = Math.min(60000, Math.ceil(m.boxPage)) + 'px';
-  if (m.boxPage > 0) { ahead(); const old = stops, at = old.findIndex(s => Math.abs(s - rest) < 3); stops = m.stops || []; if (at > 0 && stops.length === old.length && settled && slide <= 0) { halt(); $('#page').scrollTop = rest = Math.min(stops[at], $('#page').scrollHeight); } } if (Math.abs(m.boxWheel) > 2) halt(); if (m.boxWheel) shove(m.boxWheel, performance.now()); if (m.boxTouch) touchEdge(m.boxTouch, m.y); if (m.boxScroll != null) $('#page').scrollTo({ top: i.offsetTop + m.boxScroll, behavior: CALM ? 'auto' : 'smooth' });
+  if (m.boxPage > 0) { ahead(); const old = stops, y = rest; stops = m.stops || []; if (y > 0 && old.length > 1 && stops.length === old.length && stops[1] !== old[1] && settled && slide <= 0) { halt(); $('#page').scrollTop = y * stops[1] / old[1]; } } if (Math.abs(m.boxWheel) > 2) halt(); if (m.boxWheel) shove(m.boxWheel, performance.now()); if (m.boxTouch) touchEdge(m.boxTouch, m.y); if (m.boxScroll != null) $('#page').scrollTo({ top: i.offsetTop + m.boxScroll, behavior: CALM ? 'auto' : 'smooth' });
   if (m.boxKey) dispatchEvent(new KeyboardEvent('keydown', { key: m.boxKey, cancelable: true }));
 });
 
