@@ -260,21 +260,21 @@ function res() {
   const w = cv.clientWidth, h = cv.clientHeight, most = mode === 'open' && (!settled || slide > 0 || dir < 0) ? 1440 : mode === 'zoom' || dir < 0 && mode !== 'shelf' ? 1600 : 2880, full = Math.min(devicePixelRatio || 1, 2, Math.max(1, most / w)), d = crisp ? full : Math.max(Math.min(full, .8), full * ease), a = Math.round(w * d), b = Math.round(h * d);
   if (cv.width !== a || cv.height !== b) { cv.width = a; cv.height = b; } view.d = a / w;
 }
-function size() { res(); stage = null; scrolled(); keys(); wake(); }
+function size() { stand = 0; res(); stage = null; scrolled(); keys(); wake(); }
 // resting view: the whole shelf. start view: closer, looking at the top shelf under the curve
 // the page opens on the words alone; when the bee has landed (or you start scrolling) the shelf comes up from below
 let rise = CALM ? 1 : 0, rising = false; const riseUp = () => { if (!rising) { rising = true; wake(); } };
 history.scrollRestoration = 'manual'; scrollTo(0, 0);
 function shelfView() {
   const w = cv.width, h = cv.height, s = Math.min(w / 1950, h / H), see = w / s, cx = mix(1330, 1300, clamp((see - 1950) / 450)), top = (h - H * s) * .64, k = mix(1.42, 1, S), z = s * k, m = curve();
-  return { s: z, x: w / 2 - mix(1180, cx, S) * z, y: mix(m * view.d + innerHeight * .06 * view.d - 437 * z, top, S) + (1 - ez(rise)) * h * .5 * (1 - S) };
+  return { s: z, x: w / 2 - mix(1180, cx, S) * z, y: mix(m * view.d + tall() * .06 * view.d - 437 * z, top, S) + (1 - ez(rise)) * h * .5 * (1 - S) };
 }
 function frame(fill) { const a = shelfView(), w = cv.width, h = cv.height, b = Math.max(a.s, Math.min(Math.max(w / W, h / H), w / 1480)); view.s = mix(a.s, b, fill); view.x = mix(a.x, (w - W * b) / 2, fill); view.y = mix(a.y, (h - H * b) / 2, fill); g.setTransform(view.s, 0, 0, view.s, view.x, view.y); }
 const toStage = e => [(e.clientX * view.d - view.x) / view.s, ((e.clientY + past) * view.d - view.y) / view.s], toPage = (x, y) => [(x * view.s + view.x) / view.d, (y * view.s + view.y) / view.d];
 
 // ---- the opening stands above the shelf (intro.js) and leaves as you scroll
-const curve = () => innerHeight * .925;
-const REST = () => innerHeight; let past = 0;      // where the shelf comes to rest, and how far the page went on below it
+let stand = 0; const tall = () => stand ||= $('#view').offsetHeight || innerHeight, curve = () => tall() * .925;
+const REST = () => tall(); let past = 0;      // where the shelf comes to rest, and how far the page went on below it
 function scrolled() { scrolled.at = performance.now(); const was = S; past = Math.max(0, -$('#view').getBoundingClientRect().top);
   S = clamp(scrollY / REST()); const p = $('#paper'); p.style.transform = `translateY(${-scrollY}px)`; p.style.visibility = S > .995 ? 'hidden' : '';  hover = null;
   if (S > .55 && !dropped && mode === 'shelf') { dropped = true; BALLS.slice(0, 6).forEach((b, i) => push(b, 250 + i * 90 + rnd(0, 160))); }
@@ -399,8 +399,8 @@ function tick(now) {
   run = busy ? run + 1 : 0; if (busy) wake(); else if (ease < 1 && !crisp) { clearTimeout(still_); still_ = setTimeout(() => { if (!raf) { crisp = true; tick(performance.now()); crisp = false; } }, 220); }
 }
 function hint() { const [x, y] = toPage(W * .5 + 84, 985), h = $('#hint'); h.style.left = Math.min(x, innerWidth - h.offsetWidth - 10) + 'px'; h.style.top = y + 'px'; h.style.opacity = 1; lure.n = 0; lure(); }
-function openBox(o, now) {
-  if (S < .985 || past > 6) { openBox.next = o; scrollTo({ top: Math.ceil(REST()) + 2, behavior: 'smooth' }); const w = setInterval(() => { if (S >= .985 && past <= 6) { clearInterval(w); if (openBox.next === o) openBox(o, performance.now()); } }, 60); setTimeout(() => clearInterval(w), 2500); return; }
+function openBox(o, now, sure) {
+  if (!sure && (S < .985 || past > 6)) { openBox.next = o; scrollTo({ top: Math.ceil(REST()) + 2, behavior: 'smooth' }); const w = setInterval(() => { if (S >= .985 && past <= 6) { clearInterval(w); if (openBox.next === o && mode === 'shelf') openBox(o, performance.now()); } }, 60); setTimeout(() => { clearInterval(w); if (openBox.next === o && mode === 'shelf') { scrollTo(0, Math.ceil(REST()) + 1); scrolled(); openBox(o, performance.now(), true); } }, 1600); return; }
   const p = PROJECTS[o.n]; openBox.next = null; side = (o.x + o.w / 2) / W * 2 - 1; click('cardboard'); side = 0; mode = 'fetch'; const slow = setTimeout(() => { const [x, y] = toPage(o.x + o.w / 2, o.y - 24); bubble(say.wait, x, y); }, 350);
   bring(o).then(() => {
     cur = o; clearTimeout(slow); clearTimeout(talk.t); $('#say').style.opacity = 0; now = performance.now(); fill(p); V = p.blue ? 'b' : ''; snapshot(now); hover = null; OBJ.forEach(q => { q.lift = 0; q.t = -9e9; }); document.documentElement.classList.add('lock'); dir = 1; T = glare = clock = P = lastP = slide = pull = 0; settled = hurry = false; mode = 'zoom'; auto = false; tidyUp(); cv.style.cursor = ''; last = now; wake();
@@ -535,8 +535,10 @@ cv.addEventListener('click', e => {
   audio(); const [x, y] = toStage(e), now = performance.now(); side = x / W * 2 - 1; if (mode === 'open' && dir > 0 && settled) return closeBox(); impatient(); if (mode !== 'shelf') return;
   const b = hitBall(x, y); if (b) { click(b.kind === 'basket' ? 'rubber' : 'felt', .9); if (b.on) push(b); else { b.run = true; b.vz = b.kind === 'basket' ? 3.1 : 2.4; b.vx += rnd(-.35, .35); b.vy += rnd(-.2, .25); } return wake(); }
   const l = hitFallen(x, y); if (l) { click(l.m, .8); if (!l.f.broken) { l.f.rest = false; l.f.v = [rnd(-.3, .3), rnd(-.15, .15), 1.9]; l.f.w = rnd(-4, 4); } return wake(); }
-  const o = hitObj(x, y); if (o) o.box ? openBox(o, now) : o.drop ? drop(o, now) : touch(o, now);
+  const o = hitObj(x, y) || nearBox(x, y); if (o) o.box ? openBox(o, now) : o.drop ? drop(o, now) : touch(o, now);
 });
+// a fingertip is wider than the gap beside a box: a tap that lands just next to one still means that box
+const nearBox = (x, y) => { if (!matchMedia('(pointer:coarse)').matches) return null; const m = 9 * view.d / view.s; let best = null, d = m; for (const o of BOXES) { const q = Math.hypot(Math.max(o.x - x, 0, x - o.x - o.w), Math.max(o.y - y, 0, y - o.y - o.h)); if (q < d) { d = q; best = o; } } return best; };
 const letGo = e => { if (!drag) return; const d = drag; drag = null; cv.style.cursor = 'grab'; if (mode !== 'peel' || dir < 0) return; if (d.far < 6 && !d.on && e?.type === 'pointerup') return closeBox(); peelTo = peelTo + (performance.now() - d.at < 90 || (e && e.timeStamp - d.at < 90) ? d.v * .28 : 0) > .5 ? 1 : 0; if (d.far < 6) lure(200); wake(); };
 // nobody pulled yet: the loose corner lifts by itself a few times, without a sound
 function lure(wait = 1500) { clearTimeout(lure.t); lure.t = setTimeout(() => { if (mode !== 'peel' || dir < 0 || drag || auto || peelTo > .02) return; lure.on = true; peelTo = .055; wake(); setTimeout(() => { if (!drag && !auto && lure.on) { peelTo = 0; wake(); } }, 260); setTimeout(() => { lure.on = false; }, 900); if ((lure.n = (lure.n || 0) + 1) < 4) lure(2600); }, wait); }
