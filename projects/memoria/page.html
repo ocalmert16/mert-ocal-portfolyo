@@ -30,7 +30,7 @@ h1,h2,h3,p{margin:0}
 @media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style id="tur">@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px.woff2) format("woff2");font-display:block}@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF;font-display:block}.tur{margin:0;padding:clamp(26px,3.6vw,54px) clamp(20px,6vw,96px) clamp(16px,2.2vw,32px);background:#000;color:#fff}.tur b{display:block;font:600 1em/1.08 Px,monospace;font-size:clamp(24px,5.4vw,70px);text-wrap:balance}.cover video{max-height:calc(var(--vh,100vh) - min(11.6vw,162px))!important}</style><style>picture{display:contents}</style></head>
+<style id="tur">@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px.woff2) format("woff2");font-display:block}@font-face{font-family:Px;font-weight:600;src:url(../../fonts/px-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF;font-display:block}.tur{margin:0;padding:clamp(26px,3.6vw,54px) clamp(20px,6vw,96px) clamp(16px,2.2vw,32px);background:#000;color:#fff}.tur b{display:block;font:600 1em/1.08 Px,monospace;font-size:clamp(24px,5.4vw,70px);text-wrap:balance}.cover video{max-height:calc(var(--vh,100vh) - min(11.6vw,162px))!important}</style><style>picture{display:contents}picture>source{display:none}</style></head>
 <body>
 <p class="tur"><b>Ses deneyimi</b></p>
 
@@ -74,11 +74,23 @@ h1,h2,h3,p{margin:0}
 <picture><source type="image/avif" srcset="03-s.avif 1200w, 03.avif 1920w" sizes="100vw"><img decoding="async" src="03.jpg" width="1920" height="1064" loading="lazy" alt="Yedi beyaz yapının da yerinde olduğu tamamlanmış maket"></picture>
 
 <style>
-.id .mark{display:grid;place-items:center;padding:clamp(56px,9vw,120px) 20px;background:var(--wh);color:var(--bk)}
-.id .mark svg{width:min(62%,420px)}
+/* logo and poster on one calm sheet: the poster is shown whole, like an object */
+.id{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(40px,7vw,112px);background:var(--wh);color:var(--bk)}
+.id svg{width:min(100%,420px);justify-self:center}
+.id img{width:min(100%,520px);justify-self:center;box-shadow:0 1px 2px #0003,0 24px 60px -18px #0007}
+/* exhibition: one tall picture, two beside it that end on the same line */
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.6vw,24px)}
+.shots div{display:grid;grid-template-rows:minmax(0,44fr) minmax(0,56fr);gap:inherit;position:relative}
+.shots div img{position:absolute;inset:0}
+.shots figure{margin:0;position:relative;overflow:hidden}
+.shots img{height:100%;object-fit:cover}
+.shots .tall{aspect-ratio:2/3}
+.shots .model{object-position:50% 67%}
+.shots .mert{object-position:50% 40%}
+@media(max-width:700px){.id,.shots{grid-template-columns:minmax(0,1fr)}.id svg{width:min(66%,300px)}.shots div{display:contents}.shots .f1{aspect-ratio:4/3}.shots .f2{aspect-ratio:1}}
 </style>
-<section class="pair id" aria-label="Logo ve afiş">
-  <div class="mark"><svg class="" viewBox="46.5 26.7 279.7 198.5" role="img" aria-label="memoria">
+<section class="pad id" aria-label="Logo ve afiş">
+  <svg class="" viewBox="46.5 26.7 279.7 198.5" role="img" aria-label="memoria">
   <path d="M221.18,122.65v-18.11h-51.54v-20.79h51.54V26.74h-69.65v95.91h69.65ZM169.64,44.85h33.42v20.79h-33.42v-20.79Z"/>
   <rect x="215.4" y="129.2" width="18.11" height="18.16"/>
   <rect x="215.4" y="152.49" width="18.11" height="72.67"/>
@@ -87,16 +99,17 @@ h1,h2,h3,p{margin:0}
   <polygon points="326.15 26.74 326.15 122.65 307.99 122.65 307.99 44.85 287.25 44.85 287.25 122.65 269.09 122.65 269.09 44.85 248.3 44.85 248.3 122.65 230.19 122.65 230.19 26.74 326.15 26.74"/>
   <polygon points="242.52 129.2 326.15 129.2 326.15 225.16 242.52 225.16 242.52 168.15 299.62 168.15 299.62 186.26 260.68 186.26 260.68 207.05 307.99 207.05 307.99 147.36 242.52 147.36 242.52 129.2"/>
   <polygon points="142.52 26.74 142.52 122.65 124.4 122.65 124.4 44.85 103.62 44.85 103.62 122.65 85.5 122.65 85.5 44.85 64.71 44.85 64.71 122.65 46.56 122.65 46.56 26.74 142.52 26.74"/>
-</svg></div>
-  <picture><source type="image/avif" srcset="04-s.avif 1200w, 04.avif 1500w" sizes="100vw"><img decoding="async" src="04.jpg" width="1500" height="1714" loading="lazy" alt="Agora sütunlarının olduğu siyah beyaz MEMORİA afişi"></picture>
+</svg>
+  <picture><source type="image/avif" srcset="04-s.avif 1200w, 04.avif 1375w" sizes="100vw"><img decoding="async" src="04.jpg" width="1375" height="1714" loading="lazy" alt="Agora sütunlarının olduğu siyah beyaz MEMORİA afişi"></picture>
 </section>
 
-<style>.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.shots img{height:100%;aspect-ratio:2/3;object-fit:cover}@media(max-width:700px){.shots{grid-template-columns:minmax(0,1fr)}}</style>
-<div class="shots">
-  <picture><source type="image/avif" srcset="05.avif 1200w" sizes="100vw"><img decoding="async" src="05.jpg" width="1200" height="1800" loading="lazy" alt="Beton duvarda afiş, önünde maket"></picture>
-  <picture><source type="image/avif" srcset="06.avif 1200w" sizes="100vw"><img decoding="async" src="06.jpg" width="1200" height="1800" loading="lazy" alt="Masanın üstündeki maket, yukarıdan"></picture>
-  <picture><source type="image/avif" srcset="07.avif 1300w" sizes="100vw"><img decoding="async" src="07.jpg" width="1300" height="1733" loading="lazy" alt="Mert Öcal sergide maketin ve afişin yanında"></picture>
-</div>
+<section class="pad shots" aria-label="Sergi">
+  <picture><source type="image/avif" srcset="05.avif 1200w" sizes="100vw"><img class="tall" decoding="async" src="05.jpg" width="1200" height="1800" loading="lazy" alt="Beton duvarda afiş, önünde maket"></picture>
+  <div>
+    <figure class="f1"><picture><source type="image/avif" srcset="06.avif 1200w" sizes="100vw"><img class="model" decoding="async" src="06.jpg" width="1200" height="1800" loading="lazy" alt="Masanın üstündeki maket, yukarıdan"></picture></figure>
+    <figure class="f2"><picture><source type="image/avif" srcset="07.avif 1300w" sizes="100vw"><img class="mert" decoding="async" src="07.jpg" width="1300" height="1733" loading="lazy" alt="Mert Öcal sergide maketin ve afişin yanında"></picture></figure>
+  </div>
+</section>
 
 <script>
 {
